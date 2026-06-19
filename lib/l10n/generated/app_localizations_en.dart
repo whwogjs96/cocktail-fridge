@@ -1,0 +1,128 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Suljanggo';
+
+  @override
+  String get tabRecipes => 'Recipes';
+
+  @override
+  String get tabFavorites => 'Favorites';
+
+  @override
+  String get tabMyBar => 'My Bar';
+
+  @override
+  String get tooltipSearch => 'Search';
+
+  @override
+  String get tooltipFavorite => 'Favorite';
+
+  @override
+  String get tooltipSettings => 'Settings';
+
+  @override
+  String get recipesHeadline => 'Cocktails you can make from your bar';
+
+  @override
+  String get recipesSummary => '1 ready now · 2 need just a little more';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterReadyNow => 'Ready now';
+
+  @override
+  String get filterAlmostReady => 'Almost ready';
+
+  @override
+  String get ownedIngredients => 'On hand';
+
+  @override
+  String get missingIngredients => 'Need to buy';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get recipeWhiskeyHighball => 'Whiskey Highball';
+
+  @override
+  String get recipeWhiskeyHighballMessage =>
+      'You only need tonic water to make this';
+
+  @override
+  String get recipeGinTonic => 'Gin and Tonic';
+
+  @override
+  String get recipeGinTonicMessage => 'You can make this right now';
+
+  @override
+  String get recipeKahluaMilk => 'Kahlua Milk';
+
+  @override
+  String get recipeKahluaMilkMessage => 'Just buy milk for a smooth drink';
+
+  @override
+  String get ingredientWhiskey => 'Whiskey';
+
+  @override
+  String get ingredientLemon => 'Lemon';
+
+  @override
+  String get ingredientTonicWater => 'Tonic water';
+
+  @override
+  String get ingredientGin => 'Gin';
+
+  @override
+  String get ingredientLime => 'Lime';
+
+  @override
+  String get ingredientKahlua => 'Kahlua';
+
+  @override
+  String get ingredientMilk => 'Milk';
+
+  @override
+  String get favoritesHeadline => 'Saved recipes';
+
+  @override
+  String get favoritesDescription =>
+      'Check saved recipes against what is in your bar.';
+
+  @override
+  String get favoritesEmptyTitle => 'No saved recipes yet';
+
+  @override
+  String get favoritesEmptyDescription =>
+      'Save cocktails you like and they will show up here.';
+
+  @override
+  String get myBarHeadline => 'Ingredients at home';
+
+  @override
+  String get myBarDescription =>
+      'Save liquor and mixers to see recipes you can make.';
+
+  @override
+  String get addIngredient => 'Add ingredient';
+
+  @override
+  String get addByPhoto => 'Add from bottle photo';
+
+  @override
+  String get ownedLiquorSection => 'Liquor on hand';
+
+  @override
+  String get mixerSection => 'Mixers / extras';
+}

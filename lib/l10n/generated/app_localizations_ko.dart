@@ -1,0 +1,124 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Korean (`ko`).
+class AppLocalizationsKo extends AppLocalizations {
+  AppLocalizationsKo([String locale = 'ko']) : super(locale);
+
+  @override
+  String get appName => '술장고';
+
+  @override
+  String get tabRecipes => '레시피';
+
+  @override
+  String get tabFavorites => '좋아요';
+
+  @override
+  String get tabMyBar => '내 술장';
+
+  @override
+  String get tooltipSearch => '검색';
+
+  @override
+  String get tooltipFavorite => '좋아요';
+
+  @override
+  String get tooltipSettings => '설정';
+
+  @override
+  String get recipesHeadline => '내 술장으로 만들 수 있는 칵테일';
+
+  @override
+  String get recipesSummary => '바로 가능 1개 · 조금만 사면 가능 2개';
+
+  @override
+  String get filterAll => '전체';
+
+  @override
+  String get filterReadyNow => '바로 가능';
+
+  @override
+  String get filterAlmostReady => '조금만 사면 가능';
+
+  @override
+  String get ownedIngredients => '보유 중';
+
+  @override
+  String get missingIngredients => '사야 함';
+
+  @override
+  String get none => '없음';
+
+  @override
+  String get recipeWhiskeyHighball => '위스키 하이볼';
+
+  @override
+  String get recipeWhiskeyHighballMessage => '토닉워터만 있으면 바로 만들 수 있어요';
+
+  @override
+  String get recipeGinTonic => '진 토닉';
+
+  @override
+  String get recipeGinTonicMessage => '이건 지금 바로 만들 수 있어요';
+
+  @override
+  String get recipeKahluaMilk => '깔루아 밀크';
+
+  @override
+  String get recipeKahluaMilkMessage => '우유만 사면 부드럽게 완성돼요';
+
+  @override
+  String get ingredientWhiskey => '위스키';
+
+  @override
+  String get ingredientLemon => '레몬';
+
+  @override
+  String get ingredientTonicWater => '토닉워터';
+
+  @override
+  String get ingredientGin => '진';
+
+  @override
+  String get ingredientLime => '라임';
+
+  @override
+  String get ingredientKahlua => '깔루아';
+
+  @override
+  String get ingredientMilk => '우유';
+
+  @override
+  String get favoritesHeadline => '찜해둔 레시피';
+
+  @override
+  String get favoritesDescription => '좋아요한 레시피도 내 술장 기준으로 다시 확인해요.';
+
+  @override
+  String get favoritesEmptyTitle => '아직 좋아요한 레시피가 없어요';
+
+  @override
+  String get favoritesEmptyDescription => '마음에 드는 칵테일을 저장해두면 여기에서 바로 볼 수 있어요.';
+
+  @override
+  String get myBarHeadline => '집에 있는 재료';
+
+  @override
+  String get myBarDescription => '술과 부재료를 저장해두면 만들 수 있는 레시피를 바로 보여드려요.';
+
+  @override
+  String get addIngredient => '재료 추가';
+
+  @override
+  String get addByPhoto => '술 사진으로 추가';
+
+  @override
+  String get ownedLiquorSection => '보유 중인 술';
+
+  @override
+  String get mixerSection => '믹서 / 부재료';
+}

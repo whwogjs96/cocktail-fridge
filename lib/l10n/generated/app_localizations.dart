@@ -1,0 +1,362 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_ko.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ko'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In ko, this message translates to:
+  /// **'술장고'**
+  String get appName;
+
+  /// No description provided for @tabRecipes.
+  ///
+  /// In ko, this message translates to:
+  /// **'레시피'**
+  String get tabRecipes;
+
+  /// No description provided for @tabFavorites.
+  ///
+  /// In ko, this message translates to:
+  /// **'좋아요'**
+  String get tabFavorites;
+
+  /// No description provided for @tabMyBar.
+  ///
+  /// In ko, this message translates to:
+  /// **'내 술장'**
+  String get tabMyBar;
+
+  /// No description provided for @tooltipSearch.
+  ///
+  /// In ko, this message translates to:
+  /// **'검색'**
+  String get tooltipSearch;
+
+  /// No description provided for @tooltipFavorite.
+  ///
+  /// In ko, this message translates to:
+  /// **'좋아요'**
+  String get tooltipFavorite;
+
+  /// No description provided for @tooltipSettings.
+  ///
+  /// In ko, this message translates to:
+  /// **'설정'**
+  String get tooltipSettings;
+
+  /// No description provided for @recipesHeadline.
+  ///
+  /// In ko, this message translates to:
+  /// **'내 술장으로 만들 수 있는 칵테일'**
+  String get recipesHeadline;
+
+  /// No description provided for @recipesSummary.
+  ///
+  /// In ko, this message translates to:
+  /// **'바로 가능 1개 · 조금만 사면 가능 2개'**
+  String get recipesSummary;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get filterAll;
+
+  /// No description provided for @filterReadyNow.
+  ///
+  /// In ko, this message translates to:
+  /// **'바로 가능'**
+  String get filterReadyNow;
+
+  /// No description provided for @filterAlmostReady.
+  ///
+  /// In ko, this message translates to:
+  /// **'조금만 사면 가능'**
+  String get filterAlmostReady;
+
+  /// No description provided for @ownedIngredients.
+  ///
+  /// In ko, this message translates to:
+  /// **'보유 중'**
+  String get ownedIngredients;
+
+  /// No description provided for @missingIngredients.
+  ///
+  /// In ko, this message translates to:
+  /// **'사야 함'**
+  String get missingIngredients;
+
+  /// No description provided for @none.
+  ///
+  /// In ko, this message translates to:
+  /// **'없음'**
+  String get none;
+
+  /// No description provided for @recipeWhiskeyHighball.
+  ///
+  /// In ko, this message translates to:
+  /// **'위스키 하이볼'**
+  String get recipeWhiskeyHighball;
+
+  /// No description provided for @recipeWhiskeyHighballMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'토닉워터만 있으면 바로 만들 수 있어요'**
+  String get recipeWhiskeyHighballMessage;
+
+  /// No description provided for @recipeGinTonic.
+  ///
+  /// In ko, this message translates to:
+  /// **'진 토닉'**
+  String get recipeGinTonic;
+
+  /// No description provided for @recipeGinTonicMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'이건 지금 바로 만들 수 있어요'**
+  String get recipeGinTonicMessage;
+
+  /// No description provided for @recipeKahluaMilk.
+  ///
+  /// In ko, this message translates to:
+  /// **'깔루아 밀크'**
+  String get recipeKahluaMilk;
+
+  /// No description provided for @recipeKahluaMilkMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'우유만 사면 부드럽게 완성돼요'**
+  String get recipeKahluaMilkMessage;
+
+  /// No description provided for @ingredientWhiskey.
+  ///
+  /// In ko, this message translates to:
+  /// **'위스키'**
+  String get ingredientWhiskey;
+
+  /// No description provided for @ingredientLemon.
+  ///
+  /// In ko, this message translates to:
+  /// **'레몬'**
+  String get ingredientLemon;
+
+  /// No description provided for @ingredientTonicWater.
+  ///
+  /// In ko, this message translates to:
+  /// **'토닉워터'**
+  String get ingredientTonicWater;
+
+  /// No description provided for @ingredientGin.
+  ///
+  /// In ko, this message translates to:
+  /// **'진'**
+  String get ingredientGin;
+
+  /// No description provided for @ingredientLime.
+  ///
+  /// In ko, this message translates to:
+  /// **'라임'**
+  String get ingredientLime;
+
+  /// No description provided for @ingredientKahlua.
+  ///
+  /// In ko, this message translates to:
+  /// **'깔루아'**
+  String get ingredientKahlua;
+
+  /// No description provided for @ingredientMilk.
+  ///
+  /// In ko, this message translates to:
+  /// **'우유'**
+  String get ingredientMilk;
+
+  /// No description provided for @favoritesHeadline.
+  ///
+  /// In ko, this message translates to:
+  /// **'찜해둔 레시피'**
+  String get favoritesHeadline;
+
+  /// No description provided for @favoritesDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'좋아요한 레시피도 내 술장 기준으로 다시 확인해요.'**
+  String get favoritesDescription;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 좋아요한 레시피가 없어요'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'마음에 드는 칵테일을 저장해두면 여기에서 바로 볼 수 있어요.'**
+  String get favoritesEmptyDescription;
+
+  /// No description provided for @myBarHeadline.
+  ///
+  /// In ko, this message translates to:
+  /// **'집에 있는 재료'**
+  String get myBarHeadline;
+
+  /// No description provided for @myBarDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'술과 부재료를 저장해두면 만들 수 있는 레시피를 바로 보여드려요.'**
+  String get myBarDescription;
+
+  /// No description provided for @addIngredient.
+  ///
+  /// In ko, this message translates to:
+  /// **'재료 추가'**
+  String get addIngredient;
+
+  /// No description provided for @addByPhoto.
+  ///
+  /// In ko, this message translates to:
+  /// **'술 사진으로 추가'**
+  String get addByPhoto;
+
+  /// No description provided for @ownedLiquorSection.
+  ///
+  /// In ko, this message translates to:
+  /// **'보유 중인 술'**
+  String get ownedLiquorSection;
+
+  /// No description provided for @mixerSection.
+  ///
+  /// In ko, this message translates to:
+  /// **'믹서 / 부재료'**
+  String get mixerSection;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ko'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ko':
+      return AppLocalizationsKo();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
