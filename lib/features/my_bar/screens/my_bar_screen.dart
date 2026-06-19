@@ -51,7 +51,7 @@ class MyBarScreen extends StatelessWidget {
                 label: Text(l10n.addByPhoto),
               ),
               const SizedBox(height: 20),
-              const _IngredientSection(
+              _IngredientSection(
                 title: l10n.ownedLiquorSection,
                 items: [
                   l10n.ingredientWhiskey,
@@ -60,7 +60,7 @@ class MyBarScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              const _IngredientSection(
+              _IngredientSection(
                 title: l10n.mixerSection,
                 items: [
                   l10n.ingredientLemon,
