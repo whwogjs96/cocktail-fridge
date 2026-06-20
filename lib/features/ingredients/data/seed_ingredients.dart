@@ -1,0 +1,130 @@
+import '../models/ingredient.dart';
+import '../models/user_ingredient.dart';
+
+const seedIngredients = <Ingredient>[
+  Ingredient(
+    id: 'whiskey',
+    name: '위스키',
+    category: IngredientCategory.spirit,
+    isAlcoholic: true,
+    aliases: ['whisky', '버번', '스카치', 'bourbon', 'scotch'],
+    purchasePriority: 8,
+  ),
+  Ingredient(
+    id: 'gin',
+    name: '진',
+    category: IngredientCategory.spirit,
+    isAlcoholic: true,
+    aliases: ['gin', '드라이 진', '런던 드라이 진'],
+    purchasePriority: 8,
+  ),
+  Ingredient(
+    id: 'vodka',
+    name: '보드카',
+    category: IngredientCategory.spirit,
+    isAlcoholic: true,
+    aliases: ['vodka'],
+    purchasePriority: 7,
+  ),
+  Ingredient(
+    id: 'rum',
+    name: '럼',
+    category: IngredientCategory.spirit,
+    isAlcoholic: true,
+    aliases: ['rum', '화이트 럼', 'white rum'],
+    purchasePriority: 7,
+  ),
+  Ingredient(
+    id: 'kahlua',
+    name: '깔루아',
+    category: IngredientCategory.liqueur,
+    isAlcoholic: true,
+    aliases: ['kahlua', '커피 리큐르'],
+    purchasePriority: 5,
+  ),
+  Ingredient(
+    id: 'tonic_water',
+    name: '토닉워터',
+    category: IngredientCategory.mixer,
+    isAlcoholic: false,
+    aliases: ['tonic', '토닉 워터'],
+    purchasePriority: 10,
+  ),
+  Ingredient(
+    id: 'soda_water',
+    name: '탄산수',
+    category: IngredientCategory.mixer,
+    isAlcoholic: false,
+    aliases: ['club soda', '소다수'],
+    purchasePriority: 9,
+  ),
+  Ingredient(
+    id: 'cola',
+    name: '콜라',
+    category: IngredientCategory.mixer,
+    isAlcoholic: false,
+    aliases: ['coke'],
+    purchasePriority: 7,
+  ),
+  Ingredient(
+    id: 'lemon',
+    name: '레몬',
+    category: IngredientCategory.citrus,
+    isAlcoholic: false,
+    aliases: ['lemon juice', '레몬즙'],
+    purchasePriority: 9,
+  ),
+  Ingredient(
+    id: 'lime',
+    name: '라임',
+    category: IngredientCategory.citrus,
+    isAlcoholic: false,
+    aliases: ['lime juice', '라임즙'],
+    purchasePriority: 8,
+  ),
+  Ingredient(
+    id: 'orange_juice',
+    name: '오렌지 주스',
+    category: IngredientCategory.juice,
+    isAlcoholic: false,
+    aliases: ['orange juice', '오렌지주스'],
+    purchasePriority: 6,
+  ),
+  Ingredient(
+    id: 'simple_syrup',
+    name: '심플 시럽',
+    category: IngredientCategory.syrup,
+    isAlcoholic: false,
+    aliases: ['설탕 시럽', 'sugar syrup'],
+    purchasePriority: 6,
+  ),
+  Ingredient(
+    id: 'milk',
+    name: '우유',
+    category: IngredientCategory.dairy,
+    isAlcoholic: false,
+    aliases: ['milk'],
+    purchasePriority: 5,
+  ),
+  Ingredient(
+    id: 'mint',
+    name: '민트',
+    category: IngredientCategory.garnish,
+    isAlcoholic: false,
+    aliases: ['애플민트', 'mint'],
+    purchasePriority: 3,
+  ),
+];
+
+const seedUserIngredients = <UserIngredient>[
+  UserIngredient(ingredientId: 'whiskey'),
+  UserIngredient(ingredientId: 'gin'),
+  UserIngredient(ingredientId: 'kahlua'),
+  UserIngredient(ingredientId: 'lemon'),
+  UserIngredient(ingredientId: 'lime'),
+  UserIngredient(ingredientId: 'tonic_water'),
+];
+
+final seedIngredientsById = {
+  for (final ingredient in seedIngredients) ingredient.id: ingredient,
+};
