@@ -45,7 +45,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortByAbvAsc => 'Lowest ABV';
 
   @override
-  String get recipesHeadline => 'Cocktails you can make from your bar';
+  String get recipesHeadline => 'Find the cocktail you want';
 
   @override
   String get recipesSummary => '1 ready now · 2 need just a little more';
@@ -139,7 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ingredientMilk => 'Milk';
 
   @override
-  String get favoritesHeadline => 'Saved recipes';
+  String get favoritesHeadline => 'Waiting to be made';
 
   @override
   String get favoritesDescription =>

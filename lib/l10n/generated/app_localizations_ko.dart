@@ -45,7 +45,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sortByAbvAsc => '도수 낮은 순';
 
   @override
-  String get recipesHeadline => '내 술장으로 만들 수 있는 칵테일';
+  String get recipesHeadline => '원하는 칵테일을 찾아보세요';
 
   @override
   String get recipesSummary => '바로 가능 1개 · 조금만 사면 가능 2개';
@@ -138,7 +138,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ingredientMilk => '우유';
 
   @override
-  String get favoritesHeadline => '찜해둔 레시피';
+  String get favoritesHeadline => '만들어지길 기대하고 있어요';
 
   @override
   String get favoritesDescription => '좋아요한 레시피도 내 술장 기준으로 다시 확인해요.';

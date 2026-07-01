@@ -173,7 +173,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipesHeadline.
   ///
   /// In ko, this message translates to:
-  /// **'내 술장으로 만들 수 있는 칵테일'**
+  /// **'원하는 칵테일을 찾아보세요'**
   String get recipesHeadline;
 
   /// No description provided for @recipesSummary.
@@ -347,7 +347,7 @@ abstract class AppLocalizations {
   /// No description provided for @favoritesHeadline.
   ///
   /// In ko, this message translates to:
-  /// **'찜해둔 레시피'**
+  /// **'만들어지길 기대하고 있어요'**
   String get favoritesHeadline;
 
   /// No description provided for @favoritesDescription.

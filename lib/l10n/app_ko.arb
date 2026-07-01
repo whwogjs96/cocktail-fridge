@@ -12,7 +12,7 @@
   "sortByOwned": "가진 재료순",
   "sortByAbvDesc": "도수 높은 순",
   "sortByAbvAsc": "도수 낮은 순",
-  "recipesHeadline": "내 술장으로 만들 수 있는 칵테일",
+  "recipesHeadline": "원하는 칵테일을 찾아보세요",
   "recipesSummary": "바로 가능 1개 · 조금만 사면 가능 2개",
   "recipesSummaryCount": "바로 가능 {ready}개 · 조금만 사면 {almost}개",
   "@recipesSummaryCount": {
@@ -57,7 +57,7 @@
   "ingredientLime": "라임",
   "ingredientKahlua": "깔루아",
   "ingredientMilk": "우유",
-  "favoritesHeadline": "찜해둔 레시피",
+  "favoritesHeadline": "만들어지길 기대하고 있어요",
   "favoritesDescription": "좋아요한 레시피도 내 술장 기준으로 다시 확인해요.",
   "favoritesEmptyTitle": "아직 좋아요한 레시피가 없어요",
   "favoritesEmptyDescription": "마음에 드는 칵테일을 저장해두면 여기에서 바로 볼 수 있어요.",

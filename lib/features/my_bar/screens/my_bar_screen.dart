@@ -12,7 +12,10 @@ class MyBarScreen extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          title: Text(l10n.tabMyBar),
+          title: Text(
+            l10n.tabMyBar,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
           actions: [
             IconButton(
               tooltip: l10n.tooltipSettings,

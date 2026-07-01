@@ -12,7 +12,7 @@
   "sortByOwned": "By owned ingredients",
   "sortByAbvDesc": "Highest ABV",
   "sortByAbvAsc": "Lowest ABV",
-  "recipesHeadline": "Cocktails you can make from your bar",
+  "recipesHeadline": "Find the cocktail you want",
   "recipesSummary": "1 ready now · 2 need just a little more",
   "recipesSummaryCount": "{ready} ready now · {almost} almost ready",
   "@recipesSummaryCount": {
@@ -57,7 +57,7 @@
   "ingredientLime": "Lime",
   "ingredientKahlua": "Kahlua",
   "ingredientMilk": "Milk",
-  "favoritesHeadline": "Saved recipes",
+  "favoritesHeadline": "Waiting to be made",
   "favoritesDescription": "Check saved recipes against what is in your bar.",
   "favoritesEmptyTitle": "No saved recipes yet",
   "favoritesEmptyDescription": "Save cocktails you like and they will show up here.",
