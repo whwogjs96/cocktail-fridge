@@ -30,6 +30,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tooltipSettings => '설정';
 
   @override
+  String get tooltipSort => '정렬';
+
+  @override
+  String get sortByName => '이름순';
+
+  @override
+  String get sortByOwned => '가진 재료순';
+
+  @override
+  String get sortByAbvDesc => '도수 높은 순';
+
+  @override
+  String get sortByAbvAsc => '도수 낮은 순';
+
+  @override
   String get recipesHeadline => '내 술장으로 만들 수 있는 칵테일';
 
   @override

@@ -2,8 +2,30 @@ import 'package:flutter/material.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 
-class RecipesScreen extends StatelessWidget {
+enum RecipeSort { name, owned, abvDesc, abvAsc }
+
+class RecipesScreen extends StatefulWidget {
   const RecipesScreen({super.key});
+
+  @override
+  State<RecipesScreen> createState() => _RecipesScreenState();
+}
+
+class _RecipesScreenState extends State<RecipesScreen> {
+  RecipeSort _sort = RecipeSort.name;
+
+  String _sortLabel(AppLocalizations l10n, RecipeSort sort) {
+    switch (sort) {
+      case RecipeSort.name:
+        return l10n.sortByName;
+      case RecipeSort.owned:
+        return l10n.sortByOwned;
+      case RecipeSort.abvDesc:
+        return l10n.sortByAbvDesc;
+      case RecipeSort.abvAsc:
+        return l10n.sortByAbvAsc;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -13,12 +35,20 @@ class RecipesScreen extends StatelessWidget {
       slivers: [
         SliverAppBar(
           floating: true,
-          title: Text(l10n.appName),
+          title: Text(l10n.tabRecipes),
           actions: [
-            IconButton(
-              tooltip: l10n.tooltipSearch,
-              onPressed: () {},
-              icon: const Icon(Icons.search),
+            PopupMenuButton<RecipeSort>(
+              tooltip: l10n.tooltipSort,
+              icon: const Icon(Icons.sort),
+              initialValue: _sort,
+              onSelected: (value) => setState(() => _sort = value),
+              itemBuilder: (context) => [
+                for (final sort in RecipeSort.values)
+                  PopupMenuItem(
+                    value: sort,
+                    child: Text(_sortLabel(l10n, sort)),
+                  ),
+              ],
             ),
           ],
         ),

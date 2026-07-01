@@ -30,6 +30,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tooltipSettings => 'Settings';
 
   @override
+  String get tooltipSort => 'Sort';
+
+  @override
+  String get sortByName => 'By name';
+
+  @override
+  String get sortByOwned => 'By owned ingredients';
+
+  @override
+  String get sortByAbvDesc => 'Highest ABV';
+
+  @override
+  String get sortByAbvAsc => 'Lowest ABV';
+
+  @override
   String get recipesHeadline => 'Cocktails you can make from your bar';
 
   @override

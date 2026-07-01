@@ -140,6 +140,36 @@ abstract class AppLocalizations {
   /// **'설정'**
   String get tooltipSettings;
 
+  /// No description provided for @tooltipSort.
+  ///
+  /// In ko, this message translates to:
+  /// **'정렬'**
+  String get tooltipSort;
+
+  /// No description provided for @sortByName.
+  ///
+  /// In ko, this message translates to:
+  /// **'이름순'**
+  String get sortByName;
+
+  /// No description provided for @sortByOwned.
+  ///
+  /// In ko, this message translates to:
+  /// **'가진 재료순'**
+  String get sortByOwned;
+
+  /// No description provided for @sortByAbvDesc.
+  ///
+  /// In ko, this message translates to:
+  /// **'도수 높은 순'**
+  String get sortByAbvDesc;
+
+  /// No description provided for @sortByAbvAsc.
+  ///
+  /// In ko, this message translates to:
+  /// **'도수 낮은 순'**
+  String get sortByAbvAsc;
+
   /// No description provided for @recipesHeadline.
   ///
   /// In ko, this message translates to:
