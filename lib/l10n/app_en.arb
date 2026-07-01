@@ -14,6 +14,30 @@
   "sortByAbvAsc": "Lowest ABV",
   "recipesHeadline": "Cocktails you can make from your bar",
   "recipesSummary": "1 ready now · 2 need just a little more",
+  "recipesSummaryCount": "{ready} ready now · {almost} almost ready",
+  "@recipesSummaryCount": {
+    "placeholders": {
+      "ready": { "type": "int" },
+      "almost": { "type": "int" }
+    }
+  },
+  "recipesEmpty": "No recipes match this filter",
+  "badgeReadyNow": "Ready now",
+  "badgeAlmostReady": "Just {count} more to go",
+  "@badgeAlmostReady": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "abvLabel": "{abv}%",
+  "@abvLabel": {
+    "placeholders": {
+      "abv": { "type": "String" }
+    }
+  },
   "filterAll": "All",
   "filterReadyNow": "Ready now",
   "filterAlmostReady": "Almost ready",

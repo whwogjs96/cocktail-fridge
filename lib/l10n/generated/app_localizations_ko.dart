@@ -51,6 +51,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recipesSummary => '바로 가능 1개 · 조금만 사면 가능 2개';
 
   @override
+  String recipesSummaryCount(int ready, int almost) {
+    return '바로 가능 $ready개 · 조금만 사면 $almost개';
+  }
+
+  @override
+  String get recipesEmpty => '조건에 맞는 레시피가 없어요';
+
+  @override
+  String get badgeReadyNow => '바로 가능';
+
+  @override
+  String badgeAlmostReady(int count) {
+    return '$count개만 더 있으면 돼요';
+  }
+
+  @override
+  String get difficultyEasy => '쉬움';
+
+  @override
+  String get difficultyMedium => '보통';
+
+  @override
+  String get difficultyHard => '어려움';
+
+  @override
+  String abvLabel(String abv) {
+    return '$abv%';
+  }
+
+  @override
   String get filterAll => '전체';
 
   @override

@@ -182,6 +182,54 @@ abstract class AppLocalizations {
   /// **'바로 가능 1개 · 조금만 사면 가능 2개'**
   String get recipesSummary;
 
+  /// No description provided for @recipesSummaryCount.
+  ///
+  /// In ko, this message translates to:
+  /// **'바로 가능 {ready}개 · 조금만 사면 {almost}개'**
+  String recipesSummaryCount(int ready, int almost);
+
+  /// No description provided for @recipesEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'조건에 맞는 레시피가 없어요'**
+  String get recipesEmpty;
+
+  /// No description provided for @badgeReadyNow.
+  ///
+  /// In ko, this message translates to:
+  /// **'바로 가능'**
+  String get badgeReadyNow;
+
+  /// No description provided for @badgeAlmostReady.
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}개만 더 있으면 돼요'**
+  String badgeAlmostReady(int count);
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In ko, this message translates to:
+  /// **'쉬움'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In ko, this message translates to:
+  /// **'보통'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In ko, this message translates to:
+  /// **'어려움'**
+  String get difficultyHard;
+
+  /// No description provided for @abvLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'{abv}%'**
+  String abvLabel(String abv);
+
   /// No description provided for @filterAll.
   ///
   /// In ko, this message translates to:

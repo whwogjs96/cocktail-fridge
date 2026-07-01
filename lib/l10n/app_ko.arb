@@ -14,6 +14,30 @@
   "sortByAbvAsc": "도수 낮은 순",
   "recipesHeadline": "내 술장으로 만들 수 있는 칵테일",
   "recipesSummary": "바로 가능 1개 · 조금만 사면 가능 2개",
+  "recipesSummaryCount": "바로 가능 {ready}개 · 조금만 사면 {almost}개",
+  "@recipesSummaryCount": {
+    "placeholders": {
+      "ready": { "type": "int" },
+      "almost": { "type": "int" }
+    }
+  },
+  "recipesEmpty": "조건에 맞는 레시피가 없어요",
+  "badgeReadyNow": "바로 가능",
+  "badgeAlmostReady": "{count}개만 더 있으면 돼요",
+  "@badgeAlmostReady": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "difficultyEasy": "쉬움",
+  "difficultyMedium": "보통",
+  "difficultyHard": "어려움",
+  "abvLabel": "{abv}%",
+  "@abvLabel": {
+    "placeholders": {
+      "abv": { "type": "String" }
+    }
+  },
   "filterAll": "전체",
   "filterReadyNow": "바로 가능",
   "filterAlmostReady": "조금만 사면 가능",

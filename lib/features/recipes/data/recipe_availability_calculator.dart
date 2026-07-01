@@ -4,6 +4,7 @@ import '../models/recipe_availability.dart';
 import '../models/recipe_difficulty.dart';
 import '../models/recipe_filter.dart';
 import '../models/recipe_ingredient.dart';
+import '../models/recipe_sort.dart';
 
 class RecipeAvailabilityCalculator {
   const RecipeAvailabilityCalculator({this.almostReadyMissingLimit = 2});
@@ -51,6 +52,40 @@ class RecipeAvailabilityCalculator {
 
     filtered.sort(_compareRecommended);
     return filtered;
+  }
+
+  List<RecipeAvailability> applySort({
+    required List<RecipeAvailability> recipes,
+    required RecipeSort sort,
+  }) {
+    final sorted = [...recipes];
+    switch (sort) {
+      case RecipeSort.name:
+        sorted.sort((left, right) => left.recipe.name.compareTo(right.recipe.name));
+      case RecipeSort.owned:
+        sorted.sort(
+          (left, right) => _compareBy([
+            right.ownedRequiredCount.compareTo(left.ownedRequiredCount),
+            left.missingRequiredCount.compareTo(right.missingRequiredCount),
+            left.recipe.name.compareTo(right.recipe.name),
+          ]),
+        );
+      case RecipeSort.abvDesc:
+        sorted.sort(
+          (left, right) => _compareBy([
+            right.recipe.alcoholByVolume.compareTo(left.recipe.alcoholByVolume),
+            left.recipe.name.compareTo(right.recipe.name),
+          ]),
+        );
+      case RecipeSort.abvAsc:
+        sorted.sort(
+          (left, right) => _compareBy([
+            left.recipe.alcoholByVolume.compareTo(right.recipe.alcoholByVolume),
+            left.recipe.name.compareTo(right.recipe.name),
+          ]),
+        );
+    }
+    return sorted;
   }
 
   RecipeAvailability _availabilityFor({

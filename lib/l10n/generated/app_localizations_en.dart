@@ -51,6 +51,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipesSummary => '1 ready now · 2 need just a little more';
 
   @override
+  String recipesSummaryCount(int ready, int almost) {
+    return '$ready ready now · $almost almost ready';
+  }
+
+  @override
+  String get recipesEmpty => 'No recipes match this filter';
+
+  @override
+  String get badgeReadyNow => 'Ready now';
+
+  @override
+  String badgeAlmostReady(int count) {
+    return 'Just $count more to go';
+  }
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String abvLabel(String abv) {
+    return '$abv%';
+  }
+
+  @override
   String get filterAll => 'All';
 
   @override
