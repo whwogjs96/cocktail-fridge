@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import 'main_shell.dart';
+import 'widgets/highball_logo.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -49,11 +50,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.local_bar,
-              size: 96,
-              color: colorScheme.onPrimary,
-            ),
+            HighballLogo(size: 96, color: colorScheme.onPrimary),
             const SizedBox(height: 20),
             Text(
               l10n.appName,
