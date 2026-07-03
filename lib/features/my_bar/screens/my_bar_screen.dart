@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
-import '../../ingredients/data/seed_ingredients.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
+import '../../recipes/providers/recipe_providers.dart';
 
-class MyBarScreen extends StatelessWidget {
+class MyBarScreen extends ConsumerWidget {
   const MyBarScreen({super.key});
 
   bool _isLiquor(IngredientCategory category) {
@@ -14,13 +15,16 @@ class MyBarScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final userIngredientsAsync = ref.watch(userIngredientsProvider);
+    final ingredientsById =
+        ref.watch(ingredientsByIdProvider).value ?? const {};
 
     final liquors = <UserIngredient>[];
     final mixers = <UserIngredient>[];
-    for (final item in seedUserIngredients) {
-      final ingredient = seedIngredientsById[item.ingredientId];
+    for (final item in userIngredientsAsync.value ?? const []) {
+      final ingredient = ingredientsById[item.ingredientId];
       if (ingredient != null && _isLiquor(ingredient.category)) {
         liquors.add(item);
       } else {
@@ -79,13 +83,21 @@ class MyBarScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               for (final liquor in liquors) ...[
-                _LiquorTile(userIngredient: liquor),
+                _LiquorTile(
+                  userIngredient: liquor,
+                  ingredientsById: ingredientsById,
+                ),
                 const SizedBox(height: 8),
               ],
               const SizedBox(height: 16),
               _SectionHeader(title: l10n.mixerSection, count: mixers.length),
               const SizedBox(height: 12),
-              _MixerWrap(mixers: mixers),
+              _MixerWrap(
+                mixers: mixers,
+                ingredientsById: ingredientsById,
+                onDelete: (id) =>
+                    ref.read(userIngredientsProvider.notifier).remove(id),
+              ),
             ],
           ),
         ),
@@ -187,16 +199,20 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _LiquorTile extends StatelessWidget {
-  const _LiquorTile({required this.userIngredient});
+  const _LiquorTile({
+    required this.userIngredient,
+    required this.ingredientsById,
+  });
 
   final UserIngredient userIngredient;
+  final Map<String, Ingredient> ingredientsById;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
 
-    final ingredient = seedIngredientsById[userIngredient.ingredientId];
+    final ingredient = ingredientsById[userIngredient.ingredientId];
     final name = userIngredient.productName ?? ingredient?.name ?? '';
     final category = ingredient?.name ?? '';
     final abv = userIngredient.abv;
@@ -242,10 +258,7 @@ class _LiquorTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                Icons.chevron_right,
-                color: colorScheme.onSurfaceVariant,
-              ),
+              Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
             ],
           ),
         ),
@@ -280,9 +293,15 @@ class _LiquorThumbnail extends StatelessWidget {
 }
 
 class _MixerWrap extends StatelessWidget {
-  const _MixerWrap({required this.mixers});
+  const _MixerWrap({
+    required this.mixers,
+    required this.ingredientsById,
+    required this.onDelete,
+  });
 
   final List<UserIngredient> mixers;
+  final Map<String, Ingredient> ingredientsById;
+  final ValueChanged<String> onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -293,11 +312,10 @@ class _MixerWrap extends StatelessWidget {
         for (final mixer in mixers)
           Chip(
             label: Text(
-              seedIngredientsById[mixer.ingredientId]?.name ??
-                  mixer.ingredientId,
+              ingredientsById[mixer.ingredientId]?.name ?? mixer.ingredientId,
             ),
             deleteIcon: const Icon(Icons.close, size: 16),
-            onDeleted: () {},
+            onDeleted: () => onDelete(mixer.ingredientId),
           ),
       ],
     );

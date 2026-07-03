@@ -22,6 +22,8 @@
     }
   },
   "recipesEmpty": "No recipes match this filter",
+  "recipeIngredientsTitle": "Ingredients",
+  "recipeStepsTitle": "How to make",
   "badgeReadyNow": "Ready now",
   "badgeAlmostReady": "Just {count} more to go",
   "@badgeAlmostReady": {

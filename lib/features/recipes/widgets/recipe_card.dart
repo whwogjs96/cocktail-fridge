@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
-import '../../ingredients/data/seed_ingredients.dart';
+import '../../ingredients/models/ingredient.dart';
 import '../models/recipe_availability.dart';
 import '../models/recipe_difficulty.dart';
 import '../models/recipe_ingredient.dart';
@@ -10,10 +10,14 @@ class RecipeCard extends StatelessWidget {
   const RecipeCard({
     super.key,
     required this.availability,
+    required this.ingredientsById,
+    this.onTap,
     this.onFavoriteToggle,
   });
 
   final RecipeAvailability availability;
+  final Map<String, Ingredient> ingredientsById;
+  final VoidCallback? onTap;
   final VoidCallback? onFavoriteToggle;
 
   @override
@@ -24,9 +28,11 @@ class RecipeCard extends StatelessWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -94,6 +100,7 @@ class RecipeCard extends StatelessWidget {
                   label: l10n.ownedIngredients,
                   ingredients: availability.ownedIngredients,
                   owned: true,
+                  ingredientsById: ingredientsById,
                 ),
                 if (availability.missingIngredients.isNotEmpty) ...[
                   const SizedBox(height: 8),
@@ -101,12 +108,14 @@ class RecipeCard extends StatelessWidget {
                     label: l10n.missingIngredients,
                     ingredients: availability.missingIngredients,
                     owned: false,
+                    ingredientsById: ingredientsById,
                   ),
                 ],
               ],
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -241,11 +250,13 @@ class _IngredientLine extends StatelessWidget {
     required this.label,
     required this.ingredients,
     required this.owned,
+    required this.ingredientsById,
   });
 
   final String label;
   final List<RecipeIngredient> ingredients;
   final bool owned;
+  final Map<String, Ingredient> ingredientsById;
 
   @override
   Widget build(BuildContext context) {
@@ -296,7 +307,6 @@ class _IngredientLine extends StatelessWidget {
   }
 
   String _ingredientName(String ingredientId) {
-    final ingredient = seedIngredientsById[ingredientId];
-    return ingredient?.name ?? ingredientId;
+    return ingredientsById[ingredientId]?.name ?? ingredientId;
   }
 }

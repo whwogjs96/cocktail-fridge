@@ -59,6 +59,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipesEmpty => 'No recipes match this filter';
 
   @override
+  String get recipeIngredientsTitle => 'Ingredients';
+
+  @override
+  String get recipeStepsTitle => 'How to make';
+
+  @override
   String get badgeReadyNow => 'Ready now';
 
   @override

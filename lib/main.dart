@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/suljanggo_app.dart';
 
 void main() {
-  runApp(const SuljanggoApp());
+  runApp(const ProviderScope(child: SuljanggoApp()));
 }

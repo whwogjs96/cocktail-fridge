@@ -22,6 +22,8 @@
     }
   },
   "recipesEmpty": "조건에 맞는 레시피가 없어요",
+  "recipeIngredientsTitle": "필요한 재료",
+  "recipeStepsTitle": "만드는 법",
   "badgeReadyNow": "바로 가능",
   "badgeAlmostReady": "{count}개만 더 있으면 돼요",
   "@badgeAlmostReady": {

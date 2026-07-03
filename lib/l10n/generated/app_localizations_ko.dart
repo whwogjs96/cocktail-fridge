@@ -59,6 +59,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recipesEmpty => '조건에 맞는 레시피가 없어요';
 
   @override
+  String get recipeIngredientsTitle => '필요한 재료';
+
+  @override
+  String get recipeStepsTitle => '만드는 법';
+
+  @override
   String get badgeReadyNow => '바로 가능';
 
   @override

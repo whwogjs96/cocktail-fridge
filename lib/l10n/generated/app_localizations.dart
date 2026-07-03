@@ -194,6 +194,18 @@ abstract class AppLocalizations {
   /// **'조건에 맞는 레시피가 없어요'**
   String get recipesEmpty;
 
+  /// No description provided for @recipeIngredientsTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'필요한 재료'**
+  String get recipeIngredientsTitle;
+
+  /// No description provided for @recipeStepsTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'만드는 법'**
+  String get recipeStepsTitle;
+
   /// No description provided for @badgeReadyNow.
   ///
   /// In ko, this message translates to:
