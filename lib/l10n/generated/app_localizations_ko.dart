@@ -159,11 +159,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get addIngredient => '재료 추가';
 
   @override
-  String get addByPhoto => '술 사진으로 추가';
-
-  @override
   String get ownedLiquorSection => '보유 중인 술';
 
   @override
-  String get mixerSection => '믹서 / 부재료';
+  String get mixerSection => '믹서 · 부재료';
+
+  @override
+  String get summaryLiquorLabel => '보유 술';
+
+  @override
+  String get summaryMixerLabel => '부재료';
+
+  @override
+  String liquorCategoryAbv(String category, String abv) {
+    return '$category · $abv%';
+  }
 }

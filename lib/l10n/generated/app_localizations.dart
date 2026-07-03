@@ -386,12 +386,6 @@ abstract class AppLocalizations {
   /// **'재료 추가'**
   String get addIngredient;
 
-  /// No description provided for @addByPhoto.
-  ///
-  /// In ko, this message translates to:
-  /// **'술 사진으로 추가'**
-  String get addByPhoto;
-
   /// No description provided for @ownedLiquorSection.
   ///
   /// In ko, this message translates to:
@@ -401,8 +395,26 @@ abstract class AppLocalizations {
   /// No description provided for @mixerSection.
   ///
   /// In ko, this message translates to:
-  /// **'믹서 / 부재료'**
+  /// **'믹서 · 부재료'**
   String get mixerSection;
+
+  /// No description provided for @summaryLiquorLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'보유 술'**
+  String get summaryLiquorLabel;
+
+  /// No description provided for @summaryMixerLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'부재료'**
+  String get summaryMixerLabel;
+
+  /// No description provided for @liquorCategoryAbv.
+  ///
+  /// In ko, this message translates to:
+  /// **'{category} · {abv}%'**
+  String liquorCategoryAbv(String category, String abv);
 }
 
 class _AppLocalizationsDelegate

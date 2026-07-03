@@ -163,11 +163,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addIngredient => 'Add ingredient';
 
   @override
-  String get addByPhoto => 'Add from bottle photo';
-
-  @override
   String get ownedLiquorSection => 'Liquor on hand';
 
   @override
-  String get mixerSection => 'Mixers / extras';
+  String get mixerSection => 'Mixers · extras';
+
+  @override
+  String get summaryLiquorLabel => 'Liquor';
+
+  @override
+  String get summaryMixerLabel => 'Extras';
+
+  @override
+  String liquorCategoryAbv(String category, String abv) {
+    return '$category · $abv%';
+  }
 }

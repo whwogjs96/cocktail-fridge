@@ -64,7 +64,15 @@
   "myBarHeadline": "Ingredients at home",
   "myBarDescription": "Save liquor and mixers to see recipes you can make.",
   "addIngredient": "Add ingredient",
-  "addByPhoto": "Add from bottle photo",
   "ownedLiquorSection": "Liquor on hand",
-  "mixerSection": "Mixers / extras"
+  "mixerSection": "Mixers · extras",
+  "summaryLiquorLabel": "Liquor",
+  "summaryMixerLabel": "Extras",
+  "liquorCategoryAbv": "{category} · {abv}%",
+  "@liquorCategoryAbv": {
+    "placeholders": {
+      "category": { "type": "String" },
+      "abv": { "type": "String" }
+    }
+  }
 }

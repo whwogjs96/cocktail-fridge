@@ -1,17 +1,37 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../ingredients/data/seed_ingredients.dart';
+import '../../ingredients/models/ingredient.dart';
+import '../../ingredients/models/user_ingredient.dart';
 
 class MyBarScreen extends StatelessWidget {
   const MyBarScreen({super.key});
+
+  bool _isLiquor(IngredientCategory category) {
+    return category == IngredientCategory.spirit ||
+        category == IngredientCategory.liqueur;
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
+    final liquors = <UserIngredient>[];
+    final mixers = <UserIngredient>[];
+    for (final item in seedUserIngredients) {
+      final ingredient = seedIngredientsById[item.ingredientId];
+      if (ingredient != null && _isLiquor(ingredient.category)) {
+        liquors.add(item);
+      } else {
+        mixers.add(item);
+      }
+    }
+
     return CustomScrollView(
       slivers: [
         SliverAppBar(
+          floating: true,
           title: Text(
             l10n.tabMyBar,
             style: const TextStyle(fontWeight: FontWeight.w800),
@@ -42,35 +62,30 @@ class MyBarScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 18),
+              _SummaryRow(
+                liquorCount: liquors.length,
+                mixerCount: mixers.length,
+              ),
+              const SizedBox(height: 12),
               FilledButton.icon(
                 onPressed: () {},
                 icon: const Icon(Icons.add),
                 label: Text(l10n.addIngredient),
               ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: () {},
-                icon: const Icon(Icons.photo_camera_outlined),
-                label: Text(l10n.addByPhoto),
-              ),
-              const SizedBox(height: 20),
-              _IngredientSection(
+              const SizedBox(height: 24),
+              _SectionHeader(
                 title: l10n.ownedLiquorSection,
-                items: [
-                  l10n.ingredientWhiskey,
-                  l10n.ingredientGin,
-                  l10n.ingredientKahlua,
-                ],
+                count: liquors.length,
               ),
+              const SizedBox(height: 10),
+              for (final liquor in liquors) ...[
+                _LiquorTile(userIngredient: liquor),
+                const SizedBox(height: 8),
+              ],
+              const SizedBox(height: 16),
+              _SectionHeader(title: l10n.mixerSection, count: mixers.length),
               const SizedBox(height: 12),
-              _IngredientSection(
-                title: l10n.mixerSection,
-                items: [
-                  l10n.ingredientLemon,
-                  l10n.ingredientLime,
-                  l10n.ingredientTonicWater,
-                ],
-              ),
+              _MixerWrap(mixers: mixers),
             ],
           ),
         ),
@@ -79,41 +94,218 @@ class MyBarScreen extends StatelessWidget {
   }
 }
 
-class _IngredientSection extends StatelessWidget {
-  const _IngredientSection({required this.title, required this.items});
+class _SummaryRow extends StatelessWidget {
+  const _SummaryRow({required this.liquorCount, required this.mixerCount});
 
-  final String title;
-  final List<String> items;
+  final int liquorCount;
+  final int mixerCount;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final item in items)
-                  Chip(
-                    avatar: const Icon(Icons.check, size: 16),
-                    label: Text(item),
-                  ),
-              ],
-            ),
-          ],
+    final l10n = AppLocalizations.of(context);
+
+    return Row(
+      children: [
+        Expanded(
+          child: _SummaryCard(
+            label: l10n.summaryLiquorLabel,
+            value: liquorCount,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _SummaryCard(
+            label: l10n.summaryMixerLabel,
+            value: mixerCount,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({required this.label, required this.value});
+
+  final String label;
+  final int value;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '$value',
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.title, required this.count});
+
+  final String title;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Row(
+      children: [
+        Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          '$count',
+          style: TextStyle(fontSize: 12, color: colorScheme.onSurfaceVariant),
+        ),
+      ],
+    );
+  }
+}
+
+class _LiquorTile extends StatelessWidget {
+  const _LiquorTile({required this.userIngredient});
+
+  final UserIngredient userIngredient;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+
+    final ingredient = seedIngredientsById[userIngredient.ingredientId];
+    final name = userIngredient.productName ?? ingredient?.name ?? '';
+    final category = ingredient?.name ?? '';
+    final abv = userIngredient.abv;
+
+    final subtitle = abv != null
+        ? l10n.liquorCategoryAbv(category, _formatAbv(abv))
+        : category;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {},
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            border: Border.all(color: colorScheme.outlineVariant),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            children: [
+              _LiquorThumbnail(photoPath: userIngredient.photoPath),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _LiquorThumbnail extends StatelessWidget {
+  const _LiquorThumbnail({required this.photoPath});
+
+  final String? photoPath;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      width: 44,
+      height: 44,
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Icon(
+        Icons.liquor_outlined,
+        size: 22,
+        color: colorScheme.onSurfaceVariant,
+      ),
+    );
+  }
+}
+
+class _MixerWrap extends StatelessWidget {
+  const _MixerWrap({required this.mixers});
+
+  final List<UserIngredient> mixers;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final mixer in mixers)
+          Chip(
+            label: Text(
+              seedIngredientsById[mixer.ingredientId]?.name ??
+                  mixer.ingredientId,
+            ),
+            deleteIcon: const Icon(Icons.close, size: 16),
+            onDeleted: () {},
+          ),
+      ],
+    );
+  }
+}
+
+String _formatAbv(double abv) {
+  return abv == abv.roundToDouble()
+      ? abv.toStringAsFixed(0)
+      : abv.toStringAsFixed(1);
 }
