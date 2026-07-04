@@ -180,4 +180,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String liquorCategoryAbv(String category, String abv) {
     return '$category · $abv%';
   }
+
+  @override
+  String get deleteIngredient => '재료 삭제';
+
+  @override
+  String get liquorDetailInfoTitle => '술 정보';
+
+  @override
+  String get liquorDetailCategoryLabel => '종류';
+
+  @override
+  String get liquorDetailAbvLabel => '도수';
+
+  @override
+  String get liquorDetailRecipeBaseLabel => '추천 기준';
+
+  @override
+  String get liquorDetailRecipeBaseValue => '이 술이 들어가는 레시피';
+
+  @override
+  String get liquorDetailRecipesTitle => '이 술로 만들 수 있어요';
+
+  @override
+  String liquorDetailRecipesSummary(int ready, int total) {
+    return '바로 가능 $ready개 · 관련 레시피 $total개';
+  }
+
+  @override
+  String get liquorDetailRecipesEmpty => '아직 이 술로 추천할 레시피가 없어요';
 }

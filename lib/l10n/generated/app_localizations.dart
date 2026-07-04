@@ -427,6 +427,60 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'{category} · {abv}%'**
   String liquorCategoryAbv(String category, String abv);
+
+  /// No description provided for @deleteIngredient.
+  ///
+  /// In ko, this message translates to:
+  /// **'재료 삭제'**
+  String get deleteIngredient;
+
+  /// No description provided for @liquorDetailInfoTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'술 정보'**
+  String get liquorDetailInfoTitle;
+
+  /// No description provided for @liquorDetailCategoryLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get liquorDetailCategoryLabel;
+
+  /// No description provided for @liquorDetailAbvLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'도수'**
+  String get liquorDetailAbvLabel;
+
+  /// No description provided for @liquorDetailRecipeBaseLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'추천 기준'**
+  String get liquorDetailRecipeBaseLabel;
+
+  /// No description provided for @liquorDetailRecipeBaseValue.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 술이 들어가는 레시피'**
+  String get liquorDetailRecipeBaseValue;
+
+  /// No description provided for @liquorDetailRecipesTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 술로 만들 수 있어요'**
+  String get liquorDetailRecipesTitle;
+
+  /// No description provided for @liquorDetailRecipesSummary.
+  ///
+  /// In ko, this message translates to:
+  /// **'바로 가능 {ready}개 · 관련 레시피 {total}개'**
+  String liquorDetailRecipesSummary(int ready, int total);
+
+  /// No description provided for @liquorDetailRecipesEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 이 술로 추천할 레시피가 없어요'**
+  String get liquorDetailRecipesEmpty;
 }
 
 class _AppLocalizationsDelegate

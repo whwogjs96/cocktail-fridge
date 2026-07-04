@@ -5,6 +5,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../../recipes/providers/recipe_providers.dart';
+import 'my_bar_ingredient_detail_screen.dart';
 
 class MyBarScreen extends ConsumerWidget {
   const MyBarScreen({super.key});
@@ -86,6 +87,14 @@ class MyBarScreen extends ConsumerWidget {
                 _LiquorTile(
                   userIngredient: liquor,
                   ingredientsById: ingredientsById,
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            MyBarIngredientDetailScreen(userIngredient: liquor),
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 8),
               ],
@@ -126,10 +135,7 @@ class _SummaryRow extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: _SummaryCard(
-            label: l10n.summaryMixerLabel,
-            value: mixerCount,
-          ),
+          child: _SummaryCard(label: l10n.summaryMixerLabel, value: mixerCount),
         ),
       ],
     );
@@ -202,10 +208,12 @@ class _LiquorTile extends StatelessWidget {
   const _LiquorTile({
     required this.userIngredient,
     required this.ingredientsById,
+    required this.onTap,
   });
 
   final UserIngredient userIngredient;
   final Map<String, Ingredient> ingredientsById;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -224,7 +232,7 @@ class _LiquorTile extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () {},
+        onTap: onTap,
         borderRadius: BorderRadius.circular(8),
         child: Container(
           padding: const EdgeInsets.all(10),

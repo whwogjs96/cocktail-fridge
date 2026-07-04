@@ -76,5 +76,20 @@
       "category": { "type": "String" },
       "abv": { "type": "String" }
     }
-  }
+  },
+  "deleteIngredient": "Delete ingredient",
+  "liquorDetailInfoTitle": "Bottle info",
+  "liquorDetailCategoryLabel": "Type",
+  "liquorDetailAbvLabel": "ABV",
+  "liquorDetailRecipeBaseLabel": "Recommendations",
+  "liquorDetailRecipeBaseValue": "Recipes that use this bottle",
+  "liquorDetailRecipesTitle": "You can make these",
+  "liquorDetailRecipesSummary": "{ready} ready now · {total} related recipes",
+  "@liquorDetailRecipesSummary": {
+    "placeholders": {
+      "ready": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "liquorDetailRecipesEmpty": "No recommended recipes for this bottle yet"
 }

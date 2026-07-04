@@ -184,4 +184,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String liquorCategoryAbv(String category, String abv) {
     return '$category · $abv%';
   }
+
+  @override
+  String get deleteIngredient => 'Delete ingredient';
+
+  @override
+  String get liquorDetailInfoTitle => 'Bottle info';
+
+  @override
+  String get liquorDetailCategoryLabel => 'Type';
+
+  @override
+  String get liquorDetailAbvLabel => 'ABV';
+
+  @override
+  String get liquorDetailRecipeBaseLabel => 'Recommendations';
+
+  @override
+  String get liquorDetailRecipeBaseValue => 'Recipes that use this bottle';
+
+  @override
+  String get liquorDetailRecipesTitle => 'You can make these';
+
+  @override
+  String liquorDetailRecipesSummary(int ready, int total) {
+    return '$ready ready now · $total related recipes';
+  }
+
+  @override
+  String get liquorDetailRecipesEmpty =>
+      'No recommended recipes for this bottle yet';
 }

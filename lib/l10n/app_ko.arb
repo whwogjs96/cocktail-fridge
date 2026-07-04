@@ -76,5 +76,20 @@
       "category": { "type": "String" },
       "abv": { "type": "String" }
     }
-  }
+  },
+  "deleteIngredient": "재료 삭제",
+  "liquorDetailInfoTitle": "술 정보",
+  "liquorDetailCategoryLabel": "종류",
+  "liquorDetailAbvLabel": "도수",
+  "liquorDetailRecipeBaseLabel": "추천 기준",
+  "liquorDetailRecipeBaseValue": "이 술이 들어가는 레시피",
+  "liquorDetailRecipesTitle": "이 술로 만들 수 있어요",
+  "liquorDetailRecipesSummary": "바로 가능 {ready}개 · 관련 레시피 {total}개",
+  "@liquorDetailRecipesSummary": {
+    "placeholders": {
+      "ready": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "liquorDetailRecipesEmpty": "아직 이 술로 추천할 레시피가 없어요"
 }
