@@ -222,12 +222,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get liquorDetailAbvLabel => 'ABV';
 
   @override
-  String get liquorDetailRecipeBaseLabel => 'Recommendations';
-
-  @override
-  String get liquorDetailRecipeBaseValue => 'Recipes that use this bottle';
-
-  @override
   String get liquorDetailRecipesTitle => 'You can make these';
 
   @override
@@ -238,4 +232,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get liquorDetailRecipesEmpty =>
       'No recommended recipes for this bottle yet';
+
+  @override
+  String get liquorDetailCategoryDescLabel => 'About this type';
+
+  @override
+  String get categoryDescSpirit =>
+      'A high-proof distilled base liquor, often used as a cocktail base.';
+
+  @override
+  String get categoryDescLiqueur =>
+      'A sweet, aromatic spirit flavored with fruit or herbs, used to add taste and aroma.';
+
+  @override
+  String get categoryDescMixer =>
+      'A non-alcoholic mixer like soda used to top up a drink.';
+
+  @override
+  String get categoryDescCitrus =>
+      'Citrus like lemon or lime that adds brightness and acidity.';
+
+  @override
+  String get categoryDescJuice =>
+      'Fruit juice that adds sweetness and fruity flavor.';
+
+  @override
+  String get categoryDescSyrup => 'A syrup used to balance sweetness.';
+
+  @override
+  String get categoryDescDairy =>
+      'Dairy like milk or cream that adds a smooth texture.';
+
+  @override
+  String get categoryDescGarnish =>
+      'A garnish that decorates the glass or adds aroma.';
+
+  @override
+  String get categoryDescOther => 'Another type of ingredient.';
 }

@@ -89,8 +89,6 @@
   "liquorDetailInfoTitle": "Bottle info",
   "liquorDetailCategoryLabel": "Type",
   "liquorDetailAbvLabel": "ABV",
-  "liquorDetailRecipeBaseLabel": "Recommendations",
-  "liquorDetailRecipeBaseValue": "Recipes that use this bottle",
   "liquorDetailRecipesTitle": "You can make these",
   "liquorDetailRecipesSummary": "{ready} ready now · {total} related recipes",
   "@liquorDetailRecipesSummary": {
@@ -99,5 +97,15 @@
       "total": { "type": "int" }
     }
   },
-  "liquorDetailRecipesEmpty": "No recommended recipes for this bottle yet"
+  "liquorDetailRecipesEmpty": "No recommended recipes for this bottle yet",
+  "liquorDetailCategoryDescLabel": "About this type",
+  "categoryDescSpirit": "A high-proof distilled base liquor, often used as a cocktail base.",
+  "categoryDescLiqueur": "A sweet, aromatic spirit flavored with fruit or herbs, used to add taste and aroma.",
+  "categoryDescMixer": "A non-alcoholic mixer like soda used to top up a drink.",
+  "categoryDescCitrus": "Citrus like lemon or lime that adds brightness and acidity.",
+  "categoryDescJuice": "Fruit juice that adds sweetness and fruity flavor.",
+  "categoryDescSyrup": "A syrup used to balance sweetness.",
+  "categoryDescDairy": "Dairy like milk or cream that adds a smooth texture.",
+  "categoryDescGarnish": "A garnish that decorates the glass or adds aroma.",
+  "categoryDescOther": "Another type of ingredient."
 }

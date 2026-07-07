@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../ingredients/category_description.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../../recipes/data/recipe_availability_calculator.dart';
@@ -219,10 +220,21 @@ class _InfoSection extends StatelessWidget {
               label: l10n.liquorDetailAbvLabel,
               value: l10n.abvLabel(formatAbv(userIngredient.abv!)),
             ),
-          _InfoRow(
-            label: l10n.liquorDetailRecipeBaseLabel,
-            value: l10n.liquorDetailRecipeBaseValue,
-          ),
+          if (ingredient != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              l10n.liquorDetailCategoryDescLabel,
+              style: TextStyle(
+                fontSize: 13,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              categoryDescription(l10n, ingredient!.category),
+              style: const TextStyle(fontSize: 14, height: 1.5),
+            ),
+          ],
         ],
       ),
     );

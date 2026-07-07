@@ -500,18 +500,6 @@ abstract class AppLocalizations {
   /// **'도수'**
   String get liquorDetailAbvLabel;
 
-  /// No description provided for @liquorDetailRecipeBaseLabel.
-  ///
-  /// In ko, this message translates to:
-  /// **'추천 기준'**
-  String get liquorDetailRecipeBaseLabel;
-
-  /// No description provided for @liquorDetailRecipeBaseValue.
-  ///
-  /// In ko, this message translates to:
-  /// **'이 술이 들어가는 레시피'**
-  String get liquorDetailRecipeBaseValue;
-
   /// No description provided for @liquorDetailRecipesTitle.
   ///
   /// In ko, this message translates to:
@@ -529,6 +517,66 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'아직 이 술로 추천할 레시피가 없어요'**
   String get liquorDetailRecipesEmpty;
+
+  /// No description provided for @liquorDetailCategoryDescLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'종류 설명'**
+  String get liquorDetailCategoryDescLabel;
+
+  /// No description provided for @categoryDescSpirit.
+  ///
+  /// In ko, this message translates to:
+  /// **'증류해서 만든 도수 높은 기본 술이에요. 칵테일의 베이스로 자주 쓰여요.'**
+  String get categoryDescSpirit;
+
+  /// No description provided for @categoryDescLiqueur.
+  ///
+  /// In ko, this message translates to:
+  /// **'과일·향료 등을 더해 달고 향이 진한 술이에요. 맛과 향을 더할 때 써요.'**
+  String get categoryDescLiqueur;
+
+  /// No description provided for @categoryDescMixer.
+  ///
+  /// In ko, this message translates to:
+  /// **'탄산음료처럼 술과 섞어 잔을 채우는 재료예요.'**
+  String get categoryDescMixer;
+
+  /// No description provided for @categoryDescCitrus.
+  ///
+  /// In ko, this message translates to:
+  /// **'레몬·라임 같은 감귤류로 상큼함과 산미를 더해요.'**
+  String get categoryDescCitrus;
+
+  /// No description provided for @categoryDescJuice.
+  ///
+  /// In ko, this message translates to:
+  /// **'과일 주스로 단맛과 과일향을 더해요.'**
+  String get categoryDescJuice;
+
+  /// No description provided for @categoryDescSyrup.
+  ///
+  /// In ko, this message translates to:
+  /// **'단맛을 조절하는 시럽류예요.'**
+  String get categoryDescSyrup;
+
+  /// No description provided for @categoryDescDairy.
+  ///
+  /// In ko, this message translates to:
+  /// **'우유·크림처럼 부드러운 질감을 더하는 재료예요.'**
+  String get categoryDescDairy;
+
+  /// No description provided for @categoryDescGarnish.
+  ///
+  /// In ko, this message translates to:
+  /// **'잔을 장식하거나 향을 얹는 재료예요.'**
+  String get categoryDescGarnish;
+
+  /// No description provided for @categoryDescOther.
+  ///
+  /// In ko, this message translates to:
+  /// **'그 밖의 재료예요.'**
+  String get categoryDescOther;
 }
 
 class _AppLocalizationsDelegate

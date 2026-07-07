@@ -218,12 +218,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get liquorDetailAbvLabel => '도수';
 
   @override
-  String get liquorDetailRecipeBaseLabel => '추천 기준';
-
-  @override
-  String get liquorDetailRecipeBaseValue => '이 술이 들어가는 레시피';
-
-  @override
   String get liquorDetailRecipesTitle => '이 술로 만들 수 있어요';
 
   @override
@@ -233,4 +227,34 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get liquorDetailRecipesEmpty => '아직 이 술로 추천할 레시피가 없어요';
+
+  @override
+  String get liquorDetailCategoryDescLabel => '종류 설명';
+
+  @override
+  String get categoryDescSpirit => '증류해서 만든 도수 높은 기본 술이에요. 칵테일의 베이스로 자주 쓰여요.';
+
+  @override
+  String get categoryDescLiqueur => '과일·향료 등을 더해 달고 향이 진한 술이에요. 맛과 향을 더할 때 써요.';
+
+  @override
+  String get categoryDescMixer => '탄산음료처럼 술과 섞어 잔을 채우는 재료예요.';
+
+  @override
+  String get categoryDescCitrus => '레몬·라임 같은 감귤류로 상큼함과 산미를 더해요.';
+
+  @override
+  String get categoryDescJuice => '과일 주스로 단맛과 과일향을 더해요.';
+
+  @override
+  String get categoryDescSyrup => '단맛을 조절하는 시럽류예요.';
+
+  @override
+  String get categoryDescDairy => '우유·크림처럼 부드러운 질감을 더하는 재료예요.';
+
+  @override
+  String get categoryDescGarnish => '잔을 장식하거나 향을 얹는 재료예요.';
+
+  @override
+  String get categoryDescOther => '그 밖의 재료예요.';
 }
