@@ -24,4 +24,29 @@ class UserIngredient {
 
   final DateTime? addedAt;
   final String? memo;
+
+  static const _unset = Object();
+
+  /// Returns a copy with the given fields replaced. Nullable fields accept an
+  /// explicit `null` to clear them; omitting an argument keeps the current
+  /// value.
+  UserIngredient copyWith({
+    String? ingredientId,
+    Object? productName = _unset,
+    Object? abv = _unset,
+    Object? photoPath = _unset,
+    Object? addedAt = _unset,
+    Object? memo = _unset,
+  }) {
+    return UserIngredient(
+      ingredientId: ingredientId ?? this.ingredientId,
+      productName: productName == _unset
+          ? this.productName
+          : productName as String?,
+      abv: abv == _unset ? this.abv : abv as double?,
+      photoPath: photoPath == _unset ? this.photoPath : photoPath as String?,
+      addedAt: addedAt == _unset ? this.addedAt : addedAt as DateTime?,
+      memo: memo == _unset ? this.memo : memo as String?,
+    );
+  }
 }

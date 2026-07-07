@@ -189,6 +189,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteIngredient => 'Delete ingredient';
 
   @override
+  String get editIngredient => 'Edit';
+
+  @override
+  String get editLiquorTitle => 'Edit bottle info';
+
+  @override
+  String get editProductNameLabel => 'Product name';
+
+  @override
+  String get editProductNameHint => 'e.g. Seagram\'s Gin';
+
+  @override
+  String get editAbvLabel => 'ABV (%)';
+
+  @override
+  String get editAbvHint => 'e.g. 40';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
   String get liquorDetailInfoTitle => 'Bottle info';
 
   @override

@@ -62,6 +62,16 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
     if (current == null) return;
     state = AsyncData([...current, ingredient]);
   }
+
+  /// Replaces the owned item matching [ingredientId] with [updated].
+  void updateItem(String ingredientId, UserIngredient updated) {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData([
+      for (final item in current)
+        if (item.ingredientId == ingredientId) updated else item,
+    ]);
+  }
 }
 
 final userIngredientsProvider =

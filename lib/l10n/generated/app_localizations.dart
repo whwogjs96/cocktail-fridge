@@ -434,6 +434,54 @@ abstract class AppLocalizations {
   /// **'재료 삭제'**
   String get deleteIngredient;
 
+  /// No description provided for @editIngredient.
+  ///
+  /// In ko, this message translates to:
+  /// **'수정'**
+  String get editIngredient;
+
+  /// No description provided for @editLiquorTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'술 정보 수정'**
+  String get editLiquorTitle;
+
+  /// No description provided for @editProductNameLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'제품 이름'**
+  String get editProductNameLabel;
+
+  /// No description provided for @editProductNameHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'예: 시그램 진'**
+  String get editProductNameHint;
+
+  /// No description provided for @editAbvLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'도수 (%)'**
+  String get editAbvLabel;
+
+  /// No description provided for @editAbvHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'예: 40'**
+  String get editAbvHint;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get commonCancel;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In ko, this message translates to:
+  /// **'저장'**
+  String get commonSave;
+
   /// No description provided for @liquorDetailInfoTitle.
   ///
   /// In ko, this message translates to:

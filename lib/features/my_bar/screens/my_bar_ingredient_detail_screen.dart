@@ -10,11 +10,13 @@ import '../../recipes/models/recipe_sort.dart';
 import '../../recipes/providers/recipe_providers.dart';
 import '../../recipes/screens/recipes_screen.dart';
 import '../../recipes/widgets/recipe_card.dart';
+import '../../../shared/utils/abv_format.dart';
+import '../widgets/edit_liquor_dialog.dart';
 
 class MyBarIngredientDetailScreen extends ConsumerWidget {
-  const MyBarIngredientDetailScreen({super.key, required this.userIngredient});
+  const MyBarIngredientDetailScreen({super.key, required this.ingredientId});
 
-  final UserIngredient userIngredient;
+  final String ingredientId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,6 +24,19 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
     final ingredientsById =
         ref.watch(ingredientsByIdProvider).value ?? const {};
     final availabilityAsync = ref.watch(recipeAvailabilityProvider);
+
+    // Read the live owned item so edits reflect immediately.
+    final userIngredient = ref
+        .watch(userIngredientsProvider)
+        .value
+        ?.where((item) => item.ingredientId == ingredientId)
+        .firstOrNull;
+
+    // Removed (e.g. deleted from another screen) — bail out.
+    if (userIngredient == null) {
+      return const Scaffold(body: SizedBox.shrink());
+    }
+
     final ingredient = ingredientsById[userIngredient.ingredientId];
     final title = userIngredient.productName ?? ingredient?.name ?? '';
 
@@ -29,6 +44,21 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
         actions: [
+          IconButton(
+            tooltip: l10n.editIngredient,
+            onPressed: () async {
+              final updated = await showEditLiquorDialog(
+                context,
+                userIngredient,
+              );
+              if (updated != null) {
+                ref
+                    .read(userIngredientsProvider.notifier)
+                    .updateItem(ingredientId, updated);
+              }
+            },
+            icon: const Icon(Icons.edit_outlined),
+          ),
           IconButton(
             tooltip: l10n.deleteIngredient,
             onPressed: () {
@@ -78,7 +108,7 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
   ) {
     final related = allAvailability.where((availability) {
       return availability.recipe.ingredients.any(
-        (ingredient) => ingredient.ingredientId == userIngredient.ingredientId,
+        (ingredient) => ingredient.ingredientId == ingredientId,
       );
     }).toList();
 
@@ -101,7 +131,7 @@ class _LiquorHeader extends StatelessWidget {
     final category = ingredient?.name ?? '';
     final abv = userIngredient.abv;
     final subtitle = abv != null
-        ? l10n.liquorCategoryAbv(category, _formatAbv(abv))
+        ? l10n.liquorCategoryAbv(category, formatAbv(abv))
         : category;
 
     return Row(
@@ -187,7 +217,7 @@ class _InfoSection extends StatelessWidget {
           if (userIngredient.abv != null)
             _InfoRow(
               label: l10n.liquorDetailAbvLabel,
-              value: l10n.abvLabel(_formatAbv(userIngredient.abv!)),
+              value: l10n.abvLabel(formatAbv(userIngredient.abv!)),
             ),
           _InfoRow(
             label: l10n.liquorDetailRecipeBaseLabel,
@@ -373,10 +403,4 @@ class _RecipeRecommendationList extends StatelessWidget {
       ),
     );
   }
-}
-
-String _formatAbv(double abv) {
-  return abv == abv.roundToDouble()
-      ? abv.toStringAsFixed(0)
-      : abv.toStringAsFixed(1);
 }

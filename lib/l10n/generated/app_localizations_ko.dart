@@ -185,6 +185,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deleteIngredient => '재료 삭제';
 
   @override
+  String get editIngredient => '수정';
+
+  @override
+  String get editLiquorTitle => '술 정보 수정';
+
+  @override
+  String get editProductNameLabel => '제품 이름';
+
+  @override
+  String get editProductNameHint => '예: 시그램 진';
+
+  @override
+  String get editAbvLabel => '도수 (%)';
+
+  @override
+  String get editAbvHint => '예: 40';
+
+  @override
+  String get commonCancel => '취소';
+
+  @override
+  String get commonSave => '저장';
+
+  @override
   String get liquorDetailInfoTitle => '술 정보';
 
   @override

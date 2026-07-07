@@ -5,6 +5,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../../recipes/providers/recipe_providers.dart';
+import '../../../shared/utils/abv_format.dart';
 import 'my_bar_ingredient_detail_screen.dart';
 
 class MyBarScreen extends ConsumerWidget {
@@ -90,8 +91,9 @@ class MyBarScreen extends ConsumerWidget {
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) =>
-                            MyBarIngredientDetailScreen(userIngredient: liquor),
+                        builder: (_) => MyBarIngredientDetailScreen(
+                          ingredientId: liquor.ingredientId,
+                        ),
                       ),
                     );
                   },
@@ -226,7 +228,7 @@ class _LiquorTile extends StatelessWidget {
     final abv = userIngredient.abv;
 
     final subtitle = abv != null
-        ? l10n.liquorCategoryAbv(category, _formatAbv(abv))
+        ? l10n.liquorCategoryAbv(category, formatAbv(abv))
         : category;
 
     return Material(
@@ -328,10 +330,4 @@ class _MixerWrap extends StatelessWidget {
       ],
     );
   }
-}
-
-String _formatAbv(double abv) {
-  return abv == abv.roundToDouble()
-      ? abv.toStringAsFixed(0)
-      : abv.toStringAsFixed(1);
 }

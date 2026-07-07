@@ -7,6 +7,7 @@ import '../models/recipe_availability.dart';
 import '../models/recipe_difficulty.dart';
 import '../models/recipe_ingredient.dart';
 import '../providers/recipe_providers.dart';
+import '../../../shared/utils/abv_format.dart';
 
 class RecipeDetailScreen extends ConsumerWidget {
   const RecipeDetailScreen({super.key, required this.recipeId});
@@ -106,7 +107,7 @@ class _DetailView extends StatelessWidget {
                         _MetaBadge(
                           text:
                               '${_difficultyLabel(l10n, recipe.difficulty)} · '
-                              '${l10n.abvLabel(_formatAbv(recipe.alcoholByVolume))}',
+                              '${l10n.abvLabel(formatAbv(recipe.alcoholByVolume))}',
                         ),
                       ],
                     ),
@@ -478,10 +479,4 @@ String _difficultyLabel(AppLocalizations l10n, RecipeDifficulty difficulty) {
     case RecipeDifficulty.hard:
       return l10n.difficultyHard;
   }
-}
-
-String _formatAbv(double abv) {
-  return abv == abv.roundToDouble()
-      ? abv.toStringAsFixed(0)
-      : abv.toStringAsFixed(1);
 }
