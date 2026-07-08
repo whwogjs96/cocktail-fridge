@@ -577,6 +577,108 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'그 밖의 재료예요.'**
   String get categoryDescOther;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'설정'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLoginTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인하고 백업하기'**
+  String get settingsLoginTitle;
+
+  /// No description provided for @settingsLoginSubtitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'내 술장·좋아요를 기기 간 동기화해요'**
+  String get settingsLoginSubtitle;
+
+  /// No description provided for @settingsSectionData.
+  ///
+  /// In ko, this message translates to:
+  /// **'데이터'**
+  String get settingsSectionData;
+
+  /// No description provided for @settingsRemoteStorage.
+  ///
+  /// In ko, this message translates to:
+  /// **'원격 저장'**
+  String get settingsRemoteStorage;
+
+  /// No description provided for @settingsRemoteStorageValue.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인 필요'**
+  String get settingsRemoteStorageValue;
+
+  /// No description provided for @settingsSyncStatus.
+  ///
+  /// In ko, this message translates to:
+  /// **'동기화 상태'**
+  String get settingsSyncStatus;
+
+  /// No description provided for @settingsSyncStatusValue.
+  ///
+  /// In ko, this message translates to:
+  /// **'로컬에만 저장됨'**
+  String get settingsSyncStatusValue;
+
+  /// No description provided for @settingsSectionApp.
+  ///
+  /// In ko, this message translates to:
+  /// **'앱 설정'**
+  String get settingsSectionApp;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In ko, this message translates to:
+  /// **'언어'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageValue.
+  ///
+  /// In ko, this message translates to:
+  /// **'시스템 기본'**
+  String get settingsLanguageValue;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In ko, this message translates to:
+  /// **'테마'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeValue.
+  ///
+  /// In ko, this message translates to:
+  /// **'밝게'**
+  String get settingsThemeValue;
+
+  /// No description provided for @settingsSectionInfo.
+  ///
+  /// In ko, this message translates to:
+  /// **'정보'**
+  String get settingsSectionInfo;
+
+  /// No description provided for @settingsContact.
+  ///
+  /// In ko, this message translates to:
+  /// **'문의하기'**
+  String get settingsContact;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In ko, this message translates to:
+  /// **'버전 정보'**
+  String get settingsVersion;
+
+  /// No description provided for @settingsComingSoon.
+  ///
+  /// In ko, this message translates to:
+  /// **'준비 중인 기능이에요'**
+  String get settingsComingSoon;
 }
 
 class _AppLocalizationsDelegate

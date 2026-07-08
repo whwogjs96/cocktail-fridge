@@ -107,5 +107,22 @@
   "categoryDescSyrup": "단맛을 조절하는 시럽류예요.",
   "categoryDescDairy": "우유·크림처럼 부드러운 질감을 더하는 재료예요.",
   "categoryDescGarnish": "잔을 장식하거나 향을 얹는 재료예요.",
-  "categoryDescOther": "그 밖의 재료예요."
+  "categoryDescOther": "그 밖의 재료예요.",
+  "settingsTitle": "설정",
+  "settingsLoginTitle": "로그인하고 백업하기",
+  "settingsLoginSubtitle": "내 술장·좋아요를 기기 간 동기화해요",
+  "settingsSectionData": "데이터",
+  "settingsRemoteStorage": "원격 저장",
+  "settingsRemoteStorageValue": "로그인 필요",
+  "settingsSyncStatus": "동기화 상태",
+  "settingsSyncStatusValue": "로컬에만 저장됨",
+  "settingsSectionApp": "앱 설정",
+  "settingsLanguage": "언어",
+  "settingsLanguageValue": "시스템 기본",
+  "settingsTheme": "테마",
+  "settingsThemeValue": "밝게",
+  "settingsSectionInfo": "정보",
+  "settingsContact": "문의하기",
+  "settingsVersion": "버전 정보",
+  "settingsComingSoon": "준비 중인 기능이에요"
 }

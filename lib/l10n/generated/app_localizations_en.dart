@@ -269,4 +269,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryDescOther => 'Another type of ingredient.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLoginTitle => 'Sign in and back up';
+
+  @override
+  String get settingsLoginSubtitle =>
+      'Sync your bar and favorites across devices';
+
+  @override
+  String get settingsSectionData => 'Data';
+
+  @override
+  String get settingsRemoteStorage => 'Remote storage';
+
+  @override
+  String get settingsRemoteStorageValue => 'Sign-in required';
+
+  @override
+  String get settingsSyncStatus => 'Sync status';
+
+  @override
+  String get settingsSyncStatusValue => 'Stored locally only';
+
+  @override
+  String get settingsSectionApp => 'App settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageValue => 'System default';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsThemeValue => 'Light';
+
+  @override
+  String get settingsSectionInfo => 'About';
+
+  @override
+  String get settingsContact => 'Contact us';
+
+  @override
+  String get settingsVersion => 'Version';
+
+  @override
+  String get settingsComingSoon => 'Coming soon';
 }

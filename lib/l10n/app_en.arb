@@ -107,5 +107,22 @@
   "categoryDescSyrup": "A syrup used to balance sweetness.",
   "categoryDescDairy": "Dairy like milk or cream that adds a smooth texture.",
   "categoryDescGarnish": "A garnish that decorates the glass or adds aroma.",
-  "categoryDescOther": "Another type of ingredient."
+  "categoryDescOther": "Another type of ingredient.",
+  "settingsTitle": "Settings",
+  "settingsLoginTitle": "Sign in and back up",
+  "settingsLoginSubtitle": "Sync your bar and favorites across devices",
+  "settingsSectionData": "Data",
+  "settingsRemoteStorage": "Remote storage",
+  "settingsRemoteStorageValue": "Sign-in required",
+  "settingsSyncStatus": "Sync status",
+  "settingsSyncStatusValue": "Stored locally only",
+  "settingsSectionApp": "App settings",
+  "settingsLanguage": "Language",
+  "settingsLanguageValue": "System default",
+  "settingsTheme": "Theme",
+  "settingsThemeValue": "Light",
+  "settingsSectionInfo": "About",
+  "settingsContact": "Contact us",
+  "settingsVersion": "Version",
+  "settingsComingSoon": "Coming soon"
 }

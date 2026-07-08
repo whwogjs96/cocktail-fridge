@@ -257,4 +257,55 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get categoryDescOther => '그 밖의 재료예요.';
+
+  @override
+  String get settingsTitle => '설정';
+
+  @override
+  String get settingsLoginTitle => '로그인하고 백업하기';
+
+  @override
+  String get settingsLoginSubtitle => '내 술장·좋아요를 기기 간 동기화해요';
+
+  @override
+  String get settingsSectionData => '데이터';
+
+  @override
+  String get settingsRemoteStorage => '원격 저장';
+
+  @override
+  String get settingsRemoteStorageValue => '로그인 필요';
+
+  @override
+  String get settingsSyncStatus => '동기화 상태';
+
+  @override
+  String get settingsSyncStatusValue => '로컬에만 저장됨';
+
+  @override
+  String get settingsSectionApp => '앱 설정';
+
+  @override
+  String get settingsLanguage => '언어';
+
+  @override
+  String get settingsLanguageValue => '시스템 기본';
+
+  @override
+  String get settingsTheme => '테마';
+
+  @override
+  String get settingsThemeValue => '밝게';
+
+  @override
+  String get settingsSectionInfo => '정보';
+
+  @override
+  String get settingsContact => '문의하기';
+
+  @override
+  String get settingsVersion => '버전 정보';
+
+  @override
+  String get settingsComingSoon => '준비 중인 기능이에요';
 }

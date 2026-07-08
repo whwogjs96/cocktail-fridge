@@ -7,6 +7,7 @@ import '../../ingredients/models/user_ingredient.dart';
 import '../../recipes/providers/recipe_providers.dart';
 import '../../../shared/utils/abv_format.dart';
 import 'my_bar_ingredient_detail_screen.dart';
+import 'settings_screen.dart';
 
 class MyBarScreen extends ConsumerWidget {
   const MyBarScreen({super.key});
@@ -45,7 +46,11 @@ class MyBarScreen extends ConsumerWidget {
           actions: [
             IconButton(
               tooltip: l10n.tooltipSettings,
-              onPressed: () {},
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SettingsScreen(),
+                ),
+              ),
               icon: const Icon(Icons.settings_outlined),
             ),
           ],
