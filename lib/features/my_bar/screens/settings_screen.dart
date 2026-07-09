@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../app/locale_provider.dart';
+import '../../../app/theme_provider.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -51,10 +52,47 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
+  String _themeLabel(AppLocalizations l10n, AppThemeSetting setting) {
+    switch (setting) {
+      case AppThemeSetting.system:
+        return l10n.themeSystem;
+      case AppThemeSetting.light:
+        return l10n.themeLight;
+      case AppThemeSetting.dark:
+        return l10n.themeDark;
+    }
+  }
+
+  Future<void> _pickTheme(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final current = ref.read(appThemeProvider);
+    final selected = await showModalBottomSheet<AppThemeSetting>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final setting in AppThemeSetting.values)
+              RadioListTile<AppThemeSetting>(
+                value: setting,
+                groupValue: current,
+                title: Text(_themeLabel(l10n, setting)),
+                onChanged: (value) => Navigator.of(context).pop(value),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (selected != null) {
+      await ref.read(appThemeProvider.notifier).set(selected);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final language = ref.watch(appLanguageProvider);
+    final themeSetting = ref.watch(appThemeProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -93,9 +131,9 @@ class SettingsScreen extends ConsumerWidget {
           _SettingRow(
             icon: Icons.dark_mode_outlined,
             title: l10n.settingsTheme,
-            trailingText: l10n.settingsThemeValue,
+            trailingText: _themeLabel(l10n, themeSetting),
             showChevron: true,
-            onTap: () => _showComingSoon(context),
+            onTap: () => _pickTheme(context, ref),
           ),
           _SectionLabel(text: l10n.settingsSectionInfo),
           _SettingRow(

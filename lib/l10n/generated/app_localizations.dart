@@ -674,6 +674,24 @@ abstract class AppLocalizations {
   /// **'밝게'**
   String get settingsThemeValue;
 
+  /// No description provided for @themeSystem.
+  ///
+  /// In ko, this message translates to:
+  /// **'시스템 기본'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In ko, this message translates to:
+  /// **'밝게'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In ko, this message translates to:
+  /// **'어둡게'**
+  String get themeDark;
+
   /// No description provided for @settingsSectionInfo.
   ///
   /// In ko, this message translates to:

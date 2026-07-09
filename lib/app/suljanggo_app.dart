@@ -5,6 +5,7 @@ import '../l10n/generated/app_localizations.dart';
 import 'app_theme.dart';
 import 'locale_provider.dart';
 import 'splash_screen.dart';
+import 'theme_provider.dart';
 
 class SuljanggoApp extends ConsumerWidget {
   const SuljanggoApp({super.key});
@@ -12,11 +13,14 @@ class SuljanggoApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(appLanguageProvider);
+    final themeSetting = ref.watch(appThemeProvider);
 
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: themeSetting.themeMode,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: language.locale,

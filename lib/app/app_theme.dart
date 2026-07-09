@@ -3,28 +3,51 @@ import 'package:flutter/material.dart';
 class AppTheme {
   const AppTheme._();
 
-  static ThemeData get light {
-    const seedColor = Color(0xFF42B883);
-    const backgroundColor = Color(0xFFFFFBF5);
+  static const _seedColor = Color(0xFF42B883);
 
+  static ThemeData get light {
+    const backgroundColor = Color(0xFFFFFBF5);
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: seedColor,
+      seedColor: _seedColor,
       brightness: Brightness.light,
       surface: Colors.white,
     );
+    return _build(
+      colorScheme: colorScheme,
+      backgroundColor: backgroundColor,
+      surfaceColor: Colors.white,
+    );
+  }
 
+  static ThemeData get dark {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: _seedColor,
+      brightness: Brightness.dark,
+    );
+    return _build(
+      colorScheme: colorScheme,
+      backgroundColor: colorScheme.surface,
+      surfaceColor: colorScheme.surfaceContainerHigh,
+    );
+  }
+
+  static ThemeData _build({
+    required ColorScheme colorScheme,
+    required Color backgroundColor,
+    required Color surfaceColor,
+  }) {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: backgroundColor,
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: backgroundColor,
-        foregroundColor: Color(0xFF222222),
+        foregroundColor: colorScheme.onSurface,
         centerTitle: false,
         elevation: 0,
       ),
       cardTheme: CardThemeData(
-        color: Colors.white,
+        color: surfaceColor,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
@@ -33,7 +56,7 @@ class AppTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: Colors.white,
+        backgroundColor: surfaceColor,
         indicatorColor: colorScheme.primaryContainer,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
@@ -44,7 +67,7 @@ class AppTheme {
         }),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: Colors.white,
+        backgroundColor: surfaceColor,
         selectedColor: colorScheme.primaryContainer,
         side: BorderSide(color: colorScheme.outlineVariant),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

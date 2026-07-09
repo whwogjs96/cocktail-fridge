@@ -307,6 +307,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsThemeValue => '밝게';
 
   @override
+  String get themeSystem => '시스템 기본';
+
+  @override
+  String get themeLight => '밝게';
+
+  @override
+  String get themeDark => '어둡게';
+
+  @override
   String get settingsSectionInfo => '정보';
 
   @override
