@@ -644,6 +644,24 @@ abstract class AppLocalizations {
   /// **'시스템 기본'**
   String get settingsLanguageValue;
 
+  /// No description provided for @languageSystem.
+  ///
+  /// In ko, this message translates to:
+  /// **'시스템 기본'**
+  String get languageSystem;
+
+  /// No description provided for @languageKorean.
+  ///
+  /// In ko, this message translates to:
+  /// **'한국어'**
+  String get languageKorean;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In ko, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
   /// No description provided for @settingsTheme.
   ///
   /// In ko, this message translates to:

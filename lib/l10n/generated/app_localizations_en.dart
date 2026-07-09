@@ -305,6 +305,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageValue => 'System default';
 
   @override
+  String get languageSystem => 'System default';
+
+  @override
+  String get languageKorean => '한국어';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
   String get settingsTheme => 'Theme';
 
   @override

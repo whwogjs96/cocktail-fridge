@@ -292,6 +292,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLanguageValue => '시스템 기본';
 
   @override
+  String get languageSystem => '시스템 기본';
+
+  @override
+  String get languageKorean => '한국어';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
   String get settingsTheme => '테마';
 
   @override

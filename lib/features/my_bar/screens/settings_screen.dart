@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../../app/locale_provider.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   void _showComingSoon(BuildContext context) {
@@ -13,9 +15,46 @@ class SettingsScreen extends StatelessWidget {
       ..showSnackBar(SnackBar(content: Text(l10n.settingsComingSoon)));
   }
 
-  @override
-  Widget build(BuildContext context) {
+  String _languageLabel(AppLocalizations l10n, AppLanguage language) {
+    switch (language) {
+      case AppLanguage.system:
+        return l10n.languageSystem;
+      case AppLanguage.korean:
+        return l10n.languageKorean;
+      case AppLanguage.english:
+        return l10n.languageEnglish;
+    }
+  }
+
+  Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
+    final current = ref.read(appLanguageProvider);
+    final selected = await showModalBottomSheet<AppLanguage>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final language in AppLanguage.values)
+              RadioListTile<AppLanguage>(
+                value: language,
+                groupValue: current,
+                title: Text(_languageLabel(l10n, language)),
+                onChanged: (value) => Navigator.of(context).pop(value),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (selected != null) {
+      await ref.read(appLanguageProvider.notifier).set(selected);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final language = ref.watch(appLanguageProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -47,9 +86,9 @@ class SettingsScreen extends StatelessWidget {
           _SettingRow(
             icon: Icons.language,
             title: l10n.settingsLanguage,
-            trailingText: l10n.settingsLanguageValue,
+            trailingText: _languageLabel(l10n, language),
             showChevron: true,
-            onTap: () => _showComingSoon(context),
+            onTap: () => _pickLanguage(context, ref),
           ),
           _SettingRow(
             icon: Icons.dark_mode_outlined,
