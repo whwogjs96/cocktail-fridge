@@ -29,9 +29,14 @@ ProviderContainer _containerWith(List<UserIngredient> owned) {
 }
 
 void main() {
-  test('updateItem replaces product name and abv', () async {
+  test('updateItem replaces the matching instance only', () async {
     final container = _containerWith(const [
-      UserIngredient(ingredientId: 'gin', productName: '시그램 진', abv: 40),
+      UserIngredient(
+        instanceId: 'a',
+        ingredientId: 'gin',
+        productName: '시그램 진',
+        abv: 40,
+      ),
     ]);
     addTearDown(container.dispose);
 
@@ -39,8 +44,9 @@ void main() {
     container
         .read(userIngredientsProvider.notifier)
         .updateItem(
-          'gin',
+          'a',
           const UserIngredient(
+            instanceId: 'a',
             ingredientId: 'gin',
             productName: '봄베이 사파이어',
             abv: 47,
@@ -52,8 +58,34 @@ void main() {
     expect(list.single.abv, 47);
   });
 
+  test('multiple products of the same ingredient can coexist', () async {
+    final container = _containerWith(const [
+      UserIngredient(instanceId: 'a', ingredientId: 'gin', productName: '시그램 진'),
+    ]);
+    addTearDown(container.dispose);
+
+    await container.read(userIngredientsProvider.future);
+    final notifier = container.read(userIngredientsProvider.notifier);
+    notifier.add(
+      const UserIngredient(
+        instanceId: 'b',
+        ingredientId: 'gin',
+        productName: '봄베이 사파이어',
+      ),
+    );
+
+    var list = container.read(userIngredientsProvider).value!;
+    expect(list.length, 2);
+    expect(list.where((i) => i.ingredientId == 'gin').length, 2);
+
+    // Removing one instance leaves the other.
+    notifier.remove('a');
+    list = container.read(userIngredientsProvider).value!;
+    expect(list.single.instanceId, 'b');
+  });
+
   test('copyWith clears a nullable field with explicit null', () {
-    const item = UserIngredient(ingredientId: 'gin', abv: 40);
+    const item = UserIngredient(instanceId: 'a', ingredientId: 'gin', abv: 40);
     final cleared = item.copyWith(abv: null);
     expect(cleared.abv, isNull);
     expect(cleared.ingredientId, 'gin');
@@ -61,6 +93,7 @@ void main() {
 
   test('copyWith keeps omitted fields unchanged', () {
     const item = UserIngredient(
+      instanceId: 'a',
       ingredientId: 'gin',
       productName: '시그램 진',
       abv: 40,

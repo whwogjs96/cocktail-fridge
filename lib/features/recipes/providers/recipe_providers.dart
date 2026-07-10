@@ -49,11 +49,11 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
     return ref.watch(ingredientRepositoryProvider).fetchUserIngredients();
   }
 
-  void remove(String ingredientId) {
+  void remove(String instanceId) {
     final current = state.value;
     if (current == null) return;
     state = AsyncData(
-      current.where((item) => item.ingredientId != ingredientId).toList(),
+      current.where((item) => item.instanceId != instanceId).toList(),
     );
   }
 
@@ -63,13 +63,13 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
     state = AsyncData([...current, ingredient]);
   }
 
-  /// Replaces the owned item matching [ingredientId] with [updated].
-  void updateItem(String ingredientId, UserIngredient updated) {
+  /// Replaces the owned item matching [instanceId] with [updated].
+  void updateItem(String instanceId, UserIngredient updated) {
     final current = state.value;
     if (current == null) return;
     state = AsyncData([
       for (final item in current)
-        if (item.ingredientId == ingredientId) updated else item,
+        if (item.instanceId == instanceId) updated else item,
     ]);
   }
 }

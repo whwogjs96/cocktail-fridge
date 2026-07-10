@@ -189,6 +189,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteIngredient => 'Delete ingredient';
 
   @override
+  String get addIngredientTitle => 'Add ingredient';
+
+  @override
+  String get addSearchHint => 'Search ingredients';
+
+  @override
+  String get addFilterAll => 'All';
+
+  @override
+  String get addFilterLiquor => 'Liquor';
+
+  @override
+  String get addFilterMixer => 'Extras';
+
+  @override
+  String get addManualEntry => 'Add manually';
+
+  @override
+  String get addManualEntrySubtitle => 'Not in the list';
+
+  @override
+  String addSheetTitle(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get addPhotoOptional => 'Add photo (optional)';
+
+  @override
+  String get addProductNameOptional => 'Product name (optional)';
+
+  @override
+  String get addAbvOptional => 'ABV (%) (optional)';
+
+  @override
+  String get addSubmit => 'Add';
+
+  @override
+  String addedSnack(String name) {
+    return '$name added';
+  }
+
+  @override
+  String get addAllOwnedEmpty => 'You already have every ingredient available';
+
+  @override
   String get editIngredient => 'Edit';
 
   @override

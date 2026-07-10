@@ -434,6 +434,90 @@ abstract class AppLocalizations {
   /// **'재료 삭제'**
   String get deleteIngredient;
 
+  /// No description provided for @addIngredientTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'재료 추가'**
+  String get addIngredientTitle;
+
+  /// No description provided for @addSearchHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'재료 이름 검색'**
+  String get addSearchHint;
+
+  /// No description provided for @addFilterAll.
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get addFilterAll;
+
+  /// No description provided for @addFilterLiquor.
+  ///
+  /// In ko, this message translates to:
+  /// **'술'**
+  String get addFilterLiquor;
+
+  /// No description provided for @addFilterMixer.
+  ///
+  /// In ko, this message translates to:
+  /// **'부재료'**
+  String get addFilterMixer;
+
+  /// No description provided for @addManualEntry.
+  ///
+  /// In ko, this message translates to:
+  /// **'직접 추가하기'**
+  String get addManualEntry;
+
+  /// No description provided for @addManualEntrySubtitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'목록에 없는 재료'**
+  String get addManualEntrySubtitle;
+
+  /// No description provided for @addSheetTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} 추가'**
+  String addSheetTitle(String name);
+
+  /// No description provided for @addPhotoOptional.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 추가 (선택)'**
+  String get addPhotoOptional;
+
+  /// No description provided for @addProductNameOptional.
+  ///
+  /// In ko, this message translates to:
+  /// **'제품 이름 (선택)'**
+  String get addProductNameOptional;
+
+  /// No description provided for @addAbvOptional.
+  ///
+  /// In ko, this message translates to:
+  /// **'도수 (%) (선택)'**
+  String get addAbvOptional;
+
+  /// No description provided for @addSubmit.
+  ///
+  /// In ko, this message translates to:
+  /// **'추가하기'**
+  String get addSubmit;
+
+  /// No description provided for @addedSnack.
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} 추가됨'**
+  String addedSnack(String name);
+
+  /// No description provided for @addAllOwnedEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'추가할 수 있는 재료를 모두 보유 중이에요'**
+  String get addAllOwnedEmpty;
+
   /// No description provided for @editIngredient.
   ///
   /// In ko, this message translates to:

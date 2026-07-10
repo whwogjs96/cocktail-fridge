@@ -78,6 +78,30 @@
     }
   },
   "deleteIngredient": "Delete ingredient",
+  "addIngredientTitle": "Add ingredient",
+  "addSearchHint": "Search ingredients",
+  "addFilterAll": "All",
+  "addFilterLiquor": "Liquor",
+  "addFilterMixer": "Extras",
+  "addManualEntry": "Add manually",
+  "addManualEntrySubtitle": "Not in the list",
+  "addSheetTitle": "Add {name}",
+  "@addSheetTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addPhotoOptional": "Add photo (optional)",
+  "addProductNameOptional": "Product name (optional)",
+  "addAbvOptional": "ABV (%) (optional)",
+  "addSubmit": "Add",
+  "addedSnack": "{name} added",
+  "@addedSnack": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addAllOwnedEmpty": "You already have every ingredient available",
   "editIngredient": "Edit",
   "editLiquorTitle": "Edit bottle info",
   "editProductNameLabel": "Product name",

@@ -117,12 +117,27 @@ const seedIngredients = <Ingredient>[
 ];
 
 const seedUserIngredients = <UserIngredient>[
-  UserIngredient(ingredientId: 'whiskey', productName: '잭 다니엘', abv: 40),
-  UserIngredient(ingredientId: 'gin', productName: '시그램 진', abv: 40),
-  UserIngredient(ingredientId: 'kahlua', productName: '깔루아', abv: 20),
-  UserIngredient(ingredientId: 'lemon'),
-  UserIngredient(ingredientId: 'lime'),
-  UserIngredient(ingredientId: 'tonic_water'),
+  UserIngredient(
+    instanceId: 'seed-whiskey',
+    ingredientId: 'whiskey',
+    productName: '잭 다니엘',
+    abv: 40,
+  ),
+  UserIngredient(
+    instanceId: 'seed-gin',
+    ingredientId: 'gin',
+    productName: '시그램 진',
+    abv: 40,
+  ),
+  UserIngredient(
+    instanceId: 'seed-kahlua',
+    ingredientId: 'kahlua',
+    productName: '깔루아',
+    abv: 20,
+  ),
+  UserIngredient(instanceId: 'seed-lemon', ingredientId: 'lemon'),
+  UserIngredient(instanceId: 'seed-lime', ingredientId: 'lime'),
+  UserIngredient(instanceId: 'seed-tonic', ingredientId: 'tonic_water'),
 ];
 
 final seedIngredientsById = {

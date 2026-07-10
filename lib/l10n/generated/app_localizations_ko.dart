@@ -185,6 +185,52 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deleteIngredient => '재료 삭제';
 
   @override
+  String get addIngredientTitle => '재료 추가';
+
+  @override
+  String get addSearchHint => '재료 이름 검색';
+
+  @override
+  String get addFilterAll => '전체';
+
+  @override
+  String get addFilterLiquor => '술';
+
+  @override
+  String get addFilterMixer => '부재료';
+
+  @override
+  String get addManualEntry => '직접 추가하기';
+
+  @override
+  String get addManualEntrySubtitle => '목록에 없는 재료';
+
+  @override
+  String addSheetTitle(String name) {
+    return '$name 추가';
+  }
+
+  @override
+  String get addPhotoOptional => '사진 추가 (선택)';
+
+  @override
+  String get addProductNameOptional => '제품 이름 (선택)';
+
+  @override
+  String get addAbvOptional => '도수 (%) (선택)';
+
+  @override
+  String get addSubmit => '추가하기';
+
+  @override
+  String addedSnack(String name) {
+    return '$name 추가됨';
+  }
+
+  @override
+  String get addAllOwnedEmpty => '추가할 수 있는 재료를 모두 보유 중이에요';
+
+  @override
   String get editIngredient => '수정';
 
   @override

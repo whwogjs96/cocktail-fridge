@@ -6,6 +6,7 @@ import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../../recipes/providers/recipe_providers.dart';
 import '../../../shared/utils/abv_format.dart';
+import 'add_ingredient_screen.dart';
 import 'my_bar_ingredient_detail_screen.dart';
 import 'settings_screen.dart';
 
@@ -79,7 +80,11 @@ class MyBarScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               FilledButton.icon(
-                onPressed: () {},
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AddIngredientScreen(),
+                  ),
+                ),
                 icon: const Icon(Icons.add),
                 label: Text(l10n.addIngredient),
               ),
@@ -97,7 +102,7 @@ class MyBarScreen extends ConsumerWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => MyBarIngredientDetailScreen(
-                          ingredientId: liquor.ingredientId,
+                          instanceId: liquor.instanceId,
                         ),
                       ),
                     );
@@ -330,7 +335,7 @@ class _MixerWrap extends StatelessWidget {
               ingredientsById[mixer.ingredientId]?.name ?? mixer.ingredientId,
             ),
             deleteIcon: const Icon(Icons.close, size: 16),
-            onDeleted: () => onDelete(mixer.ingredientId),
+            onDeleted: () => onDelete(mixer.instanceId),
           ),
       ],
     );

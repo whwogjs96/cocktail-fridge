@@ -78,6 +78,30 @@
     }
   },
   "deleteIngredient": "재료 삭제",
+  "addIngredientTitle": "재료 추가",
+  "addSearchHint": "재료 이름 검색",
+  "addFilterAll": "전체",
+  "addFilterLiquor": "술",
+  "addFilterMixer": "부재료",
+  "addManualEntry": "직접 추가하기",
+  "addManualEntrySubtitle": "목록에 없는 재료",
+  "addSheetTitle": "{name} 추가",
+  "@addSheetTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addPhotoOptional": "사진 추가 (선택)",
+  "addProductNameOptional": "제품 이름 (선택)",
+  "addAbvOptional": "도수 (%) (선택)",
+  "addSubmit": "추가하기",
+  "addedSnack": "{name} 추가됨",
+  "@addedSnack": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addAllOwnedEmpty": "추가할 수 있는 재료를 모두 보유 중이에요",
   "editIngredient": "수정",
   "editLiquorTitle": "술 정보 수정",
   "editProductNameLabel": "제품 이름",

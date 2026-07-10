@@ -15,9 +15,9 @@ import '../../../shared/utils/abv_format.dart';
 import '../widgets/edit_liquor_dialog.dart';
 
 class MyBarIngredientDetailScreen extends ConsumerWidget {
-  const MyBarIngredientDetailScreen({super.key, required this.ingredientId});
+  const MyBarIngredientDetailScreen({super.key, required this.instanceId});
 
-  final String ingredientId;
+  final String instanceId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,7 +30,7 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
     final userIngredient = ref
         .watch(userIngredientsProvider)
         .value
-        ?.where((item) => item.ingredientId == ingredientId)
+        ?.where((item) => item.instanceId == instanceId)
         .firstOrNull;
 
     // Removed (e.g. deleted from another screen) — bail out.
@@ -55,7 +55,7 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
               if (updated != null) {
                 ref
                     .read(userIngredientsProvider.notifier)
-                    .updateItem(ingredientId, updated);
+                    .updateItem(instanceId, updated);
               }
             },
             icon: const Icon(Icons.edit_outlined),
@@ -65,7 +65,7 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
             onPressed: () {
               ref
                   .read(userIngredientsProvider.notifier)
-                  .remove(userIngredient.ingredientId);
+                  .remove(userIngredient.instanceId);
               Navigator.of(context).maybePop();
             },
             icon: const Icon(Icons.delete_outline),
@@ -76,7 +76,10 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(child: Text('$error')),
         data: (allAvailability) {
-          final relatedRecipes = _relatedRecipes(allAvailability);
+          final relatedRecipes = _relatedRecipes(
+            allAvailability,
+            userIngredient.ingredientId,
+          );
 
           return ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
@@ -106,6 +109,7 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
 
   List<RecipeAvailability> _relatedRecipes(
     List<RecipeAvailability> allAvailability,
+    String ingredientId,
   ) {
     final related = allAvailability.where((availability) {
       return availability.recipe.ingredients.any(

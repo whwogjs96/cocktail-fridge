@@ -1,5 +1,6 @@
 class UserIngredient {
   const UserIngredient({
+    required this.instanceId,
     required this.ingredientId,
     this.productName,
     this.abv,
@@ -7,6 +8,10 @@ class UserIngredient {
     this.addedAt,
     this.memo,
   });
+
+  /// Unique id for this specific owned bottle. Lets the user own multiple
+  /// products of the same catalog ingredient (e.g. two different gins).
+  final String instanceId;
 
   /// Catalog ingredient this owned item maps to (e.g. 'gin'). Drives recipe
   /// matching and the displayed category.
@@ -31,6 +36,7 @@ class UserIngredient {
   /// explicit `null` to clear them; omitting an argument keeps the current
   /// value.
   UserIngredient copyWith({
+    String? instanceId,
     String? ingredientId,
     Object? productName = _unset,
     Object? abv = _unset,
@@ -39,6 +45,7 @@ class UserIngredient {
     Object? memo = _unset,
   }) {
     return UserIngredient(
+      instanceId: instanceId ?? this.instanceId,
       ingredientId: ingredientId ?? this.ingredientId,
       productName: productName == _unset
           ? this.productName
