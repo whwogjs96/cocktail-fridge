@@ -1,25 +1,35 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sqflite/sqflite.dart';
 
 import '../../ingredients/data/ingredient_repository.dart';
+import '../../ingredients/data/sqlite_ingredient_repository.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../data/favorite_repository.dart';
 import '../data/recipe_availability_calculator.dart';
 import '../data/recipe_repository.dart';
+import '../data/sqlite_favorite_repository.dart';
+import '../data/sqlite_recipe_repository.dart';
 import '../models/recipe.dart';
 import '../models/recipe_availability.dart';
 
-/// Repositories. Override these in tests or when the API backend lands.
+/// The opened, seeded SQLite database. Must be overridden at app start (and in
+/// tests) with a ready connection.
+final databaseProvider = Provider<Database>(
+  (ref) => throw StateError('databaseProvider must be overridden'),
+);
+
+/// Repositories, backed by SQLite. Override in tests or when the API lands.
 final recipeRepositoryProvider = Provider<RecipeRepository>(
-  (ref) => const MockRecipeRepository(),
+  (ref) => SqliteRecipeRepository(ref.watch(databaseProvider)),
 );
 
 final ingredientRepositoryProvider = Provider<IngredientRepository>(
-  (ref) => const MockIngredientRepository(),
+  (ref) => SqliteIngredientRepository(ref.watch(databaseProvider)),
 );
 
 final favoriteRepositoryProvider = Provider<FavoriteRepository>(
-  (ref) => const MockFavoriteRepository(),
+  (ref) => SqliteFavoriteRepository(ref.watch(databaseProvider)),
 );
 
 final availabilityCalculatorProvider = Provider<RecipeAvailabilityCalculator>(

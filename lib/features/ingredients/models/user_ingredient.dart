@@ -30,6 +30,31 @@ class UserIngredient {
   final DateTime? addedAt;
   final String? memo;
 
+  Map<String, Object?> toMap() {
+    return {
+      'instance_id': instanceId,
+      'ingredient_id': ingredientId,
+      'product_name': productName,
+      'abv': abv,
+      'photo_path': photoPath,
+      'added_at': addedAt?.toIso8601String(),
+      'memo': memo,
+    };
+  }
+
+  factory UserIngredient.fromMap(Map<String, Object?> map) {
+    final addedAtRaw = map['added_at'] as String?;
+    return UserIngredient(
+      instanceId: map['instance_id'] as String,
+      ingredientId: map['ingredient_id'] as String,
+      productName: map['product_name'] as String?,
+      abv: (map['abv'] as num?)?.toDouble(),
+      photoPath: map['photo_path'] as String?,
+      addedAt: addedAtRaw == null ? null : DateTime.parse(addedAtRaw),
+      memo: map['memo'] as String?,
+    );
+  }
+
   static const _unset = Object();
 
   /// Returns a copy with the given fields replaced. Nullable fields accept an

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 enum IngredientCategory {
   spirit,
   liqueur,
@@ -28,4 +30,27 @@ class Ingredient {
 
   /// Higher values mean this ingredient is broadly useful across home recipes.
   final int purchasePriority;
+
+  Map<String, Object?> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'category': category.name,
+      'is_alcoholic': isAlcoholic ? 1 : 0,
+      'aliases': jsonEncode(aliases),
+      'purchase_priority': purchasePriority,
+    };
+  }
+
+  factory Ingredient.fromMap(Map<String, Object?> map) {
+    final decoded = jsonDecode(map['aliases'] as String? ?? '[]') as List;
+    return Ingredient(
+      id: map['id'] as String,
+      name: map['name'] as String,
+      category: IngredientCategory.values.byName(map['category'] as String),
+      isAlcoholic: (map['is_alcoholic'] as int) == 1,
+      aliases: decoded.cast<String>(),
+      purchasePriority: map['purchase_priority'] as int? ?? 0,
+    );
+  }
 }

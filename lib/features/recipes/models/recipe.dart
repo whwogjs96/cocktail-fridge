@@ -32,4 +32,43 @@ class Recipe {
   final List<String> tags;
   final List<String> flavorTags;
   final List<String> occasionTags;
+
+  /// The core recipe row (child tables — ingredients/steps/tags — are stored
+  /// and read separately).
+  Map<String, Object?> toRow() {
+    return {
+      'id': id,
+      'name': name,
+      'description': description,
+      'image_asset_path': imageAssetPath,
+      'difficulty': difficulty.name,
+      'alcohol_by_volume': alcoholByVolume,
+      'base_ingredient_id': baseIngredientId,
+    };
+  }
+
+  /// Builds a Recipe from its core row plus the already-fetched child rows.
+  factory Recipe.fromRow(
+    Map<String, Object?> row, {
+    required List<RecipeIngredient> ingredients,
+    required List<String> steps,
+    required List<String> tags,
+    required List<String> flavorTags,
+    required List<String> occasionTags,
+  }) {
+    return Recipe(
+      id: row['id'] as String,
+      name: row['name'] as String,
+      description: row['description'] as String,
+      imageAssetPath: row['image_asset_path'] as String,
+      difficulty: RecipeDifficulty.values.byName(row['difficulty'] as String),
+      alcoholByVolume: (row['alcohol_by_volume'] as num).toDouble(),
+      baseIngredientId: row['base_ingredient_id'] as String,
+      ingredients: ingredients,
+      steps: steps,
+      tags: tags,
+      flavorTags: flavorTags,
+      occasionTags: occasionTags,
+    );
+  }
 }
