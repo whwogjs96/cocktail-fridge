@@ -6,7 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeIngredientRepository implements IngredientRepository {
-  const _FakeIngredientRepository(this.owned);
+  _FakeIngredientRepository(List<UserIngredient> owned)
+    : owned = [...owned];
 
   final List<UserIngredient> owned;
 
@@ -14,7 +15,21 @@ class _FakeIngredientRepository implements IngredientRepository {
   Future<List<Ingredient>> fetchCatalog() async => const [];
 
   @override
-  Future<List<UserIngredient>> fetchUserIngredients() async => owned;
+  Future<List<UserIngredient>> fetchUserIngredients() async => [...owned];
+
+  @override
+  Future<void> addUserIngredient(UserIngredient ingredient) async =>
+      owned.add(ingredient);
+
+  @override
+  Future<void> updateUserIngredient(UserIngredient ingredient) async {
+    final i = owned.indexWhere((e) => e.instanceId == ingredient.instanceId);
+    if (i != -1) owned[i] = ingredient;
+  }
+
+  @override
+  Future<void> removeUserIngredient(String instanceId) async =>
+      owned.removeWhere((e) => e.instanceId == instanceId);
 }
 
 ProviderContainer _containerWith(List<UserIngredient> owned) {

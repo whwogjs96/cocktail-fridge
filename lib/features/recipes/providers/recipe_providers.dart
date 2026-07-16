@@ -59,28 +59,35 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
     return ref.watch(ingredientRepositoryProvider).fetchUserIngredients();
   }
 
-  void remove(String instanceId) {
+  Future<void> remove(String instanceId) async {
     final current = state.value;
     if (current == null) return;
     state = AsyncData(
       current.where((item) => item.instanceId != instanceId).toList(),
     );
+    await ref
+        .read(ingredientRepositoryProvider)
+        .removeUserIngredient(instanceId);
   }
 
-  void add(UserIngredient ingredient) {
+  Future<void> add(UserIngredient ingredient) async {
     final current = state.value;
     if (current == null) return;
     state = AsyncData([...current, ingredient]);
+    await ref.read(ingredientRepositoryProvider).addUserIngredient(ingredient);
   }
 
   /// Replaces the owned item matching [instanceId] with [updated].
-  void updateItem(String instanceId, UserIngredient updated) {
+  Future<void> updateItem(String instanceId, UserIngredient updated) async {
     final current = state.value;
     if (current == null) return;
     state = AsyncData([
       for (final item in current)
         if (item.instanceId == instanceId) updated else item,
     ]);
+    await ref
+        .read(ingredientRepositoryProvider)
+        .updateUserIngredient(updated);
   }
 }
 
@@ -95,12 +102,19 @@ class FavoritesNotifier extends AsyncNotifier<Set<String>> {
     return ref.watch(favoriteRepositoryProvider).fetchFavoriteIds();
   }
 
-  void toggle(String recipeId) {
+  Future<void> toggle(String recipeId) async {
     final current = state.value;
     if (current == null) return;
     final next = {...current};
-    if (!next.remove(recipeId)) next.add(recipeId);
-    state = AsyncData(next);
+    final repo = ref.read(favoriteRepositoryProvider);
+    if (next.remove(recipeId)) {
+      state = AsyncData(next);
+      await repo.removeFavorite(recipeId);
+    } else {
+      next.add(recipeId);
+      state = AsyncData(next);
+      await repo.addFavorite(recipeId);
+    }
   }
 }
 

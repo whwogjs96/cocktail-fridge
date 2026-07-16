@@ -8,6 +8,12 @@ abstract interface class IngredientRepository {
   Future<List<Ingredient>> fetchCatalog();
 
   Future<List<UserIngredient>> fetchUserIngredients();
+
+  Future<void> addUserIngredient(UserIngredient ingredient);
+
+  Future<void> updateUserIngredient(UserIngredient ingredient);
+
+  Future<void> removeUserIngredient(String instanceId);
 }
 
 class MockIngredientRepository implements IngredientRepository {
@@ -19,4 +25,13 @@ class MockIngredientRepository implements IngredientRepository {
   @override
   Future<List<UserIngredient>> fetchUserIngredients() async =>
       seedUserIngredients;
+
+  @override
+  Future<void> addUserIngredient(UserIngredient ingredient) async {}
+
+  @override
+  Future<void> updateUserIngredient(UserIngredient ingredient) async {}
+
+  @override
+  Future<void> removeUserIngredient(String instanceId) async {}
 }

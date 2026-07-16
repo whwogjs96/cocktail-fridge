@@ -4,12 +4,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeFavoriteRepository implements FavoriteRepository {
-  const _FakeFavoriteRepository(this.ids);
+  _FakeFavoriteRepository(Set<String> ids) : ids = {...ids};
 
   final Set<String> ids;
 
   @override
-  Future<Set<String>> fetchFavoriteIds() async => ids;
+  Future<Set<String>> fetchFavoriteIds() async => {...ids};
+
+  @override
+  Future<void> addFavorite(String recipeId) async => ids.add(recipeId);
+
+  @override
+  Future<void> removeFavorite(String recipeId) async => ids.remove(recipeId);
 }
 
 void main() {
@@ -17,7 +23,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         favoriteRepositoryProvider.overrideWithValue(
-          const _FakeFavoriteRepository({'gin_tonic'}),
+          _FakeFavoriteRepository({'gin_tonic'}),
         ),
       ],
     );
@@ -31,7 +37,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         favoriteRepositoryProvider.overrideWithValue(
-          const _FakeFavoriteRepository({'gin_tonic'}),
+          _FakeFavoriteRepository({'gin_tonic'}),
         ),
       ],
     );
