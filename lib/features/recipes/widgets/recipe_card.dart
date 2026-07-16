@@ -6,6 +6,7 @@ import '../models/recipe_availability.dart';
 import '../models/recipe_difficulty.dart';
 import '../models/recipe_ingredient.dart';
 import '../../../shared/utils/abv_format.dart';
+import 'recipe_image.dart';
 
 class RecipeCard extends StatelessWidget {
   const RecipeCard({
@@ -140,17 +141,10 @@ class _Thumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Container(
+    return SizedBox(
       width: 88,
       height: 88,
-      color: colorScheme.surfaceContainerHighest,
-      child: Icon(
-        Icons.local_bar_outlined,
-        color: colorScheme.onSurfaceVariant,
-        size: 28,
-      ),
+      child: RecipeImage(assetPath: imageAssetPath),
     );
   }
 }

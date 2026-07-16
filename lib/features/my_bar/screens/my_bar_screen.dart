@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -295,19 +297,31 @@ class _LiquorThumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final path = photoPath;
 
     return Container(
       width: 44,
       height: 44,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Icon(
-        Icons.liquor_outlined,
-        size: 22,
-        color: colorScheme.onSurfaceVariant,
-      ),
+      child: path != null && path.isNotEmpty
+          ? Image.file(
+              File(path),
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => _fallbackIcon(colorScheme),
+            )
+          : _fallbackIcon(colorScheme),
+    );
+  }
+
+  Widget _fallbackIcon(ColorScheme colorScheme) {
+    return Icon(
+      Icons.liquor_outlined,
+      size: 22,
+      color: colorScheme.onSurfaceVariant,
     );
   }
 }

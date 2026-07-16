@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -145,15 +147,12 @@ class _LiquorHeader extends StatelessWidget {
         Container(
           width: 76,
           height: 76,
+          clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(
-            Icons.liquor_outlined,
-            size: 34,
-            color: colorScheme.onSurfaceVariant,
-          ),
+          child: _photo(colorScheme),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -183,6 +182,26 @@ class _LiquorHeader extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _photo(ColorScheme colorScheme) {
+    final path = userIngredient.photoPath;
+    if (path != null && path.isNotEmpty) {
+      return Image.file(
+        File(path),
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => _fallbackIcon(colorScheme),
+      );
+    }
+    return _fallbackIcon(colorScheme);
+  }
+
+  Widget _fallbackIcon(ColorScheme colorScheme) {
+    return Icon(
+      Icons.liquor_outlined,
+      size: 34,
+      color: colorScheme.onSurfaceVariant,
     );
   }
 }

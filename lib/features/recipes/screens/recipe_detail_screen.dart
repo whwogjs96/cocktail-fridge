@@ -7,6 +7,7 @@ import '../models/recipe_availability.dart';
 import '../models/recipe_difficulty.dart';
 import '../models/recipe_ingredient.dart';
 import '../providers/recipe_providers.dart';
+import '../widgets/recipe_image.dart';
 import '../../../shared/utils/abv_format.dart';
 
 class RecipeDetailScreen extends ConsumerWidget {
@@ -76,13 +77,9 @@ class _DetailView extends StatelessWidget {
               const SizedBox(width: 8),
             ],
             flexibleSpace: FlexibleSpaceBar(
-              background: Container(
-                color: colorScheme.surfaceContainerHighest,
-                child: Icon(
-                  Icons.local_bar_outlined,
-                  size: 48,
-                  color: colorScheme.onSurfaceVariant,
-                ),
+              background: RecipeImage(
+                assetPath: recipe.imageAssetPath,
+                iconSize: 48,
               ),
             ),
           ),
