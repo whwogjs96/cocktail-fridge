@@ -372,4 +372,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsComingSoon => '준비 중인 기능이에요';
+
+  @override
+  String get syncErrorTitle => '레시피를 불러오지 못했어요';
+
+  @override
+  String get syncErrorMessage => '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+
+  @override
+  String get syncErrorRetry => '다시 시도';
 }

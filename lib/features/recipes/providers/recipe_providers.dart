@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../../core/sync/catalog_sync_service.dart';
 import '../../ingredients/data/ingredient_repository.dart';
 import '../../ingredients/data/sqlite_ingredient_repository.dart';
 import '../../ingredients/models/ingredient.dart';
@@ -34,6 +35,11 @@ final favoriteRepositoryProvider = Provider<FavoriteRepository>(
 
 final availabilityCalculatorProvider = Provider<RecipeAvailabilityCalculator>(
   (ref) => const RecipeAvailabilityCalculator(),
+);
+
+/// Launch-time master-data sync (recipes + catalog) from the server.
+final catalogSyncServiceProvider = Provider<CatalogSyncService>(
+  (ref) => CatalogSyncService(db: ref.watch(databaseProvider)),
 );
 
 /// Raw catalog and recipe data loaded from repositories.

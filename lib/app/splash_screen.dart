@@ -1,39 +1,54 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/sync/catalog_sync_service.dart';
+import '../features/recipes/providers/recipe_providers.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'main_shell.dart';
+import 'sync_error_screen.dart';
 import 'widgets/highball_logo.dart';
 
-class SplashScreen extends StatefulWidget {
+/// First screen shown on launch. Runs the master-data sync and then either
+/// enters the app or, when the first sync fails with no local data, shows a
+/// retryable network error.
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
-  static const _duration = Duration(milliseconds: 1500);
-
-  Timer? _timer;
+class _SplashScreenState extends ConsumerState<SplashScreen> {
+  bool _failed = false;
+  bool _syncing = true;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(_duration, _goToMain);
+    _runSync();
   }
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
+  Future<void> _runSync() async {
+    setState(() {
+      _failed = false;
+      _syncing = true;
+    });
 
-  void _goToMain() {
-    if (!mounted) {
+    final status = await ref.read(catalogSyncServiceProvider).sync();
+    if (!mounted) return;
+
+    if (status == CatalogSyncStatus.failedNoLocalData) {
+      setState(() {
+        _failed = true;
+        _syncing = false;
+      });
       return;
     }
+
+    // updated / upToDate / failedWithLocalData → the app has data to show.
+    // Ensure freshly synced data is re-read from the DB.
+    ref.invalidate(recipesProvider);
+    ref.invalidate(ingredientCatalogProvider);
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(builder: (_) => const MainShell()),
     );
@@ -41,6 +56,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_failed) {
+      return SyncErrorScreen(onRetry: _runSync);
+    }
+
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -59,6 +78,16 @@ class _SplashScreenState extends State<SplashScreen> {
                 color: colorScheme.onPrimary,
               ),
             ),
+            const SizedBox(height: 28),
+            if (_syncing)
+              SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: colorScheme.onPrimary,
+                ),
+              ),
           ],
         ),
       ),

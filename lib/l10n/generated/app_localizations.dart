@@ -799,6 +799,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'준비 중인 기능이에요'**
   String get settingsComingSoon;
+
+  /// No description provided for @syncErrorTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'레시피를 불러오지 못했어요'**
+  String get syncErrorTitle;
+
+  /// No description provided for @syncErrorMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'네트워크 연결을 확인한 뒤 다시 시도해 주세요.'**
+  String get syncErrorMessage;
+
+  /// No description provided for @syncErrorRetry.
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 시도'**
+  String get syncErrorRetry;
 }
 
 class _AppLocalizationsDelegate

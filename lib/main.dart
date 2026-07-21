@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/suljanggo_app.dart';
 import 'core/database/app_database.dart';
-import 'core/database/seed_loader.dart';
 import 'features/recipes/providers/recipe_providers.dart';
 
 Future<void> main() async {
@@ -11,7 +10,8 @@ Future<void> main() async {
 
   final appDatabase = AppDatabase();
   final db = await appDatabase.database;
-  await seedIfNeeded(db);
+  // Master data (recipes/catalog) is no longer bundled — the splash screen
+  // syncs it from the server on launch.
 
   runApp(
     ProviderScope(

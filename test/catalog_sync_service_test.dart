@@ -1,0 +1,209 @@
+import 'dart:convert';
+
+import 'package:cocktail_fridge/core/database/app_database.dart';
+import 'package:cocktail_fridge/core/sync/catalog_api.dart';
+import 'package:cocktail_fridge/core/sync/catalog_sync_service.dart';
+import 'package:cocktail_fridge/features/recipes/data/sqlite_recipe_repository.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/testing.dart';
+import 'package:http/http.dart' as http;
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+/// Minimal catalog payload with one recipe and its two ingredients.
+Map<String, Object?> _catalog(int version) => {
+  'version': version,
+  'ingredients': [
+    {
+      'id': 'gin',
+      'name': '진',
+      'category': 'spirit',
+      'isAlcoholic': true,
+      'aliases': ['gin'],
+      'purchasePriority': 8,
+    },
+    {
+      'id': 'tonic_water',
+      'name': '토닉워터',
+      'category': 'mixer',
+      'isAlcoholic': false,
+      'aliases': ['tonic'],
+      'purchasePriority': 10,
+    },
+  ],
+  'recipes': [
+    {
+      'id': 'gin_tonic',
+      'name': '진 토닉',
+      'description': '설명',
+      'imageUrl': 'https://cdn.example.com/gin_tonic.jpg',
+      'difficulty': 'easy',
+      'alcoholByVolume': 8.0,
+      'baseIngredientId': 'gin',
+      'ingredients': [
+        {'ingredientId': 'gin', 'amountText': '45ml', 'role': 'required'},
+        {
+          'ingredientId': 'tonic_water',
+          'amountText': '120ml',
+          'role': 'required',
+        },
+      ],
+      'steps': ['얼음을 채워요.', '따라요.'],
+      'tags': ['진'],
+      'flavorTags': ['상큼함'],
+      'occasionTags': ['혼술'],
+    },
+  ],
+};
+
+/// Builds a UTF-8 encoded JSON response, matching how the real server sends
+/// bytes (MockClient's String constructor would latin1-encode and corrupt
+/// non-ASCII, which the client decodes as UTF-8).
+http.Response _json(Object obj) {
+  return http.Response.bytes(utf8.encode(jsonEncode(obj)), 200);
+}
+
+/// A CatalogApi whose HTTP calls are served by [handler].
+CatalogApi _api(Future<http.Response> Function(http.Request) handler) {
+  return CatalogApi(
+    client: MockClient(handler),
+    baseUrl: 'http://test.local',
+  );
+}
+
+void main() {
+  setUpAll(sqfliteFfiInit);
+
+  Future<AppDatabase> emptyDb() async {
+    final appDb = AppDatabase(
+      factoryOverride: databaseFactoryFfi,
+      pathOverride: inMemoryDatabasePath,
+    );
+    await appDb.database; // create schema, no seed
+    return appDb;
+  }
+
+  test('empty DB + successful sync pulls and stores the catalog', () async {
+    final appDb = await emptyDb();
+    addTearDown(appDb.close);
+    final db = await appDb.database;
+
+    final service = CatalogSyncService(
+      db: db,
+      api: _api((req) async {
+        if (req.url.path == '/version') {
+          return _json({'version': 1});
+        }
+        return _json(_catalog(1));
+      }),
+    );
+
+    final status = await service.sync();
+    expect(status, CatalogSyncStatus.updated);
+    expect(await service.localVersion(), 1);
+
+    final recipes = await SqliteRecipeRepository(db).fetchRecipes();
+    final gt = recipes.single;
+    expect(gt.id, 'gin_tonic');
+    expect(gt.imageAssetPath, 'https://cdn.example.com/gin_tonic.jpg');
+    expect(gt.ingredients.length, 2);
+    expect(gt.steps.length, 2);
+  });
+
+  test('same version is left untouched (upToDate)', () async {
+    final appDb = await emptyDb();
+    addTearDown(appDb.close);
+    final db = await appDb.database;
+
+    // First sync brings local to version 1.
+    await CatalogSyncService(
+      db: db,
+      api: _api((req) async {
+        if (req.url.path == '/version') {
+          return _json({'version': 1});
+        }
+        return _json(_catalog(1));
+      }),
+    ).sync();
+
+    // Second sync: server still at 1, /catalog should never be needed.
+    var catalogCalled = false;
+    final status = await CatalogSyncService(
+      db: db,
+      api: _api((req) async {
+        if (req.url.path == '/version') {
+          return _json({'version': 1});
+        }
+        catalogCalled = true;
+        return _json(_catalog(1));
+      }),
+    ).sync();
+
+    expect(status, CatalogSyncStatus.upToDate);
+    expect(catalogCalled, isFalse);
+  });
+
+  test('higher server version replaces local data', () async {
+    final appDb = await emptyDb();
+    addTearDown(appDb.close);
+    final db = await appDb.database;
+
+    await CatalogSyncService(
+      db: db,
+      api: _api((req) async {
+        if (req.url.path == '/version') {
+          return _json({'version': 1});
+        }
+        return _json(_catalog(1));
+      }),
+    ).sync();
+
+    final status = await CatalogSyncService(
+      db: db,
+      api: _api((req) async {
+        if (req.url.path == '/version') {
+          return _json({'version': 2});
+        }
+        return _json(_catalog(2));
+      }),
+    ).sync();
+
+    expect(status, CatalogSyncStatus.updated);
+    expect(await CatalogSyncService(db: db).localVersion(), 2);
+  });
+
+  test('empty DB + network failure → failedNoLocalData', () async {
+    final appDb = await emptyDb();
+    addTearDown(appDb.close);
+    final db = await appDb.database;
+
+    final status = await CatalogSyncService(
+      db: db,
+      api: _api((_) async => throw Exception('offline')),
+    ).sync();
+
+    expect(status, CatalogSyncStatus.failedNoLocalData);
+  });
+
+  test('existing data + network failure → failedWithLocalData', () async {
+    final appDb = await emptyDb();
+    addTearDown(appDb.close);
+    final db = await appDb.database;
+
+    await CatalogSyncService(
+      db: db,
+      api: _api((req) async {
+        if (req.url.path == '/version') {
+          return _json({'version': 1});
+        }
+        return _json(_catalog(1));
+      }),
+    ).sync();
+
+    final status = await CatalogSyncService(
+      db: db,
+      api: _api((_) async => throw Exception('offline')),
+    ).sync();
+
+    expect(status, CatalogSyncStatus.failedWithLocalData);
+  });
+}

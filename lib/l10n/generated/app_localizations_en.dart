@@ -385,4 +385,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsComingSoon => 'Coming soon';
+
+  @override
+  String get syncErrorTitle => 'Couldn\'t load recipes';
+
+  @override
+  String get syncErrorMessage => 'Check your network connection and try again.';
+
+  @override
+  String get syncErrorRetry => 'Retry';
 }

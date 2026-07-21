@@ -154,5 +154,8 @@
   "settingsSectionInfo": "About",
   "settingsContact": "Contact us",
   "settingsVersion": "Version",
-  "settingsComingSoon": "Coming soon"
+  "settingsComingSoon": "Coming soon",
+  "syncErrorTitle": "Couldn't load recipes",
+  "syncErrorMessage": "Check your network connection and try again.",
+  "syncErrorRetry": "Retry"
 }

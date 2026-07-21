@@ -1,0 +1,155 @@
+-- Seed master data. version 1.
+-- Idempotent: clears catalog tables then re-inserts.
+
+DELETE FROM recipe_tags;
+DELETE FROM recipe_steps;
+DELETE FROM recipe_ingredients;
+DELETE FROM recipes;
+DELETE FROM ingredients;
+
+INSERT OR REPLACE INTO meta (key, value) VALUES ('data_version', '1');
+
+-- Ingredients (14)
+INSERT INTO ingredients (id, name, category, is_alcoholic, aliases, purchase_priority) VALUES
+  ('whiskey', '위스키', 'spirit', 1, '["whisky","버번","스카치","bourbon","scotch"]', 8),
+  ('gin', '진', 'spirit', 1, '["gin","드라이 진","런던 드라이 진"]', 8),
+  ('vodka', '보드카', 'spirit', 1, '["vodka"]', 7),
+  ('rum', '럼', 'spirit', 1, '["rum","화이트 럼","white rum"]', 7),
+  ('kahlua', '깔루아', 'liqueur', 1, '["kahlua","커피 리큐르"]', 5),
+  ('tonic_water', '토닉워터', 'mixer', 0, '["tonic","토닉 워터"]', 10),
+  ('soda_water', '탄산수', 'mixer', 0, '["club soda","소다수"]', 9),
+  ('cola', '콜라', 'mixer', 0, '["coke"]', 7),
+  ('lemon', '레몬', 'citrus', 0, '["lemon juice","레몬즙"]', 9),
+  ('lime', '라임', 'citrus', 0, '["lime juice","라임즙"]', 8),
+  ('orange_juice', '오렌지 주스', 'juice', 0, '["orange juice","오렌지주스"]', 6),
+  ('simple_syrup', '심플 시럽', 'syrup', 0, '["설탕 시럽","sugar syrup"]', 6),
+  ('milk', '우유', 'dairy', 0, '["milk"]', 5),
+  ('mint', '민트', 'garnish', 0, '["애플민트","mint"]', 3);
+
+-- Recipes (8)
+INSERT INTO recipes (id, name, description, image_asset_path, difficulty, alcohol_by_volume, base_ingredient_id) VALUES
+  ('whiskey_highball', '위스키 하이볼', '위스키와 토닉워터로 가볍게 시작하기 좋은 홈텐딩 기본 레시피예요.', 'assets/images/recipes/whiskey_highball.jpg', 'easy', 7.0, 'whiskey'),
+  ('gin_tonic', '진 토닉', '진의 향과 토닉워터의 탄산감이 잘 맞는 가장 쉬운 진 베이스 칵테일이에요.', 'assets/images/recipes/gin_tonic.jpg', 'easy', 8.0, 'gin'),
+  ('kahlua_milk', '깔루아 밀크', '커피 리큐르와 우유만 있으면 되는 달달하고 부드러운 레시피예요.', 'assets/images/recipes/kahlua_milk.jpg', 'easy', 5.0, 'kahlua'),
+  ('vodka_tonic', '보드카 토닉', '깔끔한 보드카에 토닉워터를 더한 단순하고 산뜻한 레시피예요.', 'assets/images/recipes/vodka_tonic.jpg', 'easy', 8.0, 'vodka'),
+  ('rum_coke', '럼 콕', '럼과 콜라로 만드는 익숙하고 달달한 홈텐딩 입문 레시피예요.', 'assets/images/recipes/rum_coke.jpg', 'easy', 7.5, 'rum'),
+  ('whiskey_sour', '위스키 사워', '위스키에 레몬과 시럽을 더해 새콤달콤하게 즐기는 클래식 레시피예요.', 'assets/images/recipes/whiskey_sour.jpg', 'medium', 14.0, 'whiskey'),
+  ('mojito', '모히토', '럼, 라임, 민트, 탄산수로 만드는 상쾌한 여름 느낌의 칵테일이에요.', 'assets/images/recipes/mojito.jpg', 'medium', 9.0, 'rum'),
+  ('screwdriver', '스크루드라이버', '보드카와 오렌지 주스로 만드는 달콤하고 과일향이 좋은 레시피예요.', 'assets/images/recipes/screwdriver.jpg', 'easy', 8.0, 'vodka');
+
+-- Recipe ingredients (role: required | optional | garnish)
+INSERT INTO recipe_ingredients (recipe_id, ingredient_id, amount_text, role, position) VALUES
+  ('whiskey_highball', 'whiskey', '45ml', 'required', 0),
+  ('whiskey_highball', 'tonic_water', '120ml', 'required', 1),
+  ('whiskey_highball', 'lemon', '1조각', 'garnish', 2),
+  ('gin_tonic', 'gin', '45ml', 'required', 0),
+  ('gin_tonic', 'tonic_water', '120ml', 'required', 1),
+  ('gin_tonic', 'lime', '1조각', 'garnish', 2),
+  ('kahlua_milk', 'kahlua', '45ml', 'required', 0),
+  ('kahlua_milk', 'milk', '120ml', 'required', 1),
+  ('vodka_tonic', 'vodka', '45ml', 'required', 0),
+  ('vodka_tonic', 'tonic_water', '120ml', 'required', 1),
+  ('vodka_tonic', 'lime', '1조각', 'garnish', 2),
+  ('rum_coke', 'rum', '45ml', 'required', 0),
+  ('rum_coke', 'cola', '120ml', 'required', 1),
+  ('rum_coke', 'lime', '1조각', 'garnish', 2),
+  ('whiskey_sour', 'whiskey', '60ml', 'required', 0),
+  ('whiskey_sour', 'lemon', '30ml', 'required', 1),
+  ('whiskey_sour', 'simple_syrup', '20ml', 'required', 2),
+  ('mojito', 'rum', '45ml', 'required', 0),
+  ('mojito', 'lime', '1/2개', 'required', 1),
+  ('mojito', 'simple_syrup', '20ml', 'required', 2),
+  ('mojito', 'soda_water', '90ml', 'required', 3),
+  ('mojito', 'mint', '6잎', 'garnish', 4),
+  ('screwdriver', 'vodka', '45ml', 'required', 0),
+  ('screwdriver', 'orange_juice', '120ml', 'required', 1);
+
+-- Recipe steps
+INSERT INTO recipe_steps (recipe_id, step_order, text) VALUES
+  ('whiskey_highball', 0, '잔에 얼음을 가득 채워요.'),
+  ('whiskey_highball', 1, '위스키를 붓고 차갑게 저어요.'),
+  ('whiskey_highball', 2, '토닉워터를 천천히 채운 뒤 레몬을 올려요.'),
+  ('gin_tonic', 0, '잔에 얼음을 채워요.'),
+  ('gin_tonic', 1, '진을 넣고 토닉워터를 부어요.'),
+  ('gin_tonic', 2, '라임을 가볍게 짜 넣고 한 번만 저어요.'),
+  ('kahlua_milk', 0, '잔에 얼음을 채워요.'),
+  ('kahlua_milk', 1, '깔루아를 먼저 붓고 우유를 채워요.'),
+  ('kahlua_milk', 2, '층을 살리거나 가볍게 저어서 마셔요.'),
+  ('vodka_tonic', 0, '얼음을 채운 잔에 보드카를 부어요.'),
+  ('vodka_tonic', 1, '토닉워터를 채우고 살짝 저어요.'),
+  ('vodka_tonic', 2, '라임을 곁들이면 더 산뜻해요.'),
+  ('rum_coke', 0, '얼음을 채운 잔에 럼을 부어요.'),
+  ('rum_coke', 1, '콜라를 채우고 천천히 저어요.'),
+  ('rum_coke', 2, '라임을 곁들이면 단맛이 정리돼요.'),
+  ('whiskey_sour', 0, '셰이커에 위스키, 레몬즙, 시럽을 넣어요.'),
+  ('whiskey_sour', 1, '얼음을 넣고 충분히 흔들어요.'),
+  ('whiskey_sour', 2, '잔에 따라내고 취향에 따라 레몬을 곁들여요.'),
+  ('mojito', 0, '잔에 라임과 시럽을 넣고 가볍게 눌러요.'),
+  ('mojito', 1, '럼과 얼음을 넣고 섞어요.'),
+  ('mojito', 2, '탄산수를 채우고 민트를 올려요.'),
+  ('screwdriver', 0, '얼음을 채운 잔에 보드카를 부어요.'),
+  ('screwdriver', 1, '오렌지 주스를 채우고 잘 섞어요.');
+
+-- Recipe tags (kind: tag | flavor | occasion)
+INSERT INTO recipe_tags (recipe_id, tag, kind, position) VALUES
+  ('whiskey_highball', '하이볼', 'tag', 0),
+  ('whiskey_highball', '편의점 재료', 'tag', 1),
+  ('whiskey_highball', '초보자 추천', 'tag', 2),
+  ('whiskey_highball', '가벼움', 'flavor', 0),
+  ('whiskey_highball', '탄산감', 'flavor', 1),
+  ('whiskey_highball', '깔끔함', 'flavor', 2),
+  ('whiskey_highball', '혼술', 'occasion', 0),
+  ('whiskey_highball', '가볍게 한 잔', 'occasion', 1),
+  ('gin_tonic', '진', 'tag', 0),
+  ('gin_tonic', '탄산', 'tag', 1),
+  ('gin_tonic', '초보자 추천', 'tag', 2),
+  ('gin_tonic', '상큼함', 'flavor', 0),
+  ('gin_tonic', '탄산감', 'flavor', 1),
+  ('gin_tonic', '깔끔함', 'flavor', 2),
+  ('gin_tonic', '혼술', 'occasion', 0),
+  ('gin_tonic', '파티', 'occasion', 1),
+  ('kahlua_milk', '달달함', 'tag', 0),
+  ('kahlua_milk', '디저트', 'tag', 1),
+  ('kahlua_milk', '초보자 추천', 'tag', 2),
+  ('kahlua_milk', '달달함', 'flavor', 0),
+  ('kahlua_milk', '부드러움', 'flavor', 1),
+  ('kahlua_milk', '커피향', 'flavor', 2),
+  ('kahlua_milk', '디저트', 'occasion', 0),
+  ('kahlua_milk', '가볍게 한 잔', 'occasion', 1),
+  ('vodka_tonic', '보드카', 'tag', 0),
+  ('vodka_tonic', '탄산', 'tag', 1),
+  ('vodka_tonic', '편의점 재료', 'tag', 2),
+  ('vodka_tonic', '깔끔함', 'flavor', 0),
+  ('vodka_tonic', '탄산감', 'flavor', 1),
+  ('vodka_tonic', '파티', 'occasion', 0),
+  ('vodka_tonic', '가볍게 한 잔', 'occasion', 1),
+  ('rum_coke', '럼', 'tag', 0),
+  ('rum_coke', '콜라', 'tag', 1),
+  ('rum_coke', '초보자 추천', 'tag', 2),
+  ('rum_coke', '달달함', 'flavor', 0),
+  ('rum_coke', '탄산감', 'flavor', 1),
+  ('rum_coke', '파티', 'occasion', 0),
+  ('rum_coke', '혼술', 'occasion', 1),
+  ('whiskey_sour', '클래식', 'tag', 0),
+  ('whiskey_sour', '셰이킹', 'tag', 1),
+  ('whiskey_sour', '위스키', 'tag', 2),
+  ('whiskey_sour', '상큼함', 'flavor', 0),
+  ('whiskey_sour', '새콤달콤', 'flavor', 1),
+  ('whiskey_sour', '진함', 'flavor', 2),
+  ('whiskey_sour', '혼술', 'occasion', 0),
+  ('whiskey_sour', '식전주', 'occasion', 1),
+  ('mojito', '럼', 'tag', 0),
+  ('mojito', '상큼함', 'tag', 1),
+  ('mojito', '여름', 'tag', 2),
+  ('mojito', '상큼함', 'flavor', 0),
+  ('mojito', '탄산감', 'flavor', 1),
+  ('mojito', '허브향', 'flavor', 2),
+  ('mojito', '파티', 'occasion', 0),
+  ('mojito', '가볍게 한 잔', 'occasion', 1),
+  ('screwdriver', '보드카', 'tag', 0),
+  ('screwdriver', '주스', 'tag', 1),
+  ('screwdriver', '초보자 추천', 'tag', 2),
+  ('screwdriver', '달달함', 'flavor', 0),
+  ('screwdriver', '과일향', 'flavor', 1),
+  ('screwdriver', '브런치', 'occasion', 0),
+  ('screwdriver', '가볍게 한 잔', 'occasion', 1);
