@@ -218,6 +218,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPhotoOptional => 'Add photo (optional)';
 
   @override
+  String get photoSaveFailed =>
+      'Could not save the photo. Please choose it again.';
+
+  @override
   String get addProductNameOptional => 'Product name (optional)';
 
   @override

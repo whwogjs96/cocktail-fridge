@@ -214,6 +214,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get addPhotoOptional => '사진 추가 (선택)';
 
   @override
+  String get photoSaveFailed => '사진을 저장하지 못했어요. 다시 선택해 주세요.';
+
+  @override
   String get addProductNameOptional => '제품 이름 (선택)';
 
   @override

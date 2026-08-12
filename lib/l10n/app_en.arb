@@ -92,6 +92,7 @@
     }
   },
   "addPhotoOptional": "Add photo (optional)",
+  "photoSaveFailed": "Could not save the photo. Please choose it again.",
   "addProductNameOptional": "Product name (optional)",
   "addAbvOptional": "ABV (%) (optional)",
   "addSubmit": "Add",

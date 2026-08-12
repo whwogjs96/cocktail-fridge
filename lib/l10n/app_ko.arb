@@ -92,6 +92,7 @@
     }
   },
   "addPhotoOptional": "사진 추가 (선택)",
+  "photoSaveFailed": "사진을 저장하지 못했어요. 다시 선택해 주세요.",
   "addProductNameOptional": "제품 이름 (선택)",
   "addAbvOptional": "도수 (%) (선택)",
   "addSubmit": "추가하기",

@@ -488,6 +488,12 @@ abstract class AppLocalizations {
   /// **'사진 추가 (선택)'**
   String get addPhotoOptional;
 
+  /// No description provided for @photoSaveFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진을 저장하지 못했어요. 다시 선택해 주세요.'**
+  String get photoSaveFailed;
+
   /// No description provided for @addProductNameOptional.
   ///
   /// In ko, this message translates to:

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/utils/user_photo_storage.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 
@@ -34,6 +35,7 @@ class _AddLiquorSheetState extends State<_AddLiquorSheet> {
   final _nameController = TextEditingController();
   final _abvController = TextEditingController();
   String? _photoPath;
+  bool _saving = false;
 
   @override
   void dispose() {
@@ -50,9 +52,29 @@ class _AddLiquorSheetState extends State<_AddLiquorSheet> {
     }
   }
 
-  void _submit() {
+  Future<void> _submit() async {
+    if (_saving) return;
     final name = _nameController.text.trim();
     final abv = double.tryParse(_abvController.text.trim());
+    final l10n = AppLocalizations.of(context);
+    final photoPath = _photoPath;
+
+    setState(() => _saving = true);
+    String? persistedPhotoPath;
+    try {
+      if (photoPath != null) {
+        persistedPhotoPath = await persistUserPhoto(photoPath);
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.photoSaveFailed)));
+      return;
+    }
+
+    if (!mounted) return;
     Navigator.of(context).pop(
       UserIngredient(
         // Placeholder; the caller assigns a real unique id.
@@ -60,7 +82,7 @@ class _AddLiquorSheetState extends State<_AddLiquorSheet> {
         ingredientId: widget.ingredient.id,
         productName: name.isEmpty ? null : name,
         abv: abv,
-        photoPath: _photoPath,
+        photoPath: persistedPhotoPath,
       ),
     );
   }
@@ -148,8 +170,14 @@ class _AddLiquorSheetState extends State<_AddLiquorSheet> {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              onPressed: _submit,
-              child: Text(l10n.addSubmit),
+              onPressed: _saving ? null : _submit,
+              child: _saving
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.addSubmit),
             ),
           ),
         ],
