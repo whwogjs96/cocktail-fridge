@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../../../core/catalog/catalog_source.dart';
+
 enum IngredientCategory {
   spirit,
   liqueur,
@@ -20,6 +22,7 @@ class Ingredient {
     required this.isAlcoholic,
     this.aliases = const [],
     this.purchasePriority = 0,
+    this.source = CatalogSource.local,
   });
 
   final String id;
@@ -30,6 +33,7 @@ class Ingredient {
 
   /// Higher values mean this ingredient is broadly useful across home recipes.
   final int purchasePriority;
+  final CatalogSource source;
 
   Map<String, Object?> toMap() {
     return {
@@ -39,6 +43,7 @@ class Ingredient {
       'is_alcoholic': isAlcoholic ? 1 : 0,
       'aliases': jsonEncode(aliases),
       'purchase_priority': purchasePriority,
+      'source': source.dbValue,
     };
   }
 
@@ -51,6 +56,7 @@ class Ingredient {
       isAlcoholic: (map['is_alcoholic'] as int) == 1,
       aliases: decoded.cast<String>(),
       purchasePriority: map['purchase_priority'] as int? ?? 0,
+      source: catalogSourceFromDb(map['source']),
     );
   }
 }

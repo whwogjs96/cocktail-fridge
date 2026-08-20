@@ -1,8 +1,11 @@
 import 'dart:convert';
 
+import 'package:cocktail_fridge/core/catalog/catalog_source.dart';
 import 'package:cocktail_fridge/core/database/app_database.dart';
+import 'package:cocktail_fridge/core/database/seed_loader.dart';
 import 'package:cocktail_fridge/core/sync/catalog_api.dart';
 import 'package:cocktail_fridge/core/sync/catalog_sync_service.dart';
+import 'package:cocktail_fridge/features/ingredients/data/sqlite_ingredient_repository.dart';
 import 'package:cocktail_fridge/features/recipes/data/sqlite_recipe_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
@@ -10,7 +13,7 @@ import 'package:http/http.dart' as http;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 /// Minimal catalog payload with one recipe and its two ingredients.
-Map<String, Object?> _catalog(int version) => {
+Map<String, Object?> _catalog(int version, {String recipeId = 'gin_tonic'}) => {
   'version': version,
   'ingredients': [
     {
@@ -32,7 +35,7 @@ Map<String, Object?> _catalog(int version) => {
   ],
   'recipes': [
     {
-      'id': 'gin_tonic',
+      'id': recipeId,
       'name': '진 토닉',
       'description': '설명',
       'imageUrl': 'https://cdn.example.com/gin_tonic.jpg',
@@ -64,10 +67,7 @@ http.Response _json(Object obj) {
 
 /// A CatalogApi whose HTTP calls are served by [handler].
 CatalogApi _api(Future<http.Response> Function(http.Request) handler) {
-  return CatalogApi(
-    client: MockClient(handler),
-    baseUrl: 'http://test.local',
-  );
+  return CatalogApi(client: MockClient(handler), baseUrl: 'http://test.local');
 }
 
 void main() {
@@ -142,7 +142,7 @@ void main() {
     expect(catalogCalled, isFalse);
   });
 
-  test('higher server version replaces local data', () async {
+  test('higher server version replaces remote data', () async {
     final appDb = await emptyDb();
     addTearDown(appDb.close);
     final db = await appDb.database;
@@ -169,6 +169,40 @@ void main() {
 
     expect(status, CatalogSyncStatus.updated);
     expect(await CatalogSyncService(db: db).localVersion(), 2);
+  });
+
+  test('remote sync preserves app-local catalog data', () async {
+    final appDb = await emptyDb();
+    addTearDown(appDb.close);
+    final db = await appDb.database;
+    await seedIfNeeded(db);
+
+    final status = await CatalogSyncService(
+      db: db,
+      api: _api((req) async {
+        if (req.url.path == '/version') {
+          return _json({'version': 1});
+        }
+        return _json(_catalog(1, recipeId: 'remote_gin_tonic'));
+      }),
+    ).sync();
+
+    expect(status, CatalogSyncStatus.updated);
+
+    final recipes = await SqliteRecipeRepository(db).fetchRecipes();
+    final localHighball = recipes.firstWhere(
+      (recipe) => recipe.id == 'whiskey_highball',
+    );
+    final remoteGinTonic = recipes.firstWhere(
+      (recipe) => recipe.id == 'remote_gin_tonic',
+    );
+    expect(localHighball.source, CatalogSource.local);
+    expect(remoteGinTonic.source, CatalogSource.remote);
+
+    final ingredients = await SqliteIngredientRepository(db).fetchCatalog();
+    final gin = ingredients.firstWhere((ingredient) => ingredient.id == 'gin');
+    expect(gin.name, '진');
+    expect(gin.source, CatalogSource.local);
   });
 
   test('empty DB + network failure → failedNoLocalData', () async {

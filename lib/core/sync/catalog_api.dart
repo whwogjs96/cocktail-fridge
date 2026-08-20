@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../catalog/catalog_source.dart';
 import '../../features/ingredients/models/ingredient.dart';
 import '../../features/recipes/models/recipe.dart';
 import '../../features/recipes/models/recipe_difficulty.dart';
@@ -98,6 +99,7 @@ Ingredient _ingredientFromJson(Map<String, Object?> json) {
     isAlcoholic: json['isAlcoholic'] as bool,
     aliases: (json['aliases'] as List).cast<String>(),
     purchasePriority: json['purchasePriority'] as int? ?? 0,
+    source: CatalogSource.remote,
   );
 }
 
@@ -118,6 +120,7 @@ Recipe _recipeFromJson(Map<String, Object?> json) {
     tags: (json['tags'] as List).cast<String>(),
     flavorTags: (json['flavorTags'] as List).cast<String>(),
     occasionTags: (json['occasionTags'] as List).cast<String>(),
+    source: CatalogSource.remote,
   );
 }
 

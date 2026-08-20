@@ -1,11 +1,11 @@
 import 'package:sqflite/sqflite.dart';
 
+import '../catalog/catalog_source.dart';
 import '../../features/ingredients/data/seed_ingredients.dart';
 import '../../features/recipes/data/seed_recipe_state.dart';
 import '../../features/recipes/data/seed_recipes.dart';
 
-/// Bundled master-data version. When the server sync lands, this becomes the
-/// server-reported version compared against `meta.recipe_version`.
+/// App-local catalog version. Remote sync data is versioned separately.
 const seedDataVersion = '1';
 
 const _versionKey = 'seed_data_version';
@@ -37,12 +37,18 @@ Future<void> seedIfNeeded(Database db) async {
 }
 
 Future<void> _seedMaster(Transaction txn) async {
-  // Master data is fully replaced so future versions can add/remove rows.
-  await txn.delete('recipe_ingredients');
-  await txn.delete('recipe_steps');
-  await txn.delete('recipe_tags');
-  await txn.delete('recipes');
-  await txn.delete('ingredients');
+  // Local catalog data is replaced independently from remote catalog data.
+  await _deleteRecipeChildren(txn, CatalogSource.local);
+  await txn.delete(
+    'recipes',
+    where: 'source = ?',
+    whereArgs: [CatalogSource.local.dbValue],
+  );
+  await txn.delete(
+    'ingredients',
+    where: 'source = ?',
+    whereArgs: [CatalogSource.local.dbValue],
+  );
 
   for (final ingredient in seedIngredients) {
     await txn.insert('ingredients', ingredient.toMap());
@@ -52,7 +58,10 @@ Future<void> _seedMaster(Transaction txn) async {
     await txn.insert('recipes', recipe.toRow());
 
     for (var i = 0; i < recipe.ingredients.length; i++) {
-      await txn.insert('recipe_ingredients', recipe.ingredients[i].toMap(recipe.id, i));
+      await txn.insert(
+        'recipe_ingredients',
+        recipe.ingredients[i].toMap(recipe.id, i),
+      );
     }
 
     for (var i = 0; i < recipe.steps.length; i++) {
@@ -67,6 +76,21 @@ Future<void> _seedMaster(Transaction txn) async {
     await _seedTags(txn, recipe.id, recipe.flavorTags, 'flavor');
     await _seedTags(txn, recipe.id, recipe.occasionTags, 'occasion');
   }
+}
+
+Future<void> _deleteRecipeChildren(
+  Transaction txn,
+  CatalogSource source,
+) async {
+  final where = '''
+    recipe_id IN (
+      SELECT id FROM recipes WHERE source = ?
+    )
+  ''';
+  final whereArgs = [source.dbValue];
+  await txn.delete('recipe_ingredients', where: where, whereArgs: whereArgs);
+  await txn.delete('recipe_steps', where: where, whereArgs: whereArgs);
+  await txn.delete('recipe_tags', where: where, whereArgs: whereArgs);
 }
 
 Future<void> _seedTags(

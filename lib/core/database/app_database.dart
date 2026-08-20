@@ -52,7 +52,8 @@ class AppDatabase {
         category TEXT NOT NULL,
         is_alcoholic INTEGER NOT NULL,
         aliases TEXT NOT NULL,
-        purchase_priority INTEGER NOT NULL
+        purchase_priority INTEGER NOT NULL,
+        source TEXT NOT NULL
       )
     ''');
 
@@ -64,7 +65,8 @@ class AppDatabase {
         image_asset_path TEXT NOT NULL,
         difficulty TEXT NOT NULL,
         alcohol_by_volume REAL NOT NULL,
-        base_ingredient_id TEXT NOT NULL
+        base_ingredient_id TEXT NOT NULL,
+        source TEXT NOT NULL
       )
     ''');
 

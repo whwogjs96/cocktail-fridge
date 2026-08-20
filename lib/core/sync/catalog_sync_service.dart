@@ -1,11 +1,12 @@
 import 'package:sqflite/sqflite.dart';
 
+import '../catalog/catalog_source.dart';
 import '../../features/recipes/models/recipe.dart';
 import 'catalog_api.dart';
 
 /// Outcome of a launch-time catalog sync.
 enum CatalogSyncStatus {
-  /// Server version was ahead; local master data was replaced.
+  /// Server version was ahead; remote catalog data was replaced.
   updated,
 
   /// Local already matched the server version; nothing pulled.
@@ -19,11 +20,11 @@ enum CatalogSyncStatus {
   failedNoLocalData,
 }
 
-/// Key in the `meta` table holding the master-data version the local DB is at.
+/// Key in the `meta` table holding the remote catalog version the local DB is at.
 const String _dataVersionKey = 'data_version';
 
-/// Syncs master data (recipes + ingredient catalog) from the server into the
-/// local SQLite DB, using a monotonic version to decide when to pull.
+/// Syncs remote catalog data (recipes + ingredient catalog) from the server
+/// into SQLite. App-local catalog data is stored separately and is not touched.
 class CatalogSyncService {
   CatalogSyncService({required this.db, CatalogApi? api})
     : _api = api ?? CatalogApi();
@@ -60,7 +61,7 @@ class CatalogSyncService {
       }
 
       final payload = await _api.fetchCatalog();
-      await _replaceMasterData(payload);
+      await _replaceRemoteData(payload);
       return CatalogSyncStatus.updated;
     } on CatalogApiException {
       return (await hasLocalRecipes())
@@ -69,21 +70,34 @@ class CatalogSyncService {
     }
   }
 
-  /// Replaces all master rows in a single transaction and records the new
-  /// version, so a failed pull leaves the previous data intact.
-  Future<void> _replaceMasterData(CatalogPayload payload) async {
+  /// Replaces remote rows in a single transaction and records the new remote
+  /// version, so a failed pull leaves both local and previous remote data intact.
+  Future<void> _replaceRemoteData(CatalogPayload payload) async {
     await db.transaction((txn) async {
-      await txn.delete('recipe_ingredients');
-      await txn.delete('recipe_steps');
-      await txn.delete('recipe_tags');
-      await txn.delete('recipes');
-      await txn.delete('ingredients');
+      await _deleteRecipeChildren(txn, CatalogSource.remote);
+      await txn.delete(
+        'recipes',
+        where: 'source = ?',
+        whereArgs: [CatalogSource.remote.dbValue],
+      );
+      await txn.delete(
+        'ingredients',
+        where: 'source = ?',
+        whereArgs: [CatalogSource.remote.dbValue],
+      );
 
       for (final ingredient in payload.ingredients) {
-        await txn.insert('ingredients', ingredient.toMap());
+        await txn.insert(
+          'ingredients',
+          ingredient.toMap(),
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
       }
 
       for (final recipe in payload.recipes) {
+        if (await _hasLocalRecipe(txn, recipe.id)) {
+          continue;
+        }
         await _insertRecipe(txn, recipe);
       }
 
@@ -95,7 +109,11 @@ class CatalogSyncService {
   }
 
   Future<void> _insertRecipe(Transaction txn, Recipe recipe) async {
-    await txn.insert('recipes', recipe.toRow());
+    await txn.insert(
+      'recipes',
+      recipe.toRow(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
 
     for (var i = 0; i < recipe.ingredients.length; i++) {
       await txn.insert(
@@ -131,5 +149,31 @@ class CatalogSyncService {
         'position': i,
       });
     }
+  }
+
+  Future<bool> _hasLocalRecipe(Transaction txn, String recipeId) async {
+    final rows = await txn.query(
+      'recipes',
+      columns: ['id'],
+      where: 'id = ? AND source = ?',
+      whereArgs: [recipeId, CatalogSource.local.dbValue],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
+
+  Future<void> _deleteRecipeChildren(
+    Transaction txn,
+    CatalogSource source,
+  ) async {
+    final where = '''
+      recipe_id IN (
+        SELECT id FROM recipes WHERE source = ?
+      )
+    ''';
+    final whereArgs = [source.dbValue];
+    await txn.delete('recipe_ingredients', where: where, whereArgs: whereArgs);
+    await txn.delete('recipe_steps', where: where, whereArgs: whereArgs);
+    await txn.delete('recipe_tags', where: where, whereArgs: whereArgs);
   }
 }

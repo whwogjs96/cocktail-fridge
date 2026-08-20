@@ -1,3 +1,4 @@
+import '../../../core/catalog/catalog_source.dart';
 import 'recipe_difficulty.dart';
 import 'recipe_ingredient.dart';
 
@@ -15,6 +16,7 @@ class Recipe {
     this.tags = const [],
     this.flavorTags = const [],
     this.occasionTags = const [],
+    this.source = CatalogSource.local,
   });
 
   final String id;
@@ -32,6 +34,7 @@ class Recipe {
   final List<String> tags;
   final List<String> flavorTags;
   final List<String> occasionTags;
+  final CatalogSource source;
 
   /// The core recipe row (child tables — ingredients/steps/tags — are stored
   /// and read separately).
@@ -44,6 +47,7 @@ class Recipe {
       'difficulty': difficulty.name,
       'alcohol_by_volume': alcoholByVolume,
       'base_ingredient_id': baseIngredientId,
+      'source': source.dbValue,
     };
   }
 
@@ -69,6 +73,7 @@ class Recipe {
       tags: tags,
       flavorTags: flavorTags,
       occasionTags: occasionTags,
+      source: catalogSourceFromDb(row['source']),
     );
   }
 }
