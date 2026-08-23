@@ -295,6 +295,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'A sweet, aromatic spirit flavored with fruit or herbs, used to add taste and aroma.';
 
   @override
+  String get categoryDescVermouth =>
+      'A fortified wine flavored with herbs and spices, often used in drinks like Martinis and Manhattans.';
+
+  @override
+  String get categoryDescBitters =>
+      'A concentrated ingredient used in small amounts to add aroma and bitterness.';
+
+  @override
+  String get categoryDescWine =>
+      'Wine or sparkling wine used to add acidity, aroma, and body to cocktails.';
+
+  @override
   String get categoryDescMixer =>
       'A non-alcoholic mixer like soda used to top up a drink.';
 
@@ -312,6 +324,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get categoryDescDairy =>
       'Dairy like milk or cream that adds a smooth texture.';
+
+  @override
+  String get categoryDescTeaCoffee =>
+      'Coffee or tea used to add aroma, bitterness, and depth.';
+
+  @override
+  String get categoryDescSpice =>
+      'Spices and seasonings like salt, cinnamon, or nutmeg that sharpen the flavor.';
+
+  @override
+  String get categoryDescFruit =>
+      'Fruit ingredients like cherries, olives, or pineapple that add flavor or texture.';
 
   @override
   String get categoryDescGarnish =>

@@ -626,6 +626,24 @@ abstract class AppLocalizations {
   /// **'과일·향료 등을 더해 달고 향이 진한 술이에요. 맛과 향을 더할 때 써요.'**
   String get categoryDescLiqueur;
 
+  /// No description provided for @categoryDescVermouth.
+  ///
+  /// In ko, this message translates to:
+  /// **'와인에 허브와 향신료를 더한 강화 와인이에요. 마티니나 맨해튼에 자주 쓰여요.'**
+  String get categoryDescVermouth;
+
+  /// No description provided for @categoryDescBitters.
+  ///
+  /// In ko, this message translates to:
+  /// **'소량으로 향과 쓴맛을 더하는 농축 재료예요.'**
+  String get categoryDescBitters;
+
+  /// No description provided for @categoryDescWine.
+  ///
+  /// In ko, this message translates to:
+  /// **'와인이나 스파클링 와인처럼 칵테일에 산미와 향을 더하는 술이에요.'**
+  String get categoryDescWine;
+
   /// No description provided for @categoryDescMixer.
   ///
   /// In ko, this message translates to:
@@ -655,6 +673,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'우유·크림처럼 부드러운 질감을 더하는 재료예요.'**
   String get categoryDescDairy;
+
+  /// No description provided for @categoryDescTeaCoffee.
+  ///
+  /// In ko, this message translates to:
+  /// **'커피나 차처럼 향과 쌉쌀함을 더하는 재료예요.'**
+  String get categoryDescTeaCoffee;
+
+  /// No description provided for @categoryDescSpice.
+  ///
+  /// In ko, this message translates to:
+  /// **'소금, 시나몬, 넛맥처럼 맛의 포인트를 잡아주는 재료예요.'**
+  String get categoryDescSpice;
+
+  /// No description provided for @categoryDescFruit.
+  ///
+  /// In ko, this message translates to:
+  /// **'체리, 올리브, 파인애플처럼 과일감이나 식감을 더하는 재료예요.'**
+  String get categoryDescFruit;
 
   /// No description provided for @categoryDescGarnish.
   ///

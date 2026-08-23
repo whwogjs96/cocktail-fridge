@@ -16,8 +16,7 @@ class MyBarScreen extends ConsumerWidget {
   const MyBarScreen({super.key});
 
   bool _isLiquor(IngredientCategory category) {
-    return category == IngredientCategory.spirit ||
-        category == IngredientCategory.liqueur;
+    return category.isLiquor;
   }
 
   @override

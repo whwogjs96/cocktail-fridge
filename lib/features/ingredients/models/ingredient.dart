@@ -5,13 +5,41 @@ import '../../../core/catalog/catalog_source.dart';
 enum IngredientCategory {
   spirit,
   liqueur,
+  vermouth,
+  bitters,
+  wine,
   mixer,
   citrus,
   juice,
   syrup,
   dairy,
+  teaCoffee,
+  spice,
+  fruit,
   garnish,
   other,
+}
+
+extension IngredientCategoryRole on IngredientCategory {
+  bool get isLiquor {
+    return switch (this) {
+      IngredientCategory.spirit ||
+      IngredientCategory.liqueur ||
+      IngredientCategory.vermouth ||
+      IngredientCategory.bitters ||
+      IngredientCategory.wine => true,
+      IngredientCategory.mixer ||
+      IngredientCategory.citrus ||
+      IngredientCategory.juice ||
+      IngredientCategory.syrup ||
+      IngredientCategory.dairy ||
+      IngredientCategory.teaCoffee ||
+      IngredientCategory.spice ||
+      IngredientCategory.fruit ||
+      IngredientCategory.garnish ||
+      IngredientCategory.other => false,
+    };
+  }
 }
 
 class Ingredient {

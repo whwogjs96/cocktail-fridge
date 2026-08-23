@@ -22,8 +22,7 @@ class _AddIngredientScreenState extends ConsumerState<AddIngredientScreen> {
   _AddFilter _filter = _AddFilter.all;
 
   bool _isLiquor(IngredientCategory category) {
-    return category == IngredientCategory.spirit ||
-        category == IngredientCategory.liqueur;
+    return category.isLiquor;
   }
 
   bool _matchesFilter(Ingredient ingredient) {
@@ -202,9 +201,7 @@ class _CatalogTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isLiquor =
-        ingredient.category == IngredientCategory.spirit ||
-        ingredient.category == IngredientCategory.liqueur;
+    final isLiquor = ingredient.category.isLiquor;
 
     return Opacity(
       opacity: isOwned ? 0.5 : 1,

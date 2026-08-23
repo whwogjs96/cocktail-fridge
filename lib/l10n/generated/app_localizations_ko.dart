@@ -287,6 +287,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get categoryDescLiqueur => '과일·향료 등을 더해 달고 향이 진한 술이에요. 맛과 향을 더할 때 써요.';
 
   @override
+  String get categoryDescVermouth =>
+      '와인에 허브와 향신료를 더한 강화 와인이에요. 마티니나 맨해튼에 자주 쓰여요.';
+
+  @override
+  String get categoryDescBitters => '소량으로 향과 쓴맛을 더하는 농축 재료예요.';
+
+  @override
+  String get categoryDescWine => '와인이나 스파클링 와인처럼 칵테일에 산미와 향을 더하는 술이에요.';
+
+  @override
   String get categoryDescMixer => '탄산음료처럼 술과 섞어 잔을 채우는 재료예요.';
 
   @override
@@ -300,6 +310,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get categoryDescDairy => '우유·크림처럼 부드러운 질감을 더하는 재료예요.';
+
+  @override
+  String get categoryDescTeaCoffee => '커피나 차처럼 향과 쌉쌀함을 더하는 재료예요.';
+
+  @override
+  String get categoryDescSpice => '소금, 시나몬, 넛맥처럼 맛의 포인트를 잡아주는 재료예요.';
+
+  @override
+  String get categoryDescFruit => '체리, 올리브, 파인애플처럼 과일감이나 식감을 더하는 재료예요.';
 
   @override
   String get categoryDescGarnish => '잔을 장식하거나 향을 얹는 재료예요.';
