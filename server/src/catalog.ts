@@ -4,7 +4,7 @@
 /// it straight into its local SQLite tables:
 ///   ingredient: { id, name, category, isAlcoholic, aliases[], purchasePriority }
 ///   recipe:     { id, name, description, imageUrl, difficulty, alcoholByVolume,
-///                 baseIngredientId, ingredients[], steps[], tags[],
+///                 baseIngredientId, glassType, method, ingredients[], steps[], tags[],
 ///                 flavorTags[], occasionTags[] }
 
 interface IngredientRow {
@@ -24,6 +24,8 @@ interface RecipeRow {
   difficulty: string;
   alcohol_by_volume: number;
   base_ingredient_id: string;
+  glass_type: string;
+  method: string;
 }
 
 interface RecipeIngredientRow {
@@ -95,6 +97,8 @@ export async function buildCatalog(db: D1Database) {
       difficulty: row.difficulty,
       alcoholByVolume: row.alcohol_by_volume,
       baseIngredientId: row.base_ingredient_id,
+      glassType: row.glass_type,
+      method: row.method,
       ingredients: (ingredientsByRecipe.get(row.id) ?? []).map((r) => ({
         ingredientId: r.ingredient_id,
         amountText: r.amount_text,

@@ -1,0 +1,17 @@
+enum RecipeGlassType {
+  highball,
+  rocks,
+  coupe,
+  martini,
+  collins,
+  hurricane,
+  flute,
+  shot,
+  muleMug,
+  wineGlass,
+  nickAndNora,
+  sour,
+  tikiMug,
+  mug,
+  any,
+}

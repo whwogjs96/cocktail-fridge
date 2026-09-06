@@ -1,6 +1,8 @@
 import '../../../core/catalog/catalog_source.dart';
 import 'recipe_difficulty.dart';
+import 'recipe_glass_type.dart';
 import 'recipe_ingredient.dart';
+import 'recipe_method.dart';
 
 class Recipe {
   const Recipe({
@@ -11,6 +13,8 @@ class Recipe {
     required this.difficulty,
     required this.alcoholByVolume,
     required this.baseIngredientId,
+    required this.glassType,
+    required this.method,
     required this.ingredients,
     required this.steps,
     this.tags = const [],
@@ -29,6 +33,8 @@ class Recipe {
   final double alcoholByVolume;
 
   final String baseIngredientId;
+  final RecipeGlassType glassType;
+  final RecipeMethod method;
   final List<RecipeIngredient> ingredients;
   final List<String> steps;
   final List<String> tags;
@@ -47,6 +53,8 @@ class Recipe {
       'difficulty': difficulty.name,
       'alcohol_by_volume': alcoholByVolume,
       'base_ingredient_id': baseIngredientId,
+      'glass_type': glassType.name,
+      'method': method.name,
       'source': source.dbValue,
     };
   }
@@ -68,6 +76,8 @@ class Recipe {
       difficulty: RecipeDifficulty.values.byName(row['difficulty'] as String),
       alcoholByVolume: (row['alcohol_by_volume'] as num).toDouble(),
       baseIngredientId: row['base_ingredient_id'] as String,
+      glassType: RecipeGlassType.values.byName(row['glass_type'] as String),
+      method: RecipeMethod.values.byName(row['method'] as String),
       ingredients: ingredients,
       steps: steps,
       tags: tags,

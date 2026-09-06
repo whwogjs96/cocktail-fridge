@@ -6,8 +6,10 @@ import '../catalog/catalog_source.dart';
 import '../../features/ingredients/models/ingredient.dart';
 import '../../features/recipes/models/recipe.dart';
 import '../../features/recipes/models/recipe_difficulty.dart';
+import '../../features/recipes/models/recipe_glass_type.dart';
 import '../../features/recipes/models/recipe_ingredient.dart';
 import '../../features/recipes/models/recipe_ingredient_role.dart';
+import '../../features/recipes/models/recipe_method.dart';
 import 'api_config.dart';
 
 /// Server catalog payload: the master data version plus the full recipe and
@@ -113,6 +115,8 @@ Recipe _recipeFromJson(Map<String, Object?> json) {
     difficulty: RecipeDifficulty.values.byName(json['difficulty'] as String),
     alcoholByVolume: (json['alcoholByVolume'] as num).toDouble(),
     baseIngredientId: json['baseIngredientId'] as String,
+    glassType: RecipeGlassType.values.byName(json['glassType'] as String),
+    method: RecipeMethod.values.byName(json['method'] as String),
     ingredients: (json['ingredients'] as List)
         .map((e) => _recipeIngredientFromJson(e as Map<String, Object?>))
         .toList(),

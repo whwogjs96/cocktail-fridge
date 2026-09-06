@@ -35,6 +35,8 @@ void main() {
     expect(highball.ingredients, isNotEmpty);
     expect(highball.steps, isNotEmpty);
     expect(highball.tags, contains('하이볼'));
+    expect(highball.glassType.name, 'highball');
+    expect(highball.method.name, 'build');
     // Ingredients keep their stored order.
     expect(highball.ingredients.first.ingredientId, 'whiskey');
   });
@@ -80,9 +82,7 @@ void main() {
     expect(added.productName, '봄베이 사파이어');
     expect(added.abv, 47);
 
-    await repo.updateUserIngredient(
-      added.copyWith(productName: '탱커레이'),
-    );
+    await repo.updateUserIngredient(added.copyWith(productName: '탱커레이'));
     owned = await repo.fetchUserIngredients();
     expect(owned.firstWhere((i) => i.instanceId == 'x1').productName, '탱커레이');
 

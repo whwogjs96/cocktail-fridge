@@ -66,6 +66,8 @@ class AppDatabase {
         difficulty TEXT NOT NULL,
         alcohol_by_volume REAL NOT NULL,
         base_ingredient_id TEXT NOT NULL,
+        glass_type TEXT NOT NULL,
+        method TEXT NOT NULL,
         source TEXT NOT NULL
       )
     ''');

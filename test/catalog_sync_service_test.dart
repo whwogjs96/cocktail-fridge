@@ -42,6 +42,8 @@ Map<String, Object?> _catalog(int version, {String recipeId = 'gin_tonic'}) => {
       'difficulty': 'easy',
       'alcoholByVolume': 8.0,
       'baseIngredientId': 'gin',
+      'glassType': 'highball',
+      'method': 'build',
       'ingredients': [
         {'ingredientId': 'gin', 'amountText': '45ml', 'role': 'required'},
         {

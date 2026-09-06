@@ -27,15 +27,15 @@ INSERT INTO ingredients (id, name, category, is_alcoholic, aliases, purchase_pri
   ('mint', '민트', 'garnish', 0, '["애플민트","mint"]', 3);
 
 -- Recipes (8)
-INSERT INTO recipes (id, name, description, image_asset_path, difficulty, alcohol_by_volume, base_ingredient_id) VALUES
-  ('whiskey_highball', '위스키 하이볼', '위스키와 토닉워터로 가볍게 시작하기 좋은 홈텐딩 기본 레시피예요.', 'assets/images/recipes/whiskey_highball.jpg', 'easy', 7.0, 'whiskey'),
-  ('gin_tonic', '진 토닉', '진의 향과 토닉워터의 탄산감이 잘 맞는 가장 쉬운 진 베이스 칵테일이에요.', 'assets/images/recipes/gin_tonic.jpg', 'easy', 8.0, 'gin'),
-  ('kahlua_milk', '깔루아 밀크', '커피 리큐르와 우유만 있으면 되는 달달하고 부드러운 레시피예요.', 'assets/images/recipes/kahlua_milk.jpg', 'easy', 5.0, 'kahlua'),
-  ('vodka_tonic', '보드카 토닉', '깔끔한 보드카에 토닉워터를 더한 단순하고 산뜻한 레시피예요.', 'assets/images/recipes/vodka_tonic.jpg', 'easy', 8.0, 'vodka'),
-  ('rum_coke', '럼 콕', '럼과 콜라로 만드는 익숙하고 달달한 홈텐딩 입문 레시피예요.', 'assets/images/recipes/rum_coke.jpg', 'easy', 7.5, 'rum'),
-  ('whiskey_sour', '위스키 사워', '위스키에 레몬과 시럽을 더해 새콤달콤하게 즐기는 클래식 레시피예요.', 'assets/images/recipes/whiskey_sour.jpg', 'medium', 14.0, 'whiskey'),
-  ('mojito', '모히토', '럼, 라임, 민트, 탄산수로 만드는 상쾌한 여름 느낌의 칵테일이에요.', 'assets/images/recipes/mojito.jpg', 'medium', 9.0, 'rum'),
-  ('screwdriver', '스크루드라이버', '보드카와 오렌지 주스로 만드는 달콤하고 과일향이 좋은 레시피예요.', 'assets/images/recipes/screwdriver.jpg', 'easy', 8.0, 'vodka');
+INSERT INTO recipes (id, name, description, image_asset_path, difficulty, alcohol_by_volume, base_ingredient_id, glass_type, method) VALUES
+  ('whiskey_highball', '위스키 하이볼', '위스키와 토닉워터로 가볍게 시작하기 좋은 홈텐딩 기본 레시피예요.', 'assets/images/recipes/whiskey_highball.jpg', 'easy', 7.0, 'whiskey', 'highball', 'build'),
+  ('gin_tonic', '진 토닉', '진의 향과 토닉워터의 탄산감이 잘 맞는 가장 쉬운 진 베이스 칵테일이에요.', 'assets/images/recipes/gin_tonic.jpg', 'easy', 8.0, 'gin', 'highball', 'build'),
+  ('kahlua_milk', '깔루아 밀크', '커피 리큐르와 우유만 있으면 되는 달달하고 부드러운 레시피예요.', 'assets/images/recipes/kahlua_milk.jpg', 'easy', 5.0, 'kahlua', 'highball', 'build'),
+  ('vodka_tonic', '보드카 토닉', '깔끔한 보드카에 토닉워터를 더한 단순하고 산뜻한 레시피예요.', 'assets/images/recipes/vodka_tonic.jpg', 'easy', 8.0, 'vodka', 'highball', 'build'),
+  ('rum_coke', '럼 콕', '럼과 콜라로 만드는 익숙하고 달달한 홈텐딩 입문 레시피예요.', 'assets/images/recipes/rum_coke.jpg', 'easy', 7.5, 'rum', 'highball', 'build'),
+  ('whiskey_sour', '위스키 사워', '위스키에 레몬과 시럽을 더해 새콤달콤하게 즐기는 클래식 레시피예요.', 'assets/images/recipes/whiskey_sour.jpg', 'medium', 14.0, 'whiskey', 'rocks', 'shake'),
+  ('mojito', '모히토', '럼, 라임, 민트, 탄산수로 만드는 상쾌한 여름 느낌의 칵테일이에요.', 'assets/images/recipes/mojito.jpg', 'medium', 9.0, 'rum', 'highball', 'muddle'),
+  ('screwdriver', '스크루드라이버', '보드카와 오렌지 주스로 만드는 달콤하고 과일향이 좋은 레시피예요.', 'assets/images/recipes/screwdriver.jpg', 'easy', 8.0, 'vodka', 'highball', 'build');
 
 -- Recipe ingredients (role: required | optional | garnish)
 INSERT INTO recipe_ingredients (recipe_id, ingredient_id, amount_text, role, position) VALUES

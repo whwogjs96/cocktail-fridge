@@ -1,7 +1,9 @@
 import '../models/recipe.dart';
 import '../models/recipe_difficulty.dart';
+import '../models/recipe_glass_type.dart';
 import '../models/recipe_ingredient.dart';
 import '../models/recipe_ingredient_role.dart';
+import '../models/recipe_method.dart';
 
 const seedRecipes = <Recipe>[
   Recipe(
@@ -12,6 +14,8 @@ const seedRecipes = <Recipe>[
     difficulty: RecipeDifficulty.easy,
     alcoholByVolume: 7.0,
     baseIngredientId: 'whiskey',
+    glassType: RecipeGlassType.highball,
+    method: RecipeMethod.build,
     ingredients: [
       RecipeIngredient(ingredientId: 'whiskey', amountText: '45ml'),
       RecipeIngredient(ingredientId: 'tonic_water', amountText: '120ml'),
@@ -34,6 +38,8 @@ const seedRecipes = <Recipe>[
     difficulty: RecipeDifficulty.easy,
     alcoholByVolume: 8.0,
     baseIngredientId: 'gin',
+    glassType: RecipeGlassType.highball,
+    method: RecipeMethod.build,
     ingredients: [
       RecipeIngredient(ingredientId: 'gin', amountText: '45ml'),
       RecipeIngredient(ingredientId: 'tonic_water', amountText: '120ml'),
@@ -56,6 +62,8 @@ const seedRecipes = <Recipe>[
     difficulty: RecipeDifficulty.easy,
     alcoholByVolume: 5.0,
     baseIngredientId: 'kahlua',
+    glassType: RecipeGlassType.highball,
+    method: RecipeMethod.build,
     ingredients: [
       RecipeIngredient(ingredientId: 'kahlua', amountText: '45ml'),
       RecipeIngredient(ingredientId: 'milk', amountText: '120ml'),
@@ -73,6 +81,8 @@ const seedRecipes = <Recipe>[
     difficulty: RecipeDifficulty.easy,
     alcoholByVolume: 8.0,
     baseIngredientId: 'vodka',
+    glassType: RecipeGlassType.highball,
+    method: RecipeMethod.build,
     ingredients: [
       RecipeIngredient(ingredientId: 'vodka', amountText: '45ml'),
       RecipeIngredient(ingredientId: 'tonic_water', amountText: '120ml'),
@@ -95,6 +105,8 @@ const seedRecipes = <Recipe>[
     difficulty: RecipeDifficulty.easy,
     alcoholByVolume: 7.5,
     baseIngredientId: 'rum',
+    glassType: RecipeGlassType.highball,
+    method: RecipeMethod.build,
     ingredients: [
       RecipeIngredient(ingredientId: 'rum', amountText: '45ml'),
       RecipeIngredient(ingredientId: 'cola', amountText: '120ml'),
@@ -117,6 +129,8 @@ const seedRecipes = <Recipe>[
     difficulty: RecipeDifficulty.medium,
     alcoholByVolume: 14.0,
     baseIngredientId: 'whiskey',
+    glassType: RecipeGlassType.rocks,
+    method: RecipeMethod.shake,
     ingredients: [
       RecipeIngredient(ingredientId: 'whiskey', amountText: '60ml'),
       RecipeIngredient(ingredientId: 'lemon', amountText: '30ml'),
@@ -139,6 +153,8 @@ const seedRecipes = <Recipe>[
     difficulty: RecipeDifficulty.medium,
     alcoholByVolume: 9.0,
     baseIngredientId: 'rum',
+    glassType: RecipeGlassType.highball,
+    method: RecipeMethod.muddle,
     ingredients: [
       RecipeIngredient(ingredientId: 'rum', amountText: '45ml'),
       RecipeIngredient(ingredientId: 'lime', amountText: '1/2개'),
@@ -163,6 +179,8 @@ const seedRecipes = <Recipe>[
     difficulty: RecipeDifficulty.easy,
     alcoholByVolume: 8.0,
     baseIngredientId: 'vodka',
+    glassType: RecipeGlassType.highball,
+    method: RecipeMethod.build,
     ingredients: [
       RecipeIngredient(ingredientId: 'vodka', amountText: '45ml'),
       RecipeIngredient(ingredientId: 'orange_juice', amountText: '120ml'),
