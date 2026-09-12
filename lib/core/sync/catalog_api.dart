@@ -101,6 +101,9 @@ Ingredient _ingredientFromJson(Map<String, Object?> json) {
     isAlcoholic: json['isAlcoholic'] as bool,
     aliases: (json['aliases'] as List).cast<String>(),
     purchasePriority: json['purchasePriority'] as int? ?? 0,
+    parentIngredientId: json['parentIngredientId'] as String?,
+    substituteIngredientIds:
+        (json['substituteIngredientIds'] as List? ?? const []).cast<String>(),
     source: CatalogSource.remote,
   );
 }

@@ -50,6 +50,8 @@ class Ingredient {
     required this.isAlcoholic,
     this.aliases = const [],
     this.purchasePriority = 0,
+    this.parentIngredientId,
+    this.substituteIngredientIds = const [],
     this.source = CatalogSource.local,
   });
 
@@ -61,6 +63,12 @@ class Ingredient {
 
   /// Higher values mean this ingredient is broadly useful across home recipes.
   final int purchasePriority;
+
+  /// Broader catalog item this ingredient belongs to, e.g. `white_rum` -> `rum`.
+  final String? parentIngredientId;
+
+  /// Ingredient IDs that can reasonably satisfy this ingredient in recipes.
+  final List<String> substituteIngredientIds;
   final CatalogSource source;
 
   Map<String, Object?> toMap() {
@@ -71,12 +79,16 @@ class Ingredient {
       'is_alcoholic': isAlcoholic ? 1 : 0,
       'aliases': jsonEncode(aliases),
       'purchase_priority': purchasePriority,
+      'parent_ingredient_id': parentIngredientId,
+      'substitute_ingredient_ids': jsonEncode(substituteIngredientIds),
       'source': source.dbValue,
     };
   }
 
   factory Ingredient.fromMap(Map<String, Object?> map) {
     final decoded = jsonDecode(map['aliases'] as String? ?? '[]') as List;
+    final decodedSubstitutes =
+        jsonDecode(map['substitute_ingredient_ids'] as String? ?? '[]') as List;
     return Ingredient(
       id: map['id'] as String,
       name: map['name'] as String,
@@ -84,6 +96,8 @@ class Ingredient {
       isAlcoholic: (map['is_alcoholic'] as int) == 1,
       aliases: decoded.cast<String>(),
       purchasePriority: map['purchase_priority'] as int? ?? 0,
+      parentIngredientId: map['parent_ingredient_id'] as String?,
+      substituteIngredientIds: decodedSubstitutes.cast<String>(),
       source: catalogSourceFromDb(map['source']),
     );
   }

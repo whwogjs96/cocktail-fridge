@@ -1,3 +1,4 @@
+import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../models/recipe.dart';
 import '../models/recipe_availability.dart';
@@ -13,18 +14,23 @@ class RecipeAvailabilityCalculator {
 
   List<RecipeAvailability> availabilityFor({
     required List<Recipe> recipes,
+    required List<Ingredient> ingredientCatalog,
     required List<UserIngredient> userIngredients,
     required Set<String> favoriteRecipeIds,
   }) {
     final ownedIngredientIds = userIngredients
         .map((ingredient) => ingredient.ingredientId)
         .toSet();
+    final acceptableIngredientIdsById = _acceptableIngredientIdsById(
+      ingredientCatalog,
+    );
 
     return [
       for (final recipe in recipes)
         _availabilityFor(
           recipe: recipe,
           ownedIngredientIds: ownedIngredientIds,
+          acceptableIngredientIdsById: acceptableIngredientIdsById,
           favoriteRecipeIds: favoriteRecipeIds,
         ),
     ]..sort(_compareRecommended);
@@ -61,7 +67,9 @@ class RecipeAvailabilityCalculator {
     final sorted = [...recipes];
     switch (sort) {
       case RecipeSort.name:
-        sorted.sort((left, right) => left.recipe.name.compareTo(right.recipe.name));
+        sorted.sort(
+          (left, right) => left.recipe.name.compareTo(right.recipe.name),
+        );
       case RecipeSort.owned:
         sorted.sort(
           (left, right) => _compareBy([
@@ -91,13 +99,17 @@ class RecipeAvailabilityCalculator {
   RecipeAvailability _availabilityFor({
     required Recipe recipe,
     required Set<String> ownedIngredientIds,
+    required Map<String, Set<String>> acceptableIngredientIdsById,
     required Set<String> favoriteRecipeIds,
   }) {
     final ownedIngredients = <RecipeIngredient>[];
     final missingIngredients = <RecipeIngredient>[];
 
     for (final ingredient in recipe.ingredients) {
-      if (ownedIngredientIds.contains(ingredient.ingredientId)) {
+      final acceptableIngredientIds =
+          acceptableIngredientIdsById[ingredient.ingredientId] ??
+          {ingredient.ingredientId};
+      if (ownedIngredientIds.intersection(acceptableIngredientIds).isNotEmpty) {
         ownedIngredients.add(ingredient);
       } else {
         missingIngredients.add(ingredient);
@@ -142,6 +154,15 @@ class RecipeAvailabilityCalculator {
   }
 
   int _boolOrder(bool value) => value ? 1 : 0;
+
+  Map<String, Set<String>> _acceptableIngredientIdsById(
+    List<Ingredient> ingredientCatalog,
+  ) {
+    return {
+      for (final ingredient in ingredientCatalog)
+        ingredient.id: {ingredient.id, ...ingredient.substituteIngredientIds},
+    };
+  }
 }
 
 extension on RecipeDifficulty {

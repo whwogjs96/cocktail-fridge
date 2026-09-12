@@ -152,11 +152,11 @@ const seedRecipes = <Recipe>[
     imageAssetPath: 'assets/images/recipes/mojito.jpg',
     difficulty: RecipeDifficulty.medium,
     alcoholByVolume: 9.0,
-    baseIngredientId: 'rum',
+    baseIngredientId: 'white_rum',
     glassType: RecipeGlassType.highball,
     method: RecipeMethod.muddle,
     ingredients: [
-      RecipeIngredient(ingredientId: 'rum', amountText: '45ml'),
+      RecipeIngredient(ingredientId: 'white_rum', amountText: '45ml'),
       RecipeIngredient(ingredientId: 'lime', amountText: '1/2개'),
       RecipeIngredient(ingredientId: 'simple_syrup', amountText: '20ml'),
       RecipeIngredient(ingredientId: 'soda_water', amountText: '90ml'),

@@ -8,6 +8,8 @@ Ingredient _ingredient(
   bool isAlcoholic, {
   List<String> aliases = const [],
   int purchasePriority = 0,
+  String? parentIngredientId,
+  List<String> substituteIngredientIds = const [],
 }) {
   return Ingredient(
     id: id,
@@ -16,6 +18,8 @@ Ingredient _ingredient(
     isAlcoholic: isAlcoholic,
     aliases: aliases,
     purchasePriority: purchasePriority,
+    parentIngredientId: parentIngredientId,
+    substituteIngredientIds: substituteIngredientIds,
   );
 }
 
@@ -27,6 +31,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['gin', '드라이 진', '런던 드라이 진'],
     purchasePriority: 10,
+    substituteIngredientIds: ['london_dry_gin', 'plymouth_gin'],
   ),
   _ingredient(
     'london_dry_gin',
@@ -35,6 +40,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['london dry gin', 'dry gin'],
     purchasePriority: 8,
+    parentIngredientId: 'gin',
+    substituteIngredientIds: ['gin', 'plymouth_gin'],
   ),
   _ingredient(
     'old_tom_gin',
@@ -43,6 +50,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['old tom gin'],
     purchasePriority: 3,
+    parentIngredientId: 'gin',
+    substituteIngredientIds: ['gin'],
   ),
   _ingredient(
     'plymouth_gin',
@@ -51,6 +60,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['plymouth gin'],
     purchasePriority: 3,
+    parentIngredientId: 'gin',
+    substituteIngredientIds: ['gin', 'london_dry_gin'],
   ),
   _ingredient(
     'vodka',
@@ -59,6 +70,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['vodka'],
     purchasePriority: 9,
+    substituteIngredientIds: ['citrus_vodka', 'vanilla_vodka'],
   ),
   _ingredient(
     'citrus_vodka',
@@ -67,6 +79,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['citrus vodka', 'lemon vodka'],
     purchasePriority: 3,
+    parentIngredientId: 'vodka',
+    substituteIngredientIds: ['vodka'],
   ),
   _ingredient(
     'vanilla_vodka',
@@ -75,6 +89,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['vanilla vodka'],
     purchasePriority: 3,
+    parentIngredientId: 'vodka',
+    substituteIngredientIds: ['vodka'],
   ),
   _ingredient(
     'rum',
@@ -83,6 +99,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['rum', '화이트 럼', 'white rum'],
     purchasePriority: 9,
+    substituteIngredientIds: ['white_rum', 'gold_rum', 'dark_rum'],
   ),
   _ingredient(
     'white_rum',
@@ -91,6 +108,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['white rum', 'light rum'],
     purchasePriority: 9,
+    parentIngredientId: 'rum',
+    substituteIngredientIds: ['rum', 'gold_rum'],
   ),
   _ingredient(
     'gold_rum',
@@ -99,6 +118,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['gold rum', 'amber rum'],
     purchasePriority: 5,
+    parentIngredientId: 'rum',
+    substituteIngredientIds: ['rum', 'white_rum', 'dark_rum'],
   ),
   _ingredient(
     'dark_rum',
@@ -107,6 +128,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['dark rum'],
     purchasePriority: 6,
+    parentIngredientId: 'rum',
+    substituteIngredientIds: ['rum', 'gold_rum'],
   ),
   _ingredient(
     'spiced_rum',
@@ -115,6 +138,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['spiced rum'],
     purchasePriority: 3,
+    parentIngredientId: 'rum',
+    substituteIngredientIds: ['rum'],
   ),
   _ingredient(
     'overproof_rum',
@@ -123,6 +148,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['overproof rum'],
     purchasePriority: 2,
+    parentIngredientId: 'rum',
   ),
   _ingredient(
     'coconut_rum',
@@ -131,6 +157,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['coconut rum', 'malibu'],
     purchasePriority: 4,
+    parentIngredientId: 'rum',
   ),
   _ingredient(
     'tequila_blanco',
@@ -139,6 +166,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['tequila blanco', 'silver tequila'],
     purchasePriority: 8,
+    substituteIngredientIds: ['tequila_reposado'],
   ),
   _ingredient(
     'tequila_reposado',
@@ -147,6 +175,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['tequila reposado'],
     purchasePriority: 5,
+    parentIngredientId: 'tequila_blanco',
+    substituteIngredientIds: ['tequila_blanco', 'tequila_anejo'],
   ),
   _ingredient(
     'tequila_anejo',
@@ -155,6 +185,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['tequila anejo'],
     purchasePriority: 3,
+    parentIngredientId: 'tequila_blanco',
+    substituteIngredientIds: ['tequila_reposado'],
   ),
   _ingredient(
     'mezcal',
@@ -163,6 +195,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['mezcal'],
     purchasePriority: 4,
+    substituteIngredientIds: ['tequila_blanco'],
   ),
   _ingredient(
     'whiskey',
@@ -171,6 +204,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['whisky', '버번', '스카치', 'bourbon', 'scotch'],
     purchasePriority: 9,
+    substituteIngredientIds: ['bourbon', 'rye_whiskey', 'scotch'],
   ),
   _ingredient(
     'bourbon',
@@ -179,6 +213,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['bourbon whiskey', 'bourbon whisky'],
     purchasePriority: 8,
+    parentIngredientId: 'whiskey',
+    substituteIngredientIds: ['whiskey', 'rye_whiskey'],
   ),
   _ingredient(
     'rye_whiskey',
@@ -187,6 +223,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['rye whiskey', 'rye whisky'],
     purchasePriority: 6,
+    parentIngredientId: 'whiskey',
+    substituteIngredientIds: ['whiskey', 'bourbon'],
   ),
   _ingredient(
     'scotch',
@@ -195,6 +233,8 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['scotch whisky', 'scotch whiskey'],
     purchasePriority: 6,
+    parentIngredientId: 'whiskey',
+    substituteIngredientIds: ['whiskey'],
   ),
   _ingredient(
     'irish_whiskey',

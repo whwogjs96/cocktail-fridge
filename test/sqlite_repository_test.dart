@@ -49,6 +49,10 @@ void main() {
     final catalog = await SqliteIngredientRepository(db).fetchCatalog();
     final whiskey = catalog.firstWhere((i) => i.id == 'whiskey');
     expect(whiskey.aliases, contains('bourbon'));
+
+    final whiteRum = catalog.firstWhere((i) => i.id == 'white_rum');
+    expect(whiteRum.parentIngredientId, 'rum');
+    expect(whiteRum.substituteIngredientIds, contains('rum'));
   });
 
   test('seeds initial user data and favorites', () async {

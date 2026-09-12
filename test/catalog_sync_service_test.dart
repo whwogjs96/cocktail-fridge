@@ -23,6 +23,8 @@ Map<String, Object?> _catalog(int version, {String recipeId = 'gin_tonic'}) => {
       'isAlcoholic': true,
       'aliases': ['gin'],
       'purchasePriority': 8,
+      'parentIngredientId': null,
+      'substituteIngredientIds': ['london_dry_gin'],
     },
     {
       'id': 'tonic_water',
@@ -31,6 +33,8 @@ Map<String, Object?> _catalog(int version, {String recipeId = 'gin_tonic'}) => {
       'isAlcoholic': false,
       'aliases': ['tonic'],
       'purchasePriority': 10,
+      'parentIngredientId': null,
+      'substituteIngredientIds': [],
     },
   ],
   'recipes': [
@@ -109,6 +113,10 @@ void main() {
     expect(gt.imageAssetPath, 'https://cdn.example.com/gin_tonic.jpg');
     expect(gt.ingredients.length, 2);
     expect(gt.steps.length, 2);
+
+    final ingredients = await SqliteIngredientRepository(db).fetchCatalog();
+    final gin = ingredients.firstWhere((ingredient) => ingredient.id == 'gin');
+    expect(gin.substituteIngredientIds, contains('london_dry_gin'));
   });
 
   test('same version is left untouched (upToDate)', () async {

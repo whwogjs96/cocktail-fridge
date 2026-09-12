@@ -9,22 +9,23 @@ DELETE FROM ingredients;
 
 INSERT OR REPLACE INTO meta (key, value) VALUES ('data_version', '1');
 
--- Ingredients (14)
-INSERT INTO ingredients (id, name, category, is_alcoholic, aliases, purchase_priority) VALUES
-  ('whiskey', '위스키', 'spirit', 1, '["whisky","버번","스카치","bourbon","scotch"]', 8),
-  ('gin', '진', 'spirit', 1, '["gin","드라이 진","런던 드라이 진"]', 8),
-  ('vodka', '보드카', 'spirit', 1, '["vodka"]', 7),
-  ('rum', '럼', 'spirit', 1, '["rum","화이트 럼","white rum"]', 7),
-  ('kahlua', '깔루아', 'liqueur', 1, '["kahlua","커피 리큐르"]', 5),
-  ('tonic_water', '토닉워터', 'mixer', 0, '["tonic","토닉 워터"]', 10),
-  ('soda_water', '탄산수', 'mixer', 0, '["club soda","소다수"]', 9),
-  ('cola', '콜라', 'mixer', 0, '["coke"]', 7),
-  ('lemon', '레몬', 'citrus', 0, '["lemon juice","레몬즙"]', 9),
-  ('lime', '라임', 'citrus', 0, '["lime juice","라임즙"]', 8),
-  ('orange_juice', '오렌지 주스', 'juice', 0, '["orange juice","오렌지주스"]', 6),
-  ('simple_syrup', '심플 시럽', 'syrup', 0, '["설탕 시럽","sugar syrup"]', 6),
-  ('milk', '우유', 'dairy', 0, '["milk"]', 5),
-  ('mint', '민트', 'garnish', 0, '["애플민트","mint"]', 3);
+-- Ingredients (15)
+INSERT INTO ingredients (id, name, category, is_alcoholic, aliases, purchase_priority, parent_ingredient_id, substitute_ingredient_ids) VALUES
+  ('whiskey', '위스키', 'spirit', 1, '["whisky","버번","스카치","bourbon","scotch"]', 8, NULL, '[]'),
+  ('gin', '진', 'spirit', 1, '["gin","드라이 진","런던 드라이 진"]', 8, NULL, '[]'),
+  ('vodka', '보드카', 'spirit', 1, '["vodka"]', 7, NULL, '[]'),
+  ('rum', '럼', 'spirit', 1, '["rum","화이트 럼","white rum"]', 7, NULL, '["white_rum"]'),
+  ('white_rum', '화이트 럼', 'spirit', 1, '["white rum","light rum"]', 9, 'rum', '["rum"]'),
+  ('kahlua', '깔루아', 'liqueur', 1, '["kahlua","커피 리큐르"]', 5, NULL, '[]'),
+  ('tonic_water', '토닉워터', 'mixer', 0, '["tonic","토닉 워터"]', 10, NULL, '[]'),
+  ('soda_water', '탄산수', 'mixer', 0, '["club soda","소다수"]', 9, NULL, '[]'),
+  ('cola', '콜라', 'mixer', 0, '["coke"]', 7, NULL, '[]'),
+  ('lemon', '레몬', 'citrus', 0, '["lemon juice","레몬즙"]', 9, NULL, '[]'),
+  ('lime', '라임', 'citrus', 0, '["lime juice","라임즙"]', 8, NULL, '[]'),
+  ('orange_juice', '오렌지 주스', 'juice', 0, '["orange juice","오렌지주스"]', 6, NULL, '[]'),
+  ('simple_syrup', '심플 시럽', 'syrup', 0, '["설탕 시럽","sugar syrup"]', 6, NULL, '[]'),
+  ('milk', '우유', 'dairy', 0, '["milk"]', 5, NULL, '[]'),
+  ('mint', '민트', 'garnish', 0, '["애플민트","mint"]', 3, NULL, '[]');
 
 -- Recipes (8)
 INSERT INTO recipes (id, name, description, image_asset_path, difficulty, alcohol_by_volume, base_ingredient_id, glass_type, method) VALUES
@@ -34,7 +35,7 @@ INSERT INTO recipes (id, name, description, image_asset_path, difficulty, alcoho
   ('vodka_tonic', '보드카 토닉', '깔끔한 보드카에 토닉워터를 더한 단순하고 산뜻한 레시피예요.', 'assets/images/recipes/vodka_tonic.jpg', 'easy', 8.0, 'vodka', 'highball', 'build'),
   ('rum_coke', '럼 콕', '럼과 콜라로 만드는 익숙하고 달달한 홈텐딩 입문 레시피예요.', 'assets/images/recipes/rum_coke.jpg', 'easy', 7.5, 'rum', 'highball', 'build'),
   ('whiskey_sour', '위스키 사워', '위스키에 레몬과 시럽을 더해 새콤달콤하게 즐기는 클래식 레시피예요.', 'assets/images/recipes/whiskey_sour.jpg', 'medium', 14.0, 'whiskey', 'rocks', 'shake'),
-  ('mojito', '모히토', '럼, 라임, 민트, 탄산수로 만드는 상쾌한 여름 느낌의 칵테일이에요.', 'assets/images/recipes/mojito.jpg', 'medium', 9.0, 'rum', 'highball', 'muddle'),
+  ('mojito', '모히토', '럼, 라임, 민트, 탄산수로 만드는 상쾌한 여름 느낌의 칵테일이에요.', 'assets/images/recipes/mojito.jpg', 'medium', 9.0, 'white_rum', 'highball', 'muddle'),
   ('screwdriver', '스크루드라이버', '보드카와 오렌지 주스로 만드는 달콤하고 과일향이 좋은 레시피예요.', 'assets/images/recipes/screwdriver.jpg', 'easy', 8.0, 'vodka', 'highball', 'build');
 
 -- Recipe ingredients (role: required | optional | garnish)
@@ -56,7 +57,7 @@ INSERT INTO recipe_ingredients (recipe_id, ingredient_id, amount_text, role, pos
   ('whiskey_sour', 'whiskey', '60ml', 'required', 0),
   ('whiskey_sour', 'lemon', '30ml', 'required', 1),
   ('whiskey_sour', 'simple_syrup', '20ml', 'required', 2),
-  ('mojito', 'rum', '45ml', 'required', 0),
+  ('mojito', 'white_rum', '45ml', 'required', 0),
   ('mojito', 'lime', '1/2개', 'required', 1),
   ('mojito', 'simple_syrup', '20ml', 'required', 2),
   ('mojito', 'soda_water', '90ml', 'required', 3),

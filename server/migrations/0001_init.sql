@@ -13,7 +13,9 @@ CREATE TABLE IF NOT EXISTS ingredients (
   category TEXT NOT NULL,
   is_alcoholic INTEGER NOT NULL,
   aliases TEXT NOT NULL,
-  purchase_priority INTEGER NOT NULL
+  purchase_priority INTEGER NOT NULL,
+  parent_ingredient_id TEXT,
+  substitute_ingredient_ids TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS recipes (

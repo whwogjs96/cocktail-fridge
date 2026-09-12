@@ -2,7 +2,8 @@
 ///
 /// The JSON shape mirrors the Flutter app's seed models so the client can map
 /// it straight into its local SQLite tables:
-///   ingredient: { id, name, category, isAlcoholic, aliases[], purchasePriority }
+///   ingredient: { id, name, category, isAlcoholic, aliases[], purchasePriority,
+///                 parentIngredientId, substituteIngredientIds[] }
 ///   recipe:     { id, name, description, imageUrl, difficulty, alcoholByVolume,
 ///                 baseIngredientId, glassType, method, ingredients[], steps[], tags[],
 ///                 flavorTags[], occasionTags[] }
@@ -14,6 +15,8 @@ interface IngredientRow {
   is_alcoholic: number;
   aliases: string;
   purchase_priority: number;
+  parent_ingredient_id: string | null;
+  substitute_ingredient_ids: string;
 }
 
 interface RecipeRow {
@@ -85,6 +88,8 @@ export async function buildCatalog(db: D1Database) {
     isAlcoholic: row.is_alcoholic === 1,
     aliases: safeJsonArray(row.aliases),
     purchasePriority: row.purchase_priority,
+    parentIngredientId: row.parent_ingredient_id,
+    substituteIngredientIds: safeJsonArray(row.substitute_ingredient_ids),
   }));
 
   const serializedRecipes = recipes.results.map((row) => {

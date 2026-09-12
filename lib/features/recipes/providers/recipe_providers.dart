@@ -91,9 +91,7 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
       for (final item in current)
         if (item.instanceId == instanceId) updated else item,
     ]);
-    await ref
-        .read(ingredientRepositoryProvider)
-        .updateUserIngredient(updated);
+    await ref.read(ingredientRepositoryProvider).updateUserIngredient(updated);
   }
 }
 
@@ -131,27 +129,34 @@ final favoritesProvider = AsyncNotifierProvider<FavoritesNotifier, Set<String>>(
 /// Derived: availability for every recipe, recomputed when data changes.
 final recipeAvailabilityProvider =
     Provider<AsyncValue<List<RecipeAvailability>>>((ref) {
-  final recipes = ref.watch(recipesProvider);
-  final userIngredients = ref.watch(userIngredientsProvider);
-  final favorites = ref.watch(favoritesProvider);
-  final calculator = ref.watch(availabilityCalculatorProvider);
+      final recipes = ref.watch(recipesProvider);
+      final ingredientCatalog = ref.watch(ingredientCatalogProvider);
+      final userIngredients = ref.watch(userIngredientsProvider);
+      final favorites = ref.watch(favoritesProvider);
+      final calculator = ref.watch(availabilityCalculatorProvider);
 
-  if (recipes.isLoading ||
-      userIngredients.isLoading ||
-      favorites.isLoading) {
-    return const AsyncLoading();
-  }
+      if (recipes.isLoading ||
+          ingredientCatalog.isLoading ||
+          userIngredients.isLoading ||
+          favorites.isLoading) {
+        return const AsyncLoading();
+      }
 
-  final error = recipes.error ?? userIngredients.error ?? favorites.error;
-  if (error != null) {
-    return AsyncError(error, StackTrace.current);
-  }
+      final error =
+          recipes.error ??
+          ingredientCatalog.error ??
+          userIngredients.error ??
+          favorites.error;
+      if (error != null) {
+        return AsyncError(error, StackTrace.current);
+      }
 
-  return AsyncData(
-    calculator.availabilityFor(
-      recipes: recipes.requireValue,
-      userIngredients: userIngredients.requireValue,
-      favoriteRecipeIds: favorites.requireValue,
-    ),
-  );
-});
+      return AsyncData(
+        calculator.availabilityFor(
+          recipes: recipes.requireValue,
+          ingredientCatalog: ingredientCatalog.requireValue,
+          userIngredients: userIngredients.requireValue,
+          favoriteRecipeIds: favorites.requireValue,
+        ),
+      );
+    });
