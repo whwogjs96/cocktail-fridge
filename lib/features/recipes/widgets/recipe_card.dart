@@ -35,87 +35,87 @@ class RecipeCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _Thumbnail(imageAssetPath: recipe.imageAssetPath),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              recipe.name,
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w800),
-                            ),
-                          ),
-                          IconButton(
-                            visualDensity: VisualDensity.compact,
-                            tooltip: l10n.tooltipFavorite,
-                            onPressed: onFavoriteToggle,
-                            icon: Icon(
-                              availability.isFavorite
-                                  ? Icons.favorite
-                                  : Icons.favorite_border,
-                              color: availability.isFavorite
-                                  ? colorScheme.error
-                                  : null,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: [
-                          _StatusBadge(availability: availability),
-                          _MetaBadge(
-                            text:
-                                '${_difficultyLabel(l10n, recipe.difficulty)} · '
-                                '${l10n.abvLabel(formatAbv(recipe.alcoholByVolume))}',
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-            child: Column(
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  recipe.description,
-                  style: TextStyle(color: colorScheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: 12),
-                _IngredientLine(
-                  label: l10n.ownedIngredients,
-                  ingredients: availability.ownedIngredients,
-                  owned: true,
-                  ingredientsById: ingredientsById,
-                ),
-                if (availability.missingIngredients.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  _IngredientLine(
-                    label: l10n.missingIngredients,
-                    ingredients: availability.missingIngredients,
-                    owned: false,
-                    ingredientsById: ingredientsById,
+                _Thumbnail(imageAssetPath: recipe.imageAssetPath),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                recipe.name,
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.w800),
+                              ),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              tooltip: l10n.tooltipFavorite,
+                              onPressed: onFavoriteToggle,
+                              icon: Icon(
+                                availability.isFavorite
+                                    ? Icons.favorite
+                                    : Icons.favorite_border,
+                                color: availability.isFavorite
+                                    ? colorScheme.error
+                                    : null,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            _StatusBadge(availability: availability),
+                            _MetaBadge(
+                              text:
+                                  '${_difficultyLabel(l10n, recipe.difficulty)} · '
+                                  '${l10n.abvLabel(formatAbvRange(recipe.abv))}',
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ],
+                ),
               ],
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    recipe.description,
+                    style: TextStyle(color: colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 12),
+                  _IngredientLine(
+                    label: l10n.ownedIngredients,
+                    ingredients: availability.ownedIngredients,
+                    owned: true,
+                    ingredientsById: ingredientsById,
+                  ),
+                  if (availability.missingIngredients.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    _IngredientLine(
+                      label: l10n.missingIngredients,
+                      ingredients: availability.missingIngredients,
+                      owned: false,
+                      ingredientsById: ingredientsById,
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
       ),

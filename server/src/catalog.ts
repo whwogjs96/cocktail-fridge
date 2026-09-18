@@ -4,7 +4,8 @@
 /// it straight into its local SQLite tables:
 ///   ingredient: { id, name, category, isAlcoholic, aliases[], purchasePriority,
 ///                 parentIngredientId, substituteIngredientIds[] }
-///   recipe:     { id, name, description, imageUrl, difficulty, alcoholByVolume,
+///   recipe:     { id, name, description, imageUrl, difficulty,
+///                 alcoholByVolumeMin, alcoholByVolumeMax,
 ///                 baseIngredientId, glassType, method, ingredients[], steps[], tags[],
 ///                 flavorTags[], occasionTags[] }
 
@@ -25,7 +26,8 @@ interface RecipeRow {
   description: string;
   image_asset_path: string;
   difficulty: string;
-  alcohol_by_volume: number;
+  alcohol_by_volume_min: number;
+  alcohol_by_volume_max: number;
   base_ingredient_id: string;
   glass_type: string;
   method: string;
@@ -100,7 +102,8 @@ export async function buildCatalog(db: D1Database) {
       description: row.description,
       imageUrl: row.image_asset_path,
       difficulty: row.difficulty,
-      alcoholByVolume: row.alcohol_by_volume,
+      alcoholByVolumeMin: row.alcohol_by_volume_min,
+      alcoholByVolumeMax: row.alcohol_by_volume_max,
       baseIngredientId: row.base_ingredient_id,
       glassType: row.glass_type,
       method: row.method,

@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../catalog/catalog_source.dart';
 import '../../features/ingredients/models/ingredient.dart';
+import '../../features/recipes/models/abv_range.dart';
 import '../../features/recipes/models/recipe.dart';
 import '../../features/recipes/models/recipe_difficulty.dart';
 import '../../features/recipes/models/recipe_glass_type.dart';
@@ -116,7 +117,7 @@ Recipe _recipeFromJson(Map<String, Object?> json) {
     // Server field is `imageUrl`; the app stores it in `imageAssetPath`.
     imageAssetPath: json['imageUrl'] as String? ?? '',
     difficulty: RecipeDifficulty.values.byName(json['difficulty'] as String),
-    alcoholByVolume: (json['alcoholByVolume'] as num).toDouble(),
+    abv: _abvFromJson(json),
     baseIngredientId: json['baseIngredientId'] as String,
     glassType: RecipeGlassType.values.byName(json['glassType'] as String),
     method: RecipeMethod.values.byName(json['method'] as String),
@@ -136,5 +137,14 @@ RecipeIngredient _recipeIngredientFromJson(Map<String, Object?> json) {
     ingredientId: json['ingredientId'] as String,
     amountText: json['amountText'] as String,
     role: RecipeIngredientRole.values.byName(json['role'] as String),
+  );
+}
+
+/// Reads the server's ABV pair. Both bounds are required; a recipe with one
+/// agreed figure sends the same number twice.
+AbvRange _abvFromJson(Map<String, Object?> json) {
+  return AbvRange(
+    (json['alcoholByVolumeMin'] as num).toDouble(),
+    (json['alcoholByVolumeMax'] as num).toDouble(),
   );
 }

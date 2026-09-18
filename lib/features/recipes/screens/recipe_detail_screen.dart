@@ -26,9 +26,7 @@ class RecipeDetailScreen extends ConsumerWidget {
         .firstOrNull;
 
     if (availability == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return _DetailView(
@@ -104,7 +102,7 @@ class _DetailView extends StatelessWidget {
                         _MetaBadge(
                           text:
                               '${_difficultyLabel(l10n, recipe.difficulty)} · '
-                              '${l10n.abvLabel(formatAbv(recipe.alcoholByVolume))}',
+                              '${l10n.abvLabel(formatAbvRange(recipe.abv))}',
                         ),
                       ],
                     ),

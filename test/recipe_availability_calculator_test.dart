@@ -1,6 +1,7 @@
 import 'package:cocktail_fridge/features/ingredients/data/seed_ingredients.dart';
 import 'package:cocktail_fridge/features/ingredients/models/user_ingredient.dart';
 import 'package:cocktail_fridge/features/recipes/data/recipe_availability_calculator.dart';
+import 'package:cocktail_fridge/features/recipes/models/abv_range.dart';
 import 'package:cocktail_fridge/features/recipes/models/recipe.dart';
 import 'package:cocktail_fridge/features/recipes/models/recipe_difficulty.dart';
 import 'package:cocktail_fridge/features/recipes/models/recipe_glass_type.dart';
@@ -17,7 +18,7 @@ void main() {
     description: '대체 재료 계산 테스트용 레시피',
     imageAssetPath: '',
     difficulty: RecipeDifficulty.easy,
-    alcoholByVolume: 14,
+    abv: const AbvRange.exact(14),
     baseIngredientId: 'white_rum',
     glassType: RecipeGlassType.coupe,
     method: RecipeMethod.shake,

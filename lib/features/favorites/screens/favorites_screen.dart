@@ -31,9 +31,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
         ref.watch(ingredientsByIdProvider).value ?? const {};
 
     final favorites =
-        availabilityAsync.value
-            ?.where((a) => a.isFavorite)
-            .toList() ??
+        availabilityAsync.value?.where((a) => a.isFavorite).toList() ??
         const <RecipeAvailability>[];
 
     return CustomScrollView(

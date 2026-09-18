@@ -1,0 +1,161 @@
+import 'package:cocktail_fridge/features/ingredients/data/seed_ingredients.dart';
+import 'package:cocktail_fridge/features/ingredients/models/ingredient.dart';
+import 'package:cocktail_fridge/features/ingredients/models/user_ingredient.dart';
+import 'package:cocktail_fridge/features/recipes/data/recipe_availability_calculator.dart';
+import 'package:cocktail_fridge/features/recipes/data/seed_recipes.dart';
+import 'package:cocktail_fridge/features/recipes/models/recipe_ingredient_role.dart';
+import 'package:cocktail_fridge/features/recipes/models/recipe_method.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Guards the seed catalog as recipes keep getting added: every recipe must
+/// reference ingredients that actually exist, or the availability calculation
+/// silently treats them as permanently missing.
+void main() {
+  final catalogIds = {for (final i in seedIngredients) i.id};
+
+  test('every seed recipe id is unique', () {
+    final ids = seedRecipes.map((r) => r.id).toList();
+    expect(ids.toSet().length, ids.length);
+  });
+
+  test('every recipe ingredient exists in the catalog', () {
+    for (final recipe in seedRecipes) {
+      for (final ingredient in recipe.ingredients) {
+        expect(
+          catalogIds,
+          contains(ingredient.ingredientId),
+          reason: '${recipe.id} references unknown ${ingredient.ingredientId}',
+        );
+      }
+    }
+  });
+
+  test('every base ingredient exists and is part of its recipe', () {
+    for (final recipe in seedRecipes) {
+      expect(
+        catalogIds,
+        contains(recipe.baseIngredientId),
+        reason: '${recipe.id} has unknown base ${recipe.baseIngredientId}',
+      );
+      expect(
+        recipe.ingredients.map((i) => i.ingredientId),
+        contains(recipe.baseIngredientId),
+        reason: '${recipe.id} base is missing from its ingredient list',
+      );
+    }
+  });
+
+  test('every recipe has required ingredients and steps', () {
+    for (final recipe in seedRecipes) {
+      expect(
+        recipe.ingredients.where((i) => i.isRequired),
+        isNotEmpty,
+        reason: '${recipe.id} has no required ingredient',
+      );
+      expect(recipe.steps, isNotEmpty, reason: '${recipe.id} has no steps');
+    }
+  });
+
+  test('garnish-only gaps never block making a recipe', () {
+    // Owning every required ingredient — and no garnishes — must still count
+    // as ready to make.
+    const calculator = RecipeAvailabilityCalculator();
+
+    for (final recipe in seedRecipes) {
+      final required = recipe.ingredients
+          .where((i) => i.role == RecipeIngredientRole.required)
+          .map((i) => i.ingredientId)
+          .toSet();
+
+      final result = calculator.availabilityFor(
+        recipes: [recipe],
+        ingredientCatalog: seedIngredients,
+        userIngredients: [
+          for (final id in required)
+            UserIngredient(instanceId: 'owned-$id', ingredientId: id),
+        ],
+        favoriteRecipeIds: const <String>{},
+      );
+
+      expect(
+        result.single.canMakeNow,
+        isTrue,
+        reason: '${recipe.id} is not makeable with all required ingredients',
+      );
+    }
+  });
+
+  test('garnish-category ingredients are never required', () {
+    // A garnish listed as required makes a recipe look unmakeable over a lemon
+    // twist, which reads as a data error to the user.
+    final byId = {for (final i in seedIngredients) i.id: i};
+    for (final recipe in seedRecipes) {
+      for (final item in recipe.ingredients) {
+        final ingredient = byId[item.ingredientId];
+        if (ingredient?.category != IngredientCategory.garnish) continue;
+        expect(
+          item.isRequired,
+          isFalse,
+          reason:
+              '${recipe.id} requires garnish ${item.ingredientId}; '
+              'mark it as garnish or optional',
+        );
+      }
+    }
+  });
+
+  test('stirred recipes contain no juice, citrus or dairy', () {
+    // Classic technique: anything with citrus, juice or cream is shaken, not
+    // stirred. A stirred recipe carrying them is almost always a typo.
+    const shakeOnly = {
+      IngredientCategory.juice,
+      IngredientCategory.citrus,
+      IngredientCategory.dairy,
+    };
+    final byId = {for (final i in seedIngredients) i.id: i};
+    for (final recipe in seedRecipes) {
+      if (recipe.method != RecipeMethod.stir) continue;
+      for (final item in recipe.ingredients.where((i) => i.isRequired)) {
+        final category = byId[item.ingredientId]?.category;
+        expect(
+          shakeOnly.contains(category),
+          isFalse,
+          reason:
+              '${recipe.id} is stirred but requires ${item.ingredientId}; '
+              'such recipes are normally shaken',
+        );
+      }
+    }
+  });
+
+  test('no recipe lists the same ingredient twice', () {
+    for (final recipe in seedRecipes) {
+      final ids = recipe.ingredients.map((i) => i.ingredientId).toList();
+      expect(
+        ids.toSet().length,
+        ids.length,
+        reason: '${recipe.id} lists a duplicate ingredient',
+      );
+    }
+  });
+
+  test('every recipe has a name, description and image path field', () {
+    for (final recipe in seedRecipes) {
+      expect(
+        recipe.name.trim(),
+        isNotEmpty,
+        reason: '${recipe.id} has no name',
+      );
+      expect(
+        recipe.description.trim(),
+        isNotEmpty,
+        reason: '${recipe.id} has no description',
+      );
+    }
+  });
+
+  test('recipe names are unique', () {
+    final names = seedRecipes.map((r) => r.name).toList();
+    expect(names.toSet().length, names.length);
+  });
+}

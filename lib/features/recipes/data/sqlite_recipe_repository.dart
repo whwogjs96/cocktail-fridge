@@ -23,14 +23,16 @@ class SqliteRecipeRepository implements RecipeRepository {
 
     final ingredientsByRecipe = <String, List<RecipeIngredient>>{};
     for (final row in ingredientRows) {
-      (ingredientsByRecipe[row['recipe_id'] as String] ??= [])
-          .add(RecipeIngredient.fromMap(row));
+      (ingredientsByRecipe[row['recipe_id'] as String] ??= []).add(
+        RecipeIngredient.fromMap(row),
+      );
     }
 
     final stepsByRecipe = <String, List<String>>{};
     for (final row in stepRows) {
-      (stepsByRecipe[row['recipe_id'] as String] ??= [])
-          .add(row['text'] as String);
+      (stepsByRecipe[row['recipe_id'] as String] ??= []).add(
+        row['text'] as String,
+      );
     }
 
     final tagsByRecipe = <String, Map<String, List<String>>>{};
@@ -44,8 +46,7 @@ class SqliteRecipeRepository implements RecipeRepository {
       for (final row in recipeRows)
         Recipe.fromRow(
           row,
-          ingredients:
-              ingredientsByRecipe[row['id'] as String] ?? const [],
+          ingredients: ingredientsByRecipe[row['id'] as String] ?? const [],
           steps: stepsByRecipe[row['id'] as String] ?? const [],
           tags: tagsByRecipe[row['id']]?['tag'] ?? const [],
           flavorTags: tagsByRecipe[row['id']]?['flavor'] ?? const [],

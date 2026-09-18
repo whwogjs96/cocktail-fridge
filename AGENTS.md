@@ -22,5 +22,6 @@
 - 백엔드는 Cloudflare Workers API를 기준으로 한다.
 - Spring Boot 서버를 만들지 않는다.
 - 프로젝트 내부의 `worker` 또는 `workers/api`는 Cloudflare Workers용 API 코드를 의미한다.
+- 레시피 도수는 `AbvRange`(min, max)로 다룬다. 출처가 확인된 값만 `exact`를 쓰고, 추정치는 범위로 둔다.
 
-상세 제품 컨텍스트는 `docs/PROJECT_CONTEXT.md`를 참고한다.
+상세 제품 컨텍스트는 `docs/PROJECT_CONTEXT.md`를, 도수 처리 기준은 `docs/ABV.md`를 참고한다.

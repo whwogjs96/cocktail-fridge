@@ -81,14 +81,14 @@ class RecipeAvailabilityCalculator {
       case RecipeSort.abvDesc:
         sorted.sort(
           (left, right) => _compareBy([
-            right.recipe.alcoholByVolume.compareTo(left.recipe.alcoholByVolume),
+            right.recipe.abv.midpoint.compareTo(left.recipe.abv.midpoint),
             left.recipe.name.compareTo(right.recipe.name),
           ]),
         );
       case RecipeSort.abvAsc:
         sorted.sort(
           (left, right) => _compareBy([
-            left.recipe.alcoholByVolume.compareTo(right.recipe.alcoholByVolume),
+            left.recipe.abv.midpoint.compareTo(right.recipe.abv.midpoint),
             left.recipe.name.compareTo(right.recipe.name),
           ]),
         );
@@ -128,7 +128,7 @@ class RecipeAvailabilityCalculator {
     return _compareBy([
       left.missingRequiredCount.compareTo(right.missingRequiredCount),
       left.recipe.difficulty.compareToDifficulty(right.recipe.difficulty),
-      left.recipe.alcoholByVolume.compareTo(right.recipe.alcoholByVolume),
+      left.recipe.abv.midpoint.compareTo(right.recipe.abv.midpoint),
       left.recipe.name.compareTo(right.recipe.name),
     ]);
   }
@@ -138,7 +138,7 @@ class RecipeAvailabilityCalculator {
       _boolOrder(right.canMakeNow).compareTo(_boolOrder(left.canMakeNow)),
       left.missingRequiredCount.compareTo(right.missingRequiredCount),
       left.recipe.difficulty.compareToDifficulty(right.recipe.difficulty),
-      left.recipe.alcoholByVolume.compareTo(right.recipe.alcoholByVolume),
+      left.recipe.abv.midpoint.compareTo(right.recipe.abv.midpoint),
       left.recipe.name.compareTo(right.recipe.name),
     ]);
   }

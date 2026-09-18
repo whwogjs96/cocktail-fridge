@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS recipes (
   description TEXT NOT NULL,
   image_asset_path TEXT NOT NULL,
   difficulty TEXT NOT NULL,
-  alcohol_by_volume REAL NOT NULL,
+  alcohol_by_volume_min REAL NOT NULL,
+  alcohol_by_volume_max REAL NOT NULL,
   base_ingredient_id TEXT NOT NULL,
   glass_type TEXT NOT NULL,
   method TEXT NOT NULL

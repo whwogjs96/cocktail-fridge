@@ -16,11 +16,9 @@ class SqliteFavoriteRepository implements FavoriteRepository {
 
   @override
   Future<void> addFavorite(String recipeId) async {
-    await _db.insert(
-      'favorites',
-      {'recipe_id': recipeId},
-      conflictAlgorithm: ConflictAlgorithm.ignore,
-    );
+    await _db.insert('favorites', {
+      'recipe_id': recipeId,
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
   }
 
   @override

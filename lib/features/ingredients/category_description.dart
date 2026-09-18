@@ -2,10 +2,7 @@ import '../../l10n/generated/app_localizations.dart';
 import 'models/ingredient.dart';
 
 /// Human-readable description for an ingredient category.
-String categoryDescription(
-  AppLocalizations l10n,
-  IngredientCategory category,
-) {
+String categoryDescription(AppLocalizations l10n, IngredientCategory category) {
   switch (category) {
     case IngredientCategory.spirit:
       return l10n.categoryDescSpirit;

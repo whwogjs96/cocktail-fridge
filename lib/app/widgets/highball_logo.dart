@@ -60,7 +60,11 @@ class _HighballPainter extends CustomPainter {
     canvas.drawPath(glass, stroke);
 
     // Liquid surface line.
-    canvas.drawLine(const Offset(36, 40), const Offset(64, 40), stroke..strokeWidth = 3);
+    canvas.drawLine(
+      const Offset(36, 40),
+      const Offset(64, 40),
+      stroke..strokeWidth = 3,
+    );
 
     // Fizzing bubbles.
     canvas.drawCircle(const Offset(45, 52), 3, fill);

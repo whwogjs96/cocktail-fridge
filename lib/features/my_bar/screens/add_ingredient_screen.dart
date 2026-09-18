@@ -77,14 +77,9 @@ class _AddIngredientScreenState extends ConsumerState<AddIngredientScreen> {
     final owned = ref.watch(userIngredientsProvider).value ?? const [];
     // Only non-liquor (mixer/extra) ingredients are limited to one; liquors can
     // have multiple products, so they are never marked as already-owned here.
-    final ownedMixerIds = {
-      for (final item in owned) item.ingredientId,
-    };
+    final ownedMixerIds = {for (final item in owned) item.ingredientId};
 
-    final visible = catalog
-        .where(_matchesFilter)
-        .where(_matchesQuery)
-        .toList();
+    final visible = catalog.where(_matchesFilter).where(_matchesQuery).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -142,10 +137,8 @@ class _AddIngredientScreenState extends ConsumerState<AddIngredientScreen> {
                   )
                 : ListView.separated(
                     itemCount: visible.length,
-                    separatorBuilder: (_, __) => const Divider(
-                      height: 1,
-                      indent: 50,
-                    ),
+                    separatorBuilder: (_, __) =>
+                        const Divider(height: 1, indent: 50),
                     itemBuilder: (context, index) {
                       final ingredient = visible[index];
                       // Liquors can be added repeatedly; only mixers dedupe.

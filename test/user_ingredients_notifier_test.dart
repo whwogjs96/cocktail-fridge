@@ -6,8 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeIngredientRepository implements IngredientRepository {
-  _FakeIngredientRepository(List<UserIngredient> owned)
-    : owned = [...owned];
+  _FakeIngredientRepository(List<UserIngredient> owned) : owned = [...owned];
 
   final List<UserIngredient> owned;
 
@@ -75,7 +74,11 @@ void main() {
 
   test('multiple products of the same ingredient can coexist', () async {
     final container = _containerWith(const [
-      UserIngredient(instanceId: 'a', ingredientId: 'gin', productName: '시그램 진'),
+      UserIngredient(
+        instanceId: 'a',
+        ingredientId: 'gin',
+        productName: '시그램 진',
+      ),
     ]);
     addTearDown(container.dispose);
 

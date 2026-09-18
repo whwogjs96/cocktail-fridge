@@ -1,4 +1,5 @@
 import '../../../core/catalog/catalog_source.dart';
+import 'abv_range.dart';
 import 'recipe_difficulty.dart';
 import 'recipe_glass_type.dart';
 import 'recipe_ingredient.dart';
@@ -11,7 +12,7 @@ class Recipe {
     required this.description,
     required this.imageAssetPath,
     required this.difficulty,
-    required this.alcoholByVolume,
+    required this.abv,
     required this.baseIngredientId,
     required this.glassType,
     required this.method,
@@ -29,8 +30,8 @@ class Recipe {
   final String imageAssetPath;
   final RecipeDifficulty difficulty;
 
-  /// Estimated alcohol by volume of the finished cocktail.
-  final double alcoholByVolume;
+  /// Estimated alcohol by volume of the finished cocktail, as a range.
+  final AbvRange abv;
 
   final String baseIngredientId;
   final RecipeGlassType glassType;
@@ -51,7 +52,7 @@ class Recipe {
       'description': description,
       'image_asset_path': imageAssetPath,
       'difficulty': difficulty.name,
-      'alcohol_by_volume': alcoholByVolume,
+      ...abv.toRow(),
       'base_ingredient_id': baseIngredientId,
       'glass_type': glassType.name,
       'method': method.name,
@@ -74,7 +75,10 @@ class Recipe {
       description: row['description'] as String,
       imageAssetPath: row['image_asset_path'] as String,
       difficulty: RecipeDifficulty.values.byName(row['difficulty'] as String),
-      alcoholByVolume: (row['alcohol_by_volume'] as num).toDouble(),
+      abv: AbvRange.fromRow(
+        row['alcohol_by_volume_min'],
+        row['alcohol_by_volume_max'],
+      ),
       baseIngredientId: row['base_ingredient_id'] as String,
       glassType: RecipeGlassType.values.byName(row['glass_type'] as String),
       method: RecipeMethod.values.byName(row['method'] as String),

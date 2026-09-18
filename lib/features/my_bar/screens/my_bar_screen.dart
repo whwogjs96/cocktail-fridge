@@ -49,9 +49,7 @@ class MyBarScreen extends ConsumerWidget {
             IconButton(
               tooltip: l10n.tooltipSettings,
               onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const SettingsScreen(),
-                ),
+                MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
               ),
               icon: const Icon(Icons.settings_outlined),
             ),

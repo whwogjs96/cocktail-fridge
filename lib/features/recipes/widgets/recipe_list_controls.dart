@@ -38,10 +38,7 @@ class RecipeSortButton extends StatelessWidget {
       onSelected: onSelected,
       itemBuilder: (context) => [
         for (final sort in RecipeSort.values)
-          PopupMenuItem(
-            value: sort,
-            child: Text(recipeSortLabel(l10n, sort)),
-          ),
+          PopupMenuItem(value: sort, child: Text(recipeSortLabel(l10n, sort))),
       ],
     );
   }
@@ -77,8 +74,7 @@ class RecipeFilters extends StatelessWidget {
               onSelected: (_) => onSelected(entry.key),
               label: Text(entry.value),
             ),
-            if (entry.key != RecipeFilter.almostReady)
-              const SizedBox(width: 8),
+            if (entry.key != RecipeFilter.almostReady) const SizedBox(width: 8),
           ],
         ],
       ),
