@@ -4,16 +4,28 @@ import 'package:flutter/material.dart';
 /// falling back to a cocktail icon on a neutral surface when loading fails.
 /// Used by the recipe card thumbnail and the detail-screen header.
 class RecipeImage extends StatelessWidget {
-  const RecipeImage({super.key, required this.assetPath, this.iconSize = 28});
+  const RecipeImage({
+    super.key,
+    required this.assetPath,
+    this.iconSize = 28,
+    this.decodeWidth,
+  });
 
   /// Existing model field name is asset-oriented, but synced catalog data may
   /// provide an HTTPS URL. This widget accepts both formats.
   final String assetPath;
   final double iconSize;
 
+  /// Target width in logical pixels used when decoding thumbnails.
+  /// Leave null when the full-resolution image is needed.
+  final double? decodeWidth;
+
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final cacheWidth = decodeWidth == null
+        ? null
+        : (decodeWidth! * MediaQuery.devicePixelRatioOf(context)).ceil();
 
     Widget fallback() {
       return Container(
@@ -38,6 +50,7 @@ class RecipeImage extends StatelessWidget {
       return Image.network(
         assetPath,
         fit: BoxFit.cover,
+        cacheWidth: cacheWidth,
         errorBuilder: (_, __, ___) => fallback(),
       );
     }
@@ -45,6 +58,7 @@ class RecipeImage extends StatelessWidget {
     return Image.asset(
       assetPath,
       fit: BoxFit.cover,
+      cacheWidth: cacheWidth,
       errorBuilder: (_, __, ___) => fallback(),
     );
   }

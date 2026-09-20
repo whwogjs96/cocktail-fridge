@@ -144,7 +144,7 @@ class _Thumbnail extends StatelessWidget {
     return SizedBox(
       width: 88,
       height: 88,
-      child: RecipeImage(assetPath: imageAssetPath),
+      child: RecipeImage(assetPath: imageAssetPath, decodeWidth: 88),
     );
   }
 }
