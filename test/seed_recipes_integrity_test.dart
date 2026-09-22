@@ -158,4 +158,78 @@ void main() {
     final names = seedRecipes.map((r) => r.name).toList();
     expect(names.toSet().length, names.length);
   });
+
+  test('substitute ids all point at real catalog entries', () {
+    for (final ingredient in seedIngredients) {
+      for (final id in ingredient.substituteIngredientIds) {
+        expect(
+          catalogIds,
+          contains(id),
+          reason: '${ingredient.id} substitutes unknown $id',
+        );
+        expect(
+          id,
+          isNot(ingredient.id),
+          reason: '${ingredient.id} lists itself as a substitute',
+        );
+      }
+    }
+  });
+
+  test('fresh fruit and its juice substitute for each other', () {
+    // A user registers "레몬" but recipes ask for "레몬 주스"; without this pair
+    // the recipe reads as unmakeable, which users report as a bug.
+    final byId = {for (final i in seedIngredients) i.id: i};
+    for (final ingredient in seedIngredients) {
+      final juice = byId['${ingredient.id}_juice'];
+      if (juice == null) continue;
+      expect(
+        ingredient.substituteIngredientIds,
+        contains(juice.id),
+        reason: '${ingredient.id} should accept ${juice.id}',
+      );
+      expect(
+        juice.substituteIngredientIds,
+        contains(ingredient.id),
+        reason: '${juice.id} should accept ${ingredient.id}',
+      );
+    }
+  });
+
+  test('owning either side of a substitute pair makes the same recipes', () {
+    // End-to-end guard on the pairs above, through the real calculator.
+    const calculator = RecipeAvailabilityCalculator();
+    const pairs = [
+      ('lemon', 'lemon_juice'),
+      ('lime', 'lime_juice'),
+      ('orange', 'orange_juice'),
+      ('soda_water', 'club_soda'),
+      ('kahlua', 'coffee_liqueur'),
+      ('cola', 'zero_cola'),
+    ];
+
+    List<String> makeableWith(List<String> owned) {
+      final result = calculator.availabilityFor(
+        recipes: seedRecipes,
+        ingredientCatalog: seedIngredients,
+        userIngredients: [
+          for (final id in owned)
+            UserIngredient(instanceId: 'owned-$id', ingredientId: id),
+        ],
+        favoriteRecipeIds: const <String>{},
+      );
+      return [
+        for (final a in result)
+          if (a.ownedRequiredCount > 0) a.recipe.id,
+      ]..sort();
+    }
+
+    for (final (left, right) in pairs) {
+      expect(
+        makeableWith([left]),
+        makeableWith([right]),
+        reason: 'owning $left and owning $right should match recipes equally',
+      );
+    }
+  });
 }

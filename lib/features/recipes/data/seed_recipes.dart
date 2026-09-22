@@ -134,7 +134,7 @@ const seedRecipes = <Recipe>[
     method: RecipeMethod.shake,
     ingredients: [
       RecipeIngredient(ingredientId: 'whiskey', amountText: '60ml'),
-      RecipeIngredient(ingredientId: 'lemon', amountText: '30ml'),
+      RecipeIngredient(ingredientId: 'lemon_juice', amountText: '30ml'),
       RecipeIngredient(ingredientId: 'simple_syrup', amountText: '20ml'),
     ],
     steps: [

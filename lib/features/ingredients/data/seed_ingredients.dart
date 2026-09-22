@@ -348,6 +348,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['triple sec'],
     purchasePriority: 8,
+    substituteIngredientIds: ['cointreau', 'curacao', 'grand_marnier'],
   ),
   _ingredient(
     'cointreau',
@@ -356,6 +357,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['cointreau', '오렌지 리큐르'],
     purchasePriority: 7,
+    substituteIngredientIds: ['triple_sec', 'curacao', 'grand_marnier'],
   ),
   _ingredient(
     'grand_marnier',
@@ -364,6 +366,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['grand marnier'],
     purchasePriority: 5,
+    substituteIngredientIds: ['triple_sec', 'cointreau'],
   ),
   _ingredient(
     'curacao',
@@ -372,6 +375,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['curacao', 'orange curacao'],
     purchasePriority: 4,
+    substituteIngredientIds: ['triple_sec', 'cointreau'],
   ),
   _ingredient(
     'blue_curacao',
@@ -388,6 +392,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['kahlua', '커피 리큐르'],
     purchasePriority: 6,
+    substituteIngredientIds: ['coffee_liqueur'],
   ),
   _ingredient(
     'coffee_liqueur',
@@ -396,6 +401,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['coffee liqueur', 'kahlua'],
     purchasePriority: 5,
+    substituteIngredientIds: ['kahlua'],
   ),
   _ingredient(
     'baileys',
@@ -500,6 +506,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['creme de cacao'],
     purchasePriority: 4,
+    substituteIngredientIds: ['white_creme_de_cacao', 'dark_creme_de_cacao'],
   ),
   _ingredient(
     'white_creme_de_cacao',
@@ -508,6 +515,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['white creme de cacao'],
     purchasePriority: 3,
+    substituteIngredientIds: ['creme_de_cacao'],
   ),
   _ingredient(
     'dark_creme_de_cacao',
@@ -516,6 +524,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['dark creme de cacao'],
     purchasePriority: 3,
+    substituteIngredientIds: ['creme_de_cacao'],
   ),
   _ingredient(
     'creme_de_menthe',
@@ -596,6 +605,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['falernum liqueur'],
     purchasePriority: 3,
+    substituteIngredientIds: ['falernum_syrup'],
   ),
   _ingredient(
     'orgeat_liqueur',
@@ -604,6 +614,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['orgeat liqueur'],
     purchasePriority: 2,
+    substituteIngredientIds: ['orgeat_syrup'],
   ),
 
   _ingredient(
@@ -621,6 +632,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['sweet vermouth', 'red vermouth', 'italian vermouth'],
     purchasePriority: 8,
+    substituteIngredientIds: ['rosso_vermouth'],
   ),
   _ingredient(
     'blanc_vermouth',
@@ -629,6 +641,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['blanc vermouth', 'white vermouth'],
     purchasePriority: 4,
+    substituteIngredientIds: ['bianco_vermouth'],
   ),
   _ingredient(
     'rosso_vermouth',
@@ -637,6 +650,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['rosso vermouth', 'red vermouth'],
     purchasePriority: 4,
+    substituteIngredientIds: ['sweet_vermouth'],
   ),
   _ingredient(
     'bianco_vermouth',
@@ -645,6 +659,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['bianco vermouth'],
     purchasePriority: 4,
+    substituteIngredientIds: ['blanc_vermouth'],
   ),
   _ingredient(
     'lillet_blanc',
@@ -928,6 +943,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['club soda', '소다수'],
     purchasePriority: 10,
+    substituteIngredientIds: ['club_soda'],
   ),
   _ingredient(
     'club_soda',
@@ -936,6 +952,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['club soda', 'soda water'],
     purchasePriority: 8,
+    substituteIngredientIds: ['soda_water'],
   ),
   _ingredient(
     'ginger_ale',
@@ -960,6 +977,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['coke'],
     purchasePriority: 7,
+    substituteIngredientIds: ['zero_cola'],
   ),
   _ingredient(
     'zero_cola',
@@ -968,6 +986,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['zero coke', 'diet coke'],
     purchasePriority: 4,
+    substituteIngredientIds: ['cola'],
   ),
   _ingredient(
     'lemon_lime_soda',
@@ -1073,6 +1092,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['lemon', '레몬즙'],
     purchasePriority: 10,
+    substituteIngredientIds: ['lemon_juice'],
   ),
   _ingredient(
     'lime',
@@ -1081,6 +1101,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['lime', '라임즙'],
     purchasePriority: 10,
+    substituteIngredientIds: ['lime_juice'],
   ),
   _ingredient(
     'orange',
@@ -1089,6 +1110,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['orange'],
     purchasePriority: 7,
+    substituteIngredientIds: ['orange_juice'],
   ),
   _ingredient(
     'grapefruit',
@@ -1097,6 +1119,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['grapefruit'],
     purchasePriority: 5,
+    substituteIngredientIds: ['grapefruit_juice'],
   ),
   _ingredient(
     'yuja',
@@ -1154,6 +1177,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['lemon juice', 'fresh lemon juice'],
     purchasePriority: 9,
+    substituteIngredientIds: ['lemon'],
   ),
   _ingredient(
     'lime_juice',
@@ -1162,6 +1186,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['lime juice', 'fresh lime juice'],
     purchasePriority: 9,
+    substituteIngredientIds: ['lime'],
   ),
   _ingredient(
     'orange_juice',
@@ -1170,6 +1195,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['orange juice', '오렌지주스'],
     purchasePriority: 7,
+    substituteIngredientIds: ['orange'],
   ),
   _ingredient(
     'grapefruit_juice',
@@ -1178,6 +1204,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['grapefruit juice'],
     purchasePriority: 5,
+    substituteIngredientIds: ['grapefruit'],
   ),
   _ingredient(
     'pineapple_juice',
@@ -1186,6 +1213,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['pineapple juice'],
     purchasePriority: 7,
+    substituteIngredientIds: ['pineapple'],
   ),
   _ingredient(
     'cranberry_juice',
@@ -1210,6 +1238,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['apple juice'],
     purchasePriority: 4,
+    substituteIngredientIds: ['apple'],
   ),
   _ingredient(
     'grape_juice',
@@ -1234,6 +1263,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['peach juice'],
     purchasePriority: 3,
+    substituteIngredientIds: ['peach'],
   ),
   _ingredient(
     'mango_juice',
@@ -1242,6 +1272,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['mango juice'],
     purchasePriority: 3,
+    substituteIngredientIds: ['mango'],
   ),
   _ingredient(
     'passion_fruit_juice',
@@ -1250,6 +1281,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['passion fruit juice', 'passionfruit juice'],
     purchasePriority: 4,
+    substituteIngredientIds: ['passion_fruit'],
   ),
   _ingredient(
     'pomegranate_juice',
@@ -1258,6 +1290,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['pomegranate juice'],
     purchasePriority: 4,
+    substituteIngredientIds: ['pomegranate'],
   ),
   _ingredient(
     'watermelon_juice',
@@ -1266,6 +1299,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['watermelon juice'],
     purchasePriority: 2,
+    substituteIngredientIds: ['watermelon'],
   ),
   _ingredient(
     'pear_juice',
@@ -1274,6 +1308,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['pear juice'],
     purchasePriority: 2,
+    substituteIngredientIds: ['pear'],
   ),
   _ingredient(
     'plum_juice',
@@ -1299,6 +1334,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['설탕 시럽', 'sugar syrup', 'simple syrup'],
     purchasePriority: 9,
+    substituteIngredientIds: ['rich_syrup'],
   ),
   _ingredient(
     'rich_syrup',
@@ -1307,6 +1343,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['rich syrup', '2:1 simple syrup'],
     purchasePriority: 5,
+    substituteIngredientIds: ['simple_syrup'],
   ),
   _ingredient(
     'demerara_syrup',
@@ -1355,6 +1392,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['orgeat', 'orgeat syrup'],
     purchasePriority: 5,
+    substituteIngredientIds: ['orgeat_liqueur'],
   ),
   _ingredient(
     'raspberry_syrup',
@@ -1443,6 +1481,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['falernum', 'velvet falernum'],
     purchasePriority: 4,
+    substituteIngredientIds: ['falernum_liqueur'],
   ),
   _ingredient(
     'lime_cordial',
@@ -1815,6 +1854,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['pineapple'],
     purchasePriority: 5,
+    substituteIngredientIds: ['pineapple_juice'],
   ),
   _ingredient(
     'strawberry',
@@ -1855,6 +1895,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['peach'],
     purchasePriority: 3,
+    substituteIngredientIds: ['peach_juice'],
   ),
   _ingredient(
     'mango',
@@ -1863,6 +1904,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['mango'],
     purchasePriority: 3,
+    substituteIngredientIds: ['mango_juice'],
   ),
   _ingredient(
     'banana',
@@ -1879,6 +1921,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['apple'],
     purchasePriority: 2,
+    substituteIngredientIds: ['apple_juice'],
   ),
   _ingredient(
     'pear',
@@ -1887,6 +1930,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['pear'],
     purchasePriority: 2,
+    substituteIngredientIds: ['pear_juice'],
   ),
   _ingredient(
     'watermelon',
@@ -1895,6 +1939,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['watermelon'],
     purchasePriority: 2,
+    substituteIngredientIds: ['watermelon_juice'],
   ),
   _ingredient(
     'melon',
@@ -1919,6 +1964,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['passion fruit', 'passionfruit'],
     purchasePriority: 3,
+    substituteIngredientIds: ['passion_fruit_juice'],
   ),
   _ingredient(
     'pomegranate',
@@ -1927,6 +1973,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['pomegranate'],
     purchasePriority: 2,
+    substituteIngredientIds: ['pomegranate_juice'],
   ),
   _ingredient(
     'coconut',
