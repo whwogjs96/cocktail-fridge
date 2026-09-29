@@ -18,7 +18,8 @@ Future<UserIngredient?> showAddLiquorSheet(
   return showModalBottomSheet<UserIngredient>(
     context: context,
     isScrollControlled: true,
-    builder: (_) => _AddLiquorSheet(ingredient: ingredient),
+    builder: (_) =>
+        SafeArea(top: false, child: _AddLiquorSheet(ingredient: ingredient)),
   );
 }
 
