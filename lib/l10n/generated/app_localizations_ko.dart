@@ -171,6 +171,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mixerSection => '믹서 · 부재료';
 
   @override
+  String get myBarLiquorEmpty => '아직 등록한 술이 없어요. 집에 있는 술을 추가해보세요.';
+
+  @override
+  String get myBarMixerEmpty => '토닉워터나 주스 같은 부재료를 추가하면 만들 수 있는 레시피가 늘어나요.';
+
+  @override
   String get summaryLiquorLabel => '보유 술';
 
   @override

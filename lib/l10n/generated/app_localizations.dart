@@ -410,6 +410,18 @@ abstract class AppLocalizations {
   /// **'믹서 · 부재료'**
   String get mixerSection;
 
+  /// No description provided for @myBarLiquorEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 등록한 술이 없어요. 집에 있는 술을 추가해보세요.'**
+  String get myBarLiquorEmpty;
+
+  /// No description provided for @myBarMixerEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'토닉워터나 주스 같은 부재료를 추가하면 만들 수 있는 레시피가 늘어나요.'**
+  String get myBarMixerEmpty;
+
   /// No description provided for @summaryLiquorLabel.
   ///
   /// In ko, this message translates to:

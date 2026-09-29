@@ -175,6 +175,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mixerSection => 'Mixers · extras';
 
   @override
+  String get myBarLiquorEmpty => 'No liquor yet. Add what you have at home.';
+
+  @override
+  String get myBarMixerEmpty =>
+      'Adding mixers like tonic or juice unlocks more recipes.';
+
+  @override
   String get summaryLiquorLabel => 'Liquor';
 
   @override

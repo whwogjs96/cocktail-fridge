@@ -23,8 +23,7 @@ class MockIngredientRepository implements IngredientRepository {
   Future<List<Ingredient>> fetchCatalog() async => seedIngredients;
 
   @override
-  Future<List<UserIngredient>> fetchUserIngredients() async =>
-      seedUserIngredients;
+  Future<List<UserIngredient>> fetchUserIngredients() async => const [];
 
   @override
   Future<void> addUserIngredient(UserIngredient ingredient) async {}

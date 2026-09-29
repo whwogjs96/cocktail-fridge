@@ -93,6 +93,7 @@ class MyBarScreen extends ConsumerWidget {
                 count: liquors.length,
               ),
               const SizedBox(height: 10),
+              if (liquors.isEmpty) _EmptyHint(text: l10n.myBarLiquorEmpty),
               for (final liquor in liquors) ...[
                 _LiquorTile(
                   userIngredient: liquor,
@@ -112,6 +113,7 @@ class MyBarScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               _SectionHeader(title: l10n.mixerSection, count: mixers.length),
               const SizedBox(height: 12),
+              if (mixers.isEmpty) _EmptyHint(text: l10n.myBarMixerEmpty),
               _MixerWrap(
                 mixers: mixers,
                 ingredientsById: ingredientsById,
@@ -122,6 +124,35 @@ class MyBarScreen extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Placeholder shown in a My Bar section the user hasn't filled in yet, so an
+/// empty section reads as guidance instead of a blank gap.
+class _EmptyHint extends StatelessWidget {
+  const _EmptyHint({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+        ),
+      ),
     );
   }
 }

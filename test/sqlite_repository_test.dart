@@ -55,16 +55,18 @@ void main() {
     expect(whiteRum.substituteIngredientIds, contains('rum'));
   });
 
-  test('seeds initial user data and favorites', () async {
+  test('a fresh install starts with an empty bar', () async {
+    // Nothing in My Bar may be pre-filled: everything the user sees there has
+    // to be something they added themselves.
     final appDb = await freshDb();
     addTearDown(appDb.close);
     final db = await appDb.database;
 
     final owned = await SqliteIngredientRepository(db).fetchUserIngredients();
-    expect(owned.map((i) => i.ingredientId), contains('gin'));
+    expect(owned, isEmpty);
 
     final favorites = await SqliteFavoriteRepository(db).fetchFavoriteIds();
-    expect(favorites, contains('gin_tonic'));
+    expect(favorites, isEmpty);
   });
 
   test('user ingredient writes persist and read back', () async {

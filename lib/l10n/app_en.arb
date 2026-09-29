@@ -68,6 +68,8 @@
   "addIngredient": "Add ingredient",
   "ownedLiquorSection": "Liquor on hand",
   "mixerSection": "Mixers · extras",
+  "myBarLiquorEmpty": "No liquor yet. Add what you have at home.",
+  "myBarMixerEmpty": "Adding mixers like tonic or juice unlocks more recipes.",
   "summaryLiquorLabel": "Liquor",
   "summaryMixerLabel": "Extras",
   "liquorCategoryAbv": "{category} · {abv}%",

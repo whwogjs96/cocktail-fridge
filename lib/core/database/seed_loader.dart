@@ -2,7 +2,6 @@ import 'package:sqflite/sqflite.dart';
 
 import '../catalog/catalog_source.dart';
 import '../../features/ingredients/data/seed_ingredients.dart';
-import '../../features/recipes/data/seed_recipe_state.dart';
 import '../../features/recipes/data/seed_recipes.dart';
 
 /// App-local catalog version. Remote sync data is versioned separately.
@@ -10,9 +9,12 @@ const seedDataVersion = '1';
 
 const _versionKey = 'seed_data_version';
 
-/// Seeds master data (recipes + ingredient catalog) and the initial user data
-/// into an empty/outdated database. Idempotent: skips when the stored version
-/// already matches [seedDataVersion].
+/// Seeds master data (recipes + ingredient catalog) into an empty/outdated
+/// database. Idempotent: skips when the stored version already matches
+/// [seedDataVersion].
+///
+/// User data (owned bottles, favorites) is never seeded: a new install starts
+/// with an empty bar so everything the user sees there is their own.
 Future<void> seedIfNeeded(Database db) async {
   final rows = await db.query(
     'meta',
@@ -25,10 +27,6 @@ Future<void> seedIfNeeded(Database db) async {
 
   await db.transaction((txn) async {
     await _seedMaster(txn);
-    // Seed initial user data only on a truly fresh install.
-    if (current == null) {
-      await _seedUser(txn);
-    }
     await txn.insert('meta', {
       'key': _versionKey,
       'value': seedDataVersion,
@@ -106,22 +104,5 @@ Future<void> _seedTags(
       'kind': kind,
       'position': i,
     });
-  }
-}
-
-Future<void> _seedUser(Transaction txn) async {
-  for (final item in seedUserIngredients) {
-    await txn.insert('user_ingredients', {
-      'instance_id': item.instanceId,
-      'ingredient_id': item.ingredientId,
-      'product_name': item.productName,
-      'abv': item.abv,
-      'photo_path': item.photoPath,
-      'added_at': item.addedAt?.toIso8601String(),
-      'memo': item.memo,
-    });
-  }
-  for (final id in seedFavoriteRecipeIds) {
-    await txn.insert('favorites', {'recipe_id': id});
   }
 }
