@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash icon for the Android 12+ system splash screen.
+
+     Mirrors HighballLogo in lib/app/widgets/highball_logo.dart: the same glass
+     outline, liquid line and bubbles, drawn white on a transparent background
+     so the splash background colour shows through.
+
+     The system masks this to a circle and only the middle two thirds of the
+     108dp canvas is guaranteed visible, so the 100-unit logo is scaled to 60
+     units and centred (offset 24). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:scaleX="0.6"
+        android:scaleY="0.6"
+        android:translateX="24"
+        android:translateY="24">
+
+        <!-- Glass body: rounded-bottom tumbler. -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M36,24 L64,24 L64,74 A6,6 0 0 1 58,80 L42,80 A6,6 0 0 1 36,74 Z" />
+
+        <!-- Liquid surface line. -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:pathData="M36,40 L64,40" />
+
+        <!-- Fizzing bubbles. -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M45,49 a3,3 0 1 0 0,6 a3,3 0 1 0 0,-6 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M55,57.5 a2.5,2.5 0 1 0 0,5 a2.5,2.5 0 1 0 0,-5 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48,64 a2,2 0 1 0 0,4 a2,2 0 1 0 0,-4 Z" />
+    </group>
+</vector>
