@@ -5,9 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('liquor sheet keeps its content inside the bottom safe area', (
+  testWidgets('liquor sheet handles safe area and keyboard inset', (
     tester,
   ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     const ingredient = Ingredient(
       id: 'old_tom_gin',
       name: '올드 톰 진',
@@ -39,6 +42,25 @@ void main() {
     expect(
       find.descendant(of: sheet, matching: find.byType(SafeArea)),
       findsOneWidget,
+    );
+
+    final animatedPadding = find.descendant(
+      of: sheet,
+      matching: find.byType(AnimatedPadding),
+    );
+    expect(animatedPadding, findsOneWidget);
+    expect(
+      find.descendant(of: sheet, matching: find.byType(SingleChildScrollView)),
+      findsOneWidget,
+    );
+
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pump();
+
+    expect(
+      tester.widget<AnimatedPadding>(animatedPadding).padding,
+      const EdgeInsets.only(bottom: 300),
     );
   });
 }
