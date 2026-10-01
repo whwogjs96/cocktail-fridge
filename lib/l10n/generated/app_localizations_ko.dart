@@ -402,11 +402,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsComingSoon => '준비 중인 기능이에요';
 
   @override
-  String get syncErrorTitle => '레시피를 불러오지 못했어요';
+  String get settingsSyncNow => '서버 데이터 동기화';
 
   @override
-  String get syncErrorMessage => '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+  String get settingsSyncNowSubtitle => '새로운 레시피가 있는지 확인해요';
 
   @override
-  String get syncErrorRetry => '다시 시도';
+  String get syncRunning => '확인 중…';
+
+  @override
+  String get syncUpdated => '최신 레시피를 받아왔어요';
+
+  @override
+  String get syncUpToDate => '이미 최신이에요';
+
+  @override
+  String get syncFailed => '서버에 연결하지 못했어요. 네트워크를 확인해 주세요.';
 }

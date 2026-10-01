@@ -854,23 +854,41 @@ abstract class AppLocalizations {
   /// **'준비 중인 기능이에요'**
   String get settingsComingSoon;
 
-  /// No description provided for @syncErrorTitle.
+  /// No description provided for @settingsSyncNow.
   ///
   /// In ko, this message translates to:
-  /// **'레시피를 불러오지 못했어요'**
-  String get syncErrorTitle;
+  /// **'서버 데이터 동기화'**
+  String get settingsSyncNow;
 
-  /// No description provided for @syncErrorMessage.
+  /// No description provided for @settingsSyncNowSubtitle.
   ///
   /// In ko, this message translates to:
-  /// **'네트워크 연결을 확인한 뒤 다시 시도해 주세요.'**
-  String get syncErrorMessage;
+  /// **'새로운 레시피가 있는지 확인해요'**
+  String get settingsSyncNowSubtitle;
 
-  /// No description provided for @syncErrorRetry.
+  /// No description provided for @syncRunning.
   ///
   /// In ko, this message translates to:
-  /// **'다시 시도'**
-  String get syncErrorRetry;
+  /// **'확인 중…'**
+  String get syncRunning;
+
+  /// No description provided for @syncUpdated.
+  ///
+  /// In ko, this message translates to:
+  /// **'최신 레시피를 받아왔어요'**
+  String get syncUpdated;
+
+  /// No description provided for @syncUpToDate.
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 최신이에요'**
+  String get syncUpToDate;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버에 연결하지 못했어요. 네트워크를 확인해 주세요.'**
+  String get syncFailed;
 }
 
 class _AppLocalizationsDelegate

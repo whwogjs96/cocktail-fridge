@@ -216,7 +216,7 @@ void main() {
     expect(gin.source, CatalogSource.local);
   });
 
-  test('empty DB + network failure → failedNoLocalData', () async {
+  test('network failure reports failed and leaves local data alone', () async {
     final appDb = await emptyDb();
     addTearDown(appDb.close);
     final db = await appDb.database;
@@ -226,10 +226,12 @@ void main() {
       api: _api((_) async => throw Exception('offline')),
     ).sync();
 
-    expect(status, CatalogSyncStatus.failedNoLocalData);
+    expect(status, CatalogSyncStatus.failed);
   });
 
-  test('existing data + network failure → failedWithLocalData', () async {
+  test('a server behind the local version pulls nothing', () async {
+    // The settings screen reports this as "already up to date"; the catalog
+    // must not be replaced by older server data.
     final appDb = await emptyDb();
     addTearDown(appDb.close);
     final db = await appDb.database;
@@ -237,18 +239,22 @@ void main() {
     await CatalogSyncService(
       db: db,
       api: _api((req) async {
-        if (req.url.path == '/version') {
-          return _json({'version': 1});
-        }
-        return _json(_catalog(1));
+        if (req.url.path == '/version') return _json({'version': 5});
+        return _json(_catalog(5));
       }),
     ).sync();
 
+    var catalogFetched = false;
     final status = await CatalogSyncService(
       db: db,
-      api: _api((_) async => throw Exception('offline')),
+      api: _api((req) async {
+        if (req.url.path == '/version') return _json({'version': 3});
+        catalogFetched = true;
+        return _json(_catalog(3));
+      }),
     ).sync();
 
-    expect(status, CatalogSyncStatus.failedWithLocalData);
+    expect(status, CatalogSyncStatus.upToDate);
+    expect(catalogFetched, isFalse, reason: 'should not download older data');
   });
 }

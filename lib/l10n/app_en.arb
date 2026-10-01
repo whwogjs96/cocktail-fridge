@@ -17,8 +17,12 @@
   "recipesSummaryCount": "{ready} ready now · {almost} almost ready",
   "@recipesSummaryCount": {
     "placeholders": {
-      "ready": { "type": "int" },
-      "almost": { "type": "int" }
+      "ready": {
+        "type": "int"
+      },
+      "almost": {
+        "type": "int"
+      }
     }
   },
   "recipesEmpty": "No recipes match this filter",
@@ -28,7 +32,9 @@
   "badgeAlmostReady": "Just {count} more to go",
   "@badgeAlmostReady": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "difficultyEasy": "Easy",
@@ -37,7 +43,9 @@
   "abvLabel": "{abv}%",
   "@abvLabel": {
     "placeholders": {
-      "abv": { "type": "String" }
+      "abv": {
+        "type": "String"
+      }
     }
   },
   "filterAll": "All",
@@ -75,8 +83,12 @@
   "liquorCategoryAbv": "{category} · {abv}%",
   "@liquorCategoryAbv": {
     "placeholders": {
-      "category": { "type": "String" },
-      "abv": { "type": "String" }
+      "category": {
+        "type": "String"
+      },
+      "abv": {
+        "type": "String"
+      }
     }
   },
   "deleteIngredient": "Delete ingredient",
@@ -90,7 +102,9 @@
   "addSheetTitle": "Add {name}",
   "@addSheetTitle": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "addPhotoOptional": "Add photo (optional)",
@@ -101,7 +115,9 @@
   "addedSnack": "{name} added",
   "@addedSnack": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "addAllOwnedEmpty": "You already have every ingredient available",
@@ -120,8 +136,12 @@
   "liquorDetailRecipesSummary": "{ready} ready now · {total} related recipes",
   "@liquorDetailRecipesSummary": {
     "placeholders": {
-      "ready": { "type": "int" },
-      "total": { "type": "int" }
+      "ready": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "liquorDetailRecipesEmpty": "No recommended recipes for this bottle yet",
@@ -164,7 +184,10 @@
   "settingsContact": "Contact us",
   "settingsVersion": "Version",
   "settingsComingSoon": "Coming soon",
-  "syncErrorTitle": "Couldn't load recipes",
-  "syncErrorMessage": "Check your network connection and try again.",
-  "syncErrorRetry": "Retry"
+  "settingsSyncNow": "Sync server data",
+  "settingsSyncNowSubtitle": "Check for new recipes",
+  "syncRunning": "Checking…",
+  "syncUpdated": "New recipes downloaded",
+  "syncUpToDate": "Already up to date",
+  "syncFailed": "Couldn't reach the server. Check your connection."
 }

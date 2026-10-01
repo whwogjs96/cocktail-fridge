@@ -17,8 +17,12 @@
   "recipesSummaryCount": "바로 가능 {ready}개 · 조금만 사면 {almost}개",
   "@recipesSummaryCount": {
     "placeholders": {
-      "ready": { "type": "int" },
-      "almost": { "type": "int" }
+      "ready": {
+        "type": "int"
+      },
+      "almost": {
+        "type": "int"
+      }
     }
   },
   "recipesEmpty": "조건에 맞는 레시피가 없어요",
@@ -28,7 +32,9 @@
   "badgeAlmostReady": "{count}개만 더 있으면 돼요",
   "@badgeAlmostReady": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "difficultyEasy": "쉬움",
@@ -37,7 +43,9 @@
   "abvLabel": "{abv}%",
   "@abvLabel": {
     "placeholders": {
-      "abv": { "type": "String" }
+      "abv": {
+        "type": "String"
+      }
     }
   },
   "filterAll": "전체",
@@ -75,8 +83,12 @@
   "liquorCategoryAbv": "{category} · {abv}%",
   "@liquorCategoryAbv": {
     "placeholders": {
-      "category": { "type": "String" },
-      "abv": { "type": "String" }
+      "category": {
+        "type": "String"
+      },
+      "abv": {
+        "type": "String"
+      }
     }
   },
   "deleteIngredient": "재료 삭제",
@@ -90,7 +102,9 @@
   "addSheetTitle": "{name} 추가",
   "@addSheetTitle": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "addPhotoOptional": "사진 추가 (선택)",
@@ -101,7 +115,9 @@
   "addedSnack": "{name} 추가됨",
   "@addedSnack": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "addAllOwnedEmpty": "추가할 수 있는 재료를 모두 보유 중이에요",
@@ -120,8 +136,12 @@
   "liquorDetailRecipesSummary": "바로 가능 {ready}개 · 관련 레시피 {total}개",
   "@liquorDetailRecipesSummary": {
     "placeholders": {
-      "ready": { "type": "int" },
-      "total": { "type": "int" }
+      "ready": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "liquorDetailRecipesEmpty": "아직 이 술로 추천할 레시피가 없어요",
@@ -164,7 +184,10 @@
   "settingsContact": "문의하기",
   "settingsVersion": "버전 정보",
   "settingsComingSoon": "준비 중인 기능이에요",
-  "syncErrorTitle": "레시피를 불러오지 못했어요",
-  "syncErrorMessage": "네트워크 연결을 확인한 뒤 다시 시도해 주세요.",
-  "syncErrorRetry": "다시 시도"
+  "settingsSyncNow": "서버 데이터 동기화",
+  "settingsSyncNowSubtitle": "새로운 레시피가 있는지 확인해요",
+  "syncRunning": "확인 중…",
+  "syncUpdated": "최신 레시피를 받아왔어요",
+  "syncUpToDate": "이미 최신이에요",
+  "syncFailed": "서버에 연결하지 못했어요. 네트워크를 확인해 주세요."
 }
