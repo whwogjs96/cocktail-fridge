@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The splash stays brand green in dark mode too: it is branding, not
+         app chrome, and the white logo needs a dark enough backdrop. -->
+    <color name="splash_background">#42B883</color>
+</resources>

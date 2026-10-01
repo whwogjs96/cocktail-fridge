@@ -422,11 +422,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsComingSoon => 'Coming soon';
 
   @override
-  String get syncErrorTitle => 'Couldn\'t load recipes';
+  String get settingsSyncNow => 'Sync server data';
 
   @override
-  String get syncErrorMessage => 'Check your network connection and try again.';
+  String get settingsSyncNowSubtitle => 'Check for new recipes';
 
   @override
-  String get syncErrorRetry => 'Retry';
+  String get syncRunning => 'Checking…';
+
+  @override
+  String get syncUpdated => 'New recipes downloaded';
+
+  @override
+  String get syncUpToDate => 'Already up to date';
+
+  @override
+  String get syncFailed => 'Couldn\'t reach the server. Check your connection.';
 }

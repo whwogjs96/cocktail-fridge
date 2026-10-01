@@ -4,10 +4,46 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../app/locale_provider.dart';
 import '../../../app/theme_provider.dart';
+import '../../../core/sync/catalog_sync_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../recipes/providers/recipe_providers.dart';
 
-class SettingsScreen extends ConsumerWidget {
+class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  bool _syncing = false;
+
+  /// Pulls the remote catalog on demand. The app already runs on its bundled
+  /// catalog, so this only ever adds server-side recipes on top.
+  Future<void> _syncNow() async {
+    if (_syncing) return;
+    setState(() => _syncing = true);
+
+    final l10n = AppLocalizations.of(context);
+    final status = await ref.read(catalogSyncServiceProvider).sync();
+
+    if (status == CatalogSyncStatus.updated) {
+      ref.invalidate(recipesProvider);
+      ref.invalidate(ingredientCatalogProvider);
+    }
+
+    if (!mounted) return;
+    setState(() => _syncing = false);
+
+    final message = switch (status) {
+      CatalogSyncStatus.updated => l10n.syncUpdated,
+      CatalogSyncStatus.upToDate => l10n.syncUpToDate,
+      CatalogSyncStatus.failed => l10n.syncFailed,
+    };
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
 
   void _showComingSoon(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -27,7 +63,7 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
+  Future<void> _pickLanguage(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final current = ref.read(appLanguageProvider);
     final selected = await showModalBottomSheet<AppLanguage>(
@@ -63,7 +99,7 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _pickTheme(BuildContext context, WidgetRef ref) async {
+  Future<void> _pickTheme(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final current = ref.read(appThemeProvider);
     final selected = await showModalBottomSheet<AppThemeSetting>(
@@ -89,7 +125,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final language = ref.watch(appLanguageProvider);
     final themeSetting = ref.watch(appThemeProvider);
@@ -117,6 +153,20 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SettingRow(
             icon: Icons.sync,
+            title: l10n.settingsSyncNow,
+            subtitle: l10n.settingsSyncNowSubtitle,
+            trailingText: _syncing ? l10n.syncRunning : null,
+            trailing: _syncing
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : null,
+            onTap: _syncing ? null : _syncNow,
+          ),
+          _SettingRow(
+            icon: Icons.storage_outlined,
             title: l10n.settingsSyncStatus,
             trailingText: l10n.settingsSyncStatusValue,
           ),
@@ -126,14 +176,14 @@ class SettingsScreen extends ConsumerWidget {
             title: l10n.settingsLanguage,
             trailingText: _languageLabel(l10n, language),
             showChevron: true,
-            onTap: () => _pickLanguage(context, ref),
+            onTap: () => _pickLanguage(context),
           ),
           _SettingRow(
             icon: Icons.dark_mode_outlined,
             title: l10n.settingsTheme,
             trailingText: _themeLabel(l10n, themeSetting),
             showChevron: true,
-            onTap: () => _pickTheme(context, ref),
+            onTap: () => _pickTheme(context),
           ),
           _SectionLabel(text: l10n.settingsSectionInfo),
           _SettingRow(
@@ -251,14 +301,20 @@ class _SettingRow extends StatelessWidget {
   const _SettingRow({
     required this.icon,
     required this.title,
+    this.subtitle,
     this.trailingText,
+    this.trailing,
     this.showChevron = false,
     this.onTap,
   });
 
   final IconData icon;
   final String title;
+  final String? subtitle;
   final String? trailingText;
+
+  /// Replaces the chevron/!text area, e.g. with a progress spinner.
+  final Widget? trailing;
   final bool showChevron;
   final VoidCallback? onTap;
 
@@ -269,6 +325,15 @@ class _SettingRow extends StatelessWidget {
     return ListTile(
       leading: Icon(icon, color: colorScheme.onSurfaceVariant),
       title: Text(title, style: const TextStyle(fontSize: 14)),
+      subtitle: subtitle == null
+          ? null
+          : Text(
+              subtitle!,
+              style: TextStyle(
+                fontSize: 12,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -280,6 +345,7 @@ class _SettingRow extends StatelessWidget {
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
+          if (trailing != null) ...[const SizedBox(width: 8), trailing!],
           if (showChevron) ...[
             const SizedBox(width: 4),
             Icon(

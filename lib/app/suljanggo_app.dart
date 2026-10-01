@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'app_theme.dart';
 import 'locale_provider.dart';
-import 'splash_screen.dart';
+import 'main_shell.dart';
 import 'theme_provider.dart';
 
 class SuljanggoApp extends ConsumerWidget {
@@ -35,7 +35,7 @@ class SuljanggoApp extends ConsumerWidget {
         }
         return const Locale('en');
       },
-      home: const SplashScreen(),
+      home: const MainShell(),
     );
   }
 }

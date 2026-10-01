@@ -4,7 +4,10 @@ import '../catalog/catalog_source.dart';
 import '../../features/recipes/models/recipe.dart';
 import 'catalog_api.dart';
 
-/// Outcome of a launch-time catalog sync.
+/// Outcome of a user-triggered catalog sync.
+///
+/// The app always ships with a local catalog, so a failure here never leaves
+/// the user with nothing — it only means the remote additions were not pulled.
 enum CatalogSyncStatus {
   /// Server version was ahead; remote catalog data was replaced.
   updated,
@@ -12,12 +15,8 @@ enum CatalogSyncStatus {
   /// Local already matched the server version; nothing pulled.
   upToDate,
 
-  /// Sync failed (offline/server down) but the local DB already has recipes,
-  /// so the app can run with what it has.
-  failedWithLocalData,
-
-  /// Sync failed and the local DB is empty — the app cannot show anything.
-  failedNoLocalData,
+  /// Could not reach the server, or it returned something unusable.
+  failed,
 }
 
 /// Key in the `meta` table holding the remote catalog version the local DB is at.
@@ -50,13 +49,14 @@ class CatalogSyncService {
     return (count ?? 0) > 0;
   }
 
-  /// Runs one sync pass. Never throws for network errors — inspect the returned
-  /// status instead.
+  /// Runs one sync pass: asks the server for its version and pulls the full
+  /// catalog only when it is ahead of what the local DB holds. Never throws for
+  /// network errors — inspect the returned status instead.
   Future<CatalogSyncStatus> sync() async {
     try {
       final serverVersion = await _api.fetchVersion();
       final local = await localVersion();
-      if (serverVersion <= local && await hasLocalRecipes()) {
+      if (serverVersion <= local) {
         return CatalogSyncStatus.upToDate;
       }
 
@@ -64,9 +64,7 @@ class CatalogSyncService {
       await _replaceRemoteData(payload);
       return CatalogSyncStatus.updated;
     } on CatalogApiException {
-      return (await hasLocalRecipes())
-          ? CatalogSyncStatus.failedWithLocalData
-          : CatalogSyncStatus.failedNoLocalData;
+      return CatalogSyncStatus.failed;
     }
   }
 

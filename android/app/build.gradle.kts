@@ -8,7 +8,9 @@ plugins {
 android {
     namespace = "com.niaka.cocktail_fridge"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // Plugins in this project require 27.x; Flutter's default is lower.
+    // NDK versions are backward compatible, so the highest one wins.
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
