@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/utils/abv_input.dart';
 import '../../../shared/utils/user_photo_storage.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
@@ -166,9 +166,7 @@ class _AddLiquorSheetState extends State<_AddLiquorSheet> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-              ],
+              inputFormatters: abvInputFormatters,
               onSubmitted: (_) => _submit(),
             ),
             const SizedBox(height: 18),

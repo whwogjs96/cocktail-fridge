@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/utils/abv_input.dart';
 import '../../ingredients/models/user_ingredient.dart';
 
 /// Shows a dialog to edit an owned liquor's product name and ABV. Returns the
@@ -54,12 +54,22 @@ class _EditLiquorDialogState extends State<_EditLiquorDialog> {
 
   void _save() {
     final name = _nameController.text.trim();
-    final abv = double.tryParse(_abvController.text.trim());
 
-    final updated = widget.userIngredient.copyWith(
-      productName: name.isEmpty ? null : name,
-      abv: abv,
-    );
+    // A blank field clears the ABV; an unparseable one keeps what was stored,
+    // so a stray keystroke can't drop a value the user never meant to change.
+    final updated = switch (AbvInput.parse(_abvController.text)) {
+      AbvValue(:final value) => widget.userIngredient.copyWith(
+        productName: name.isEmpty ? null : name,
+        abv: value,
+      ),
+      AbvCleared() => widget.userIngredient.copyWith(
+        productName: name.isEmpty ? null : name,
+        abv: null,
+      ),
+      AbvInvalid() => widget.userIngredient.copyWith(
+        productName: name.isEmpty ? null : name,
+      ),
+    };
     Navigator.of(context).pop(updated);
   }
 
@@ -88,9 +98,7 @@ class _EditLiquorDialogState extends State<_EditLiquorDialog> {
               hintText: l10n.editAbvHint,
             ),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-            ],
+            inputFormatters: abvInputFormatters,
             onSubmitted: (_) => _save(),
           ),
         ],
