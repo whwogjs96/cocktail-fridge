@@ -97,15 +97,22 @@ class RecipeCard extends StatelessWidget {
                     recipe.description,
                     style: TextStyle(color: colorScheme.onSurfaceVariant),
                   ),
-                  const SizedBox(height: 12),
-                  _IngredientLine(
-                    label: l10n.ownedIngredients,
-                    ingredients: availability.ownedIngredients,
-                    owned: true,
-                    ingredientsById: ingredientsById,
-                  ),
+                  // Each group is hidden when empty, so a card never shows a
+                  // heading with nothing under it — which is every card until
+                  // the user has added their first ingredient.
+                  if (availability.ownedIngredients.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    _IngredientLine(
+                      label: l10n.ownedIngredients,
+                      ingredients: availability.ownedIngredients,
+                      owned: true,
+                      ingredientsById: ingredientsById,
+                    ),
+                  ],
                   if (availability.missingIngredients.isNotEmpty) ...[
-                    const SizedBox(height: 8),
+                    SizedBox(
+                      height: availability.ownedIngredients.isEmpty ? 12 : 8,
+                    ),
                     _IngredientLine(
                       label: l10n.missingIngredients,
                       ingredients: availability.missingIngredients,
