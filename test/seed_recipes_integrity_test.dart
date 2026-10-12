@@ -295,8 +295,6 @@ void main() {
       'dark_n_stormy',
       'pisco_sour',
       'porto_flip',
-      'zombie',
-      'three_dots_and_a_dash',
     };
 
     for (final recipe in seedRecipes) {
