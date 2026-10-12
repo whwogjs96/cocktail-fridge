@@ -558,6 +558,14 @@ final seedIngredients = <Ingredient>[
     purchasePriority: 4,
   ),
   _ingredient(
+    'banana_liqueur',
+    '바나나 리큐르',
+    IngredientCategory.liqueur,
+    true,
+    aliases: ['banana liqueur', 'creme de banane', '크렘 드 바나나'],
+    purchasePriority: 3,
+  ),
+  _ingredient(
     'elderflower_liqueur',
     '엘더플라워 리큐르',
     IngredientCategory.liqueur,
