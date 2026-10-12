@@ -291,6 +291,7 @@ void main() {
       'b52',
       'penicillin',
       'new_york_sour',
+      'irish_coffee',
     };
 
     for (final recipe in seedRecipes) {
