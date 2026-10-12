@@ -9,6 +9,7 @@ enum RecipeGlassType {
   shot,
   muleMug,
   wineGlass,
+  goblet,
   nickAndNora,
   sour,
   tikiMug,
