@@ -40,7 +40,9 @@ class MyBarScreen extends ConsumerWidget {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          floating: true,
+          // 스크롤 방향에 따라 튀어나오지 않도록 고정한다. 정렬은 항목 수를
+          // 바꾸지 않으므로 목록이 밀리지도 않는다.
+          pinned: true,
           title: Text(
             l10n.tabMyBar,
             style: const TextStyle(fontWeight: FontWeight.w800),
