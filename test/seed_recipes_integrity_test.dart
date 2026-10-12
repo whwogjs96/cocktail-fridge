@@ -293,6 +293,8 @@ void main() {
       'new_york_sour',
       'irish_coffee',
       'dark_n_stormy',
+      'pisco_sour',
+      'porto_flip',
     };
 
     for (final recipe in seedRecipes) {
