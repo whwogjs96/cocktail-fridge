@@ -1452,6 +1452,16 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['ginger syrup'],
     purchasePriority: 4,
+    substituteIngredientIds: ['ginger'],
+  ),
+  _ingredient(
+    'ginger',
+    '생강',
+    IngredientCategory.spice,
+    false,
+    aliases: ['ginger', 'fresh ginger', '생강 슬라이스'],
+    purchasePriority: 3,
+    substituteIngredientIds: ['ginger_syrup'],
   ),
   _ingredient(
     'mint_syrup',
