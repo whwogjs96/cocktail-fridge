@@ -39,6 +39,7 @@ Spring Boot 서버는 사용하지 않습니다. 프로젝트에서 `worker` 또
 
 - [프로젝트 컨텍스트](docs/PROJECT_CONTEXT.md)
 - [도수(ABV) 처리 기준](docs/ABV.md)
+- [레시피 난이도 기준](docs/RECIPE_DIFFICULTY.md)
 
 ## 개발 시작
 

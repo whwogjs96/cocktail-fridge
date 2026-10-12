@@ -4,6 +4,7 @@ import 'package:cocktail_fridge/features/ingredients/models/user_ingredient.dart
 import 'package:cocktail_fridge/features/recipes/data/recipe_availability_calculator.dart';
 import 'package:cocktail_fridge/features/recipes/data/seed_recipes.dart';
 import 'package:cocktail_fridge/features/recipes/models/recipe_ingredient_role.dart';
+import 'package:cocktail_fridge/features/recipes/models/recipe_difficulty.dart';
 import 'package:cocktail_fridge/features/recipes/models/recipe_method.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -273,6 +274,39 @@ void main() {
     final base = makeableWith('champagne');
     for (final other in ['prosecco', 'cava', 'sparkling_wine']) {
       expect(makeableWith(other), base, reason: 'champagne 과 $other 의 결과가 다름');
+    }
+  });
+
+  test('difficulty follows the preparation, not the ingredient count', () {
+    // 난이도는 "만드는 과정"만으로 정한다. 재료가 많아도 잔에 붓기만 하면
+    // easy 이고(롱 아일랜드 아이스티), 재료가 둘뿐이어도 믹싱글라스를
+    // 쓰면 medium 이다(드라이 마티니).
+    //
+    //   easy   = build. 도구 없이 잔에서 완성
+    //   medium = shake/stir/muddle/blend. 도구가 필요하지만 한 번에 끝남
+    //   hard   = 드라이 셰이크, 플로팅, 레이어링 같은 다단계 기술
+    const multiStep = {
+      'ramos_gin_fizz',
+      'clover_club',
+      'b52',
+      'penicillin',
+      'new_york_sour',
+    };
+
+    for (final recipe in seedRecipes) {
+      final expected = multiStep.contains(recipe.id)
+          ? RecipeDifficulty.hard
+          : recipe.method == RecipeMethod.build
+          ? RecipeDifficulty.easy
+          : RecipeDifficulty.medium;
+
+      expect(
+        recipe.difficulty,
+        expected,
+        reason:
+            '${recipe.id}: ${recipe.method.name} 인데 '
+            '${recipe.difficulty.name} 로 되어 있음',
+      );
     }
   });
 }
