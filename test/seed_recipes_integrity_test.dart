@@ -292,6 +292,7 @@ void main() {
       'penicillin',
       'new_york_sour',
       'irish_coffee',
+      'dark_n_stormy',
     };
 
     for (final recipe in seedRecipes) {
