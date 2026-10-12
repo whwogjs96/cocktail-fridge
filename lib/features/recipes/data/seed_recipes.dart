@@ -490,7 +490,7 @@ const seedRecipes = <Recipe>[
   Recipe(
     id: 'soju_cider',
     name: '소주 사이다',
-    description: '소주와 사이다만 있으면 되는, 가장 익숙하고 부담 없는 조합이에요.',
+    description: '소주에 사이다를 섞어 달고 가볍게 마시는, 가장 익숙한 조합이에요.',
     imageAssetPath: 'assets/images/recipes/soju_cider.jpg',
     difficulty: RecipeDifficulty.easy,
     abv: AbvRange(6, 9),
@@ -498,7 +498,7 @@ const seedRecipes = <Recipe>[
     glassType: RecipeGlassType.highball,
     method: RecipeMethod.build,
     ingredients: [
-      RecipeIngredient(ingredientId: 'soju', amountText: '60ml'),
+      RecipeIngredient(ingredientId: 'soju', amountText: '50ml'),
       RecipeIngredient(ingredientId: 'cider', amountText: '120ml'),
       RecipeIngredient(
         ingredientId: 'lemon',
@@ -506,7 +506,11 @@ const seedRecipes = <Recipe>[
         role: RecipeIngredientRole.optional,
       ),
     ],
-    steps: ['잔에 얼음을 채우고 소주를 부어요.', '사이다를 천천히 채워요.', '취향에 따라 레몬을 짜 넣어요.'],
+    steps: [
+      '잔에 얼음을 채우고 소주를 부어요.',
+      '사이다를 천천히 채워요. 소주와 사이다는 3:7 정도가 흔하고, 취향에 따라 조절해요.',
+      '원하면 레몬을 짜 넣어요.',
+    ],
     tags: ['소주', '편의점 재료', '초보자 추천'],
     flavorTags: ['달달함', '탄산감', '가벼움'],
     occasionTags: ['혼술', '파티'],
@@ -2072,7 +2076,7 @@ const seedRecipes = <Recipe>[
   ),
   Recipe(
     id: 'americano',
-    name: '아메리카노',
+    name: '아메리카노 (캄파리)',
     description: '캄파리와 베르무트에 탄산수를 더한, 네그로니보다 가벼운 식전주예요.',
     imageAssetPath: 'assets/images/recipes/americano.jpg',
     difficulty: RecipeDifficulty.easy,
