@@ -9,6 +9,7 @@ import '../models/recipe_ingredient.dart';
 import '../providers/recipe_providers.dart';
 import '../widgets/recipe_image.dart';
 import '../../../shared/utils/abv_format.dart';
+import '../../../shared/utils/system_bar_insets.dart';
 
 class RecipeDetailScreen extends ConsumerWidget {
   const RecipeDetailScreen({super.key, required this.recipeId});
@@ -135,7 +136,8 @@ class _DetailView extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 8),
+              // 마지막 내용이 시스템 내비게이션 바에 가리지 않도록 띄운다.
+              SizedBox(height: 8 + systemBottomInset(context)),
             ],
           ),
         ],

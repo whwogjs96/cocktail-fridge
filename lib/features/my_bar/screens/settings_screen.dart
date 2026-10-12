@@ -6,6 +6,7 @@ import '../../../app/locale_provider.dart';
 import '../../../app/theme_provider.dart';
 import '../../../core/sync/catalog_sync_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/utils/system_bar_insets.dart';
 import '../../recipes/providers/recipe_providers.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -138,7 +139,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: bottomSafePadding(
+          context,
+          base: const EdgeInsets.symmetric(vertical: 8),
+        ),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),

@@ -14,6 +14,7 @@ import '../../recipes/providers/recipe_providers.dart';
 import '../../recipes/screens/recipes_screen.dart';
 import '../../recipes/widgets/recipe_card.dart';
 import '../../../shared/utils/abv_format.dart';
+import '../../../shared/utils/system_bar_insets.dart';
 import '../widgets/edit_liquor_dialog.dart';
 
 class MyBarIngredientDetailScreen extends ConsumerWidget {
@@ -84,7 +85,11 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
           );
 
           return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            // 시스템 내비게이션 바에 마지막 항목이 가리지 않도록 그만큼 더 띄운다.
+            padding: bottomSafePadding(
+              context,
+              base: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            ),
             children: [
               _LiquorHeader(
                 userIngredient: userIngredient,

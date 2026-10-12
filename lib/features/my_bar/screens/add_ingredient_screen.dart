@@ -5,6 +5,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../../recipes/providers/recipe_providers.dart';
+import '../../../shared/utils/system_bar_insets.dart';
 import '../widgets/add_liquor_sheet.dart';
 
 enum _AddFilter { all, liquor, mixer }
@@ -136,6 +137,10 @@ class _AddIngredientScreenState extends ConsumerState<AddIngredientScreen> {
                     ),
                   )
                 : ListView.separated(
+                    // 마지막 항목이 시스템 내비게이션 바에 가리지 않게 한다.
+                    padding: EdgeInsets.only(
+                      bottom: systemBottomInset(context),
+                    ),
                     itemCount: visible.length,
                     separatorBuilder: (_, __) =>
                         const Divider(height: 1, indent: 50),
