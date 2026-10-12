@@ -829,6 +829,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['champagne'],
     purchasePriority: 5,
+    substituteIngredientIds: ['prosecco', 'cava', 'sparkling_wine'],
   ),
   _ingredient(
     'prosecco',
@@ -837,6 +838,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['prosecco'],
     purchasePriority: 5,
+    substituteIngredientIds: ['champagne', 'cava', 'sparkling_wine'],
   ),
   _ingredient(
     'cava',
@@ -845,6 +847,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['cava'],
     purchasePriority: 3,
+    substituteIngredientIds: ['champagne', 'prosecco', 'sparkling_wine'],
   ),
   _ingredient(
     'sparkling_wine',
@@ -853,6 +856,7 @@ final seedIngredients = <Ingredient>[
     true,
     aliases: ['sparkling wine'],
     purchasePriority: 5,
+    substituteIngredientIds: ['champagne', 'prosecco', 'cava'],
   ),
   _ingredient(
     'white_wine',
@@ -1262,7 +1266,7 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['peach juice'],
     purchasePriority: 3,
-    substituteIngredientIds: ['peach'],
+    substituteIngredientIds: ['peach', 'white_peach_puree'],
   ),
   _ingredient(
     'mango_juice',
@@ -1894,7 +1898,16 @@ final seedIngredients = <Ingredient>[
     false,
     aliases: ['peach'],
     purchasePriority: 3,
-    substituteIngredientIds: ['peach_juice'],
+    substituteIngredientIds: ['peach_juice', 'white_peach_puree'],
+  ),
+  _ingredient(
+    'white_peach_puree',
+    '백도 퓨레',
+    IngredientCategory.fruit,
+    false,
+    aliases: ['white peach puree', '복숭아 퓨레', 'peach puree'],
+    purchasePriority: 2,
+    substituteIngredientIds: ['peach', 'peach_juice'],
   ),
   _ingredient(
     'mango',

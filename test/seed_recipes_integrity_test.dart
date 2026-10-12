@@ -232,4 +232,47 @@ void main() {
       );
     }
   });
+
+  test('sparkling wines substitute for each other', () {
+    // 레시피마다 샴페인/프로세코를 달리 지정하는데, 사용자에게는 "스파클링
+    // 와인 한 병"일 뿐이다. 한쪽만 가졌다고 레시피가 막히면 안 된다.
+    const sparkling = ['champagne', 'prosecco', 'cava', 'sparkling_wine'];
+    final byId = {for (final i in seedIngredients) i.id: i};
+
+    for (final id in sparkling) {
+      final ingredient = byId[id];
+      expect(ingredient, isNotNull, reason: '$id 가 카탈로그에 없음');
+      for (final other in sparkling.where((o) => o != id)) {
+        expect(
+          ingredient!.substituteIngredientIds,
+          contains(other),
+          reason: '$id 가 $other 를 대체로 받지 않음',
+        );
+      }
+    }
+  });
+
+  test('owning any sparkling wine unlocks the same recipes', () {
+    const calculator = RecipeAvailabilityCalculator();
+
+    List<String> makeableWith(String sparkling) {
+      final result = calculator.availabilityFor(
+        recipes: seedRecipes,
+        ingredientCatalog: seedIngredients,
+        userIngredients: [
+          UserIngredient(instanceId: 'o', ingredientId: sparkling),
+        ],
+        favoriteRecipeIds: const <String>{},
+      );
+      return [
+        for (final a in result)
+          if (a.ownedRequiredCount > 0) a.recipe.id,
+      ]..sort();
+    }
+
+    final base = makeableWith('champagne');
+    for (final other in ['prosecco', 'cava', 'sparkling_wine']) {
+      expect(makeableWith(other), base, reason: 'champagne 과 $other 의 결과가 다름');
+    }
+  });
 }
