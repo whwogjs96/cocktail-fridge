@@ -18,7 +18,14 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: [databaseProvider.overrideWithValue(db)],
-      child: const SuljanggoApp(),
+      child: Consumer(
+        builder: (context, ref, child) {
+          // Observe completion/errors without delaying the offline-first UI.
+          ref.watch(startupCatalogSyncProvider);
+          return child!;
+        },
+        child: const SuljanggoApp(),
+      ),
     ),
   );
 }

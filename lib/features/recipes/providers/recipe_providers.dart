@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../core/sync/catalog_sync_service.dart';
+import '../../../core/sync/catalog_api.dart';
 import '../../ingredients/data/ingredient_repository.dart';
 import '../../ingredients/data/sqlite_ingredient_repository.dart';
 import '../../ingredients/models/ingredient.dart';
@@ -38,9 +39,23 @@ final availabilityCalculatorProvider = Provider<RecipeAvailabilityCalculator>(
 );
 
 /// Launch-time master-data sync (recipes + catalog) from the server.
-final catalogSyncServiceProvider = Provider<CatalogSyncService>(
-  (ref) => CatalogSyncService(db: ref.watch(databaseProvider)),
-);
+final catalogSyncServiceProvider = Provider<CatalogSyncService>((ref) {
+  final api = CatalogApi();
+  ref.onDispose(api.close);
+  return CatalogSyncService(db: ref.watch(databaseProvider), api: api);
+});
+
+/// Runs once per app launch, without blocking the local catalog UI.
+final startupCatalogSyncProvider = FutureProvider<CatalogSyncStatus>((
+  ref,
+) async {
+  final status = await ref.read(catalogSyncServiceProvider).sync();
+  if (ref.mounted && status == CatalogSyncStatus.updated) {
+    ref.invalidate(recipesProvider);
+    ref.invalidate(ingredientCatalogProvider);
+  }
+  return status;
+});
 
 /// Raw catalog and recipe data loaded from repositories.
 final recipesProvider = FutureProvider<List<Recipe>>(

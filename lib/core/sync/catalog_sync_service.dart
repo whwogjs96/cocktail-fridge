@@ -30,6 +30,7 @@ class CatalogSyncService {
 
   final Database db;
   final CatalogApi _api;
+  Future<CatalogSyncStatus>? _inFlight;
 
   Future<int> localVersion() async {
     final rows = await db.query(
@@ -52,7 +53,11 @@ class CatalogSyncService {
   /// Runs one sync pass: asks the server for its version and pulls the full
   /// catalog only when it is ahead of what the local DB holds. Never throws for
   /// network errors — inspect the returned status instead.
-  Future<CatalogSyncStatus> sync() async {
+  Future<CatalogSyncStatus> sync() {
+    return _inFlight ??= _syncOnce().whenComplete(() => _inFlight = null);
+  }
+
+  Future<CatalogSyncStatus> _syncOnce() async {
     try {
       final serverVersion = await _api.fetchVersion();
       final local = await localVersion();

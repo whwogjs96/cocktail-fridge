@@ -1,4 +1,8 @@
 import 'dart:convert';
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:cocktail_fridge/features/recipes/providers/recipe_providers.dart';
 
 import 'package:cocktail_fridge/core/catalog/catalog_source.dart';
 import 'package:cocktail_fridge/core/database/app_database.dart';
@@ -256,5 +260,104 @@ void main() {
 
     expect(status, CatalogSyncStatus.upToDate);
     expect(catalogFetched, isFalse, reason: 'should not download older data');
+  });
+
+  test('startup version zero keeps local catalog and skips download', () async {
+    final appDb = await emptyDb();
+    addTearDown(appDb.close);
+    final db = await appDb.database;
+    await seedIfNeeded(db);
+    final paths = <String>[];
+    final api = _api((req) async {
+      paths.add(req.url.path);
+      return _json({'version': 0});
+    });
+    addTearDown(api.close);
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        catalogSyncServiceProvider.overrideWithValue(
+          CatalogSyncService(db: db, api: api),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final before = await container.read(recipesProvider.future);
+    expect(
+      await container.read(startupCatalogSyncProvider.future),
+      CatalogSyncStatus.upToDate,
+    );
+    expect(paths, ['/version']);
+    expect(
+      (await container.read(recipesProvider.future)).length,
+      before.length,
+    );
+  });
+
+  test(
+    'startup renders local data while pending and refreshes after update',
+    () async {
+      final appDb = await emptyDb();
+      addTearDown(appDb.close);
+      final db = await appDb.database;
+      await seedIfNeeded(db);
+      final version = Completer<http.Response>();
+      final api = _api(
+        (req) async => req.url.path == '/version'
+            ? version.future
+            : _json(_catalog(1, recipeId: 'remote_new')),
+      );
+      addTearDown(api.close);
+      final service = CatalogSyncService(db: db, api: api);
+      final container = ProviderContainer(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          catalogSyncServiceProvider.overrideWithValue(service),
+        ],
+      );
+      addTearDown(container.dispose);
+      final before = await container.read(recipesProvider.future);
+      await container.read(ingredientCatalogProvider.future);
+      final startup = container.read(startupCatalogSyncProvider.future);
+      expect(
+        (await container.read(recipesProvider.future)).length,
+        before.length,
+      );
+      // A manual request shares the pending startup sync.
+      final manual = service.sync();
+      version.complete(_json({'version': 1}));
+      expect(await startup, CatalogSyncStatus.updated);
+      expect(await manual, CatalogSyncStatus.updated);
+      final after = await container.read(recipesProvider.future);
+      expect(after.length, before.length + 1);
+      expect(after.any((r) => r.id == 'remote_new'), isTrue);
+    },
+  );
+
+  test('startup offline retains local recipes', () async {
+    final appDb = await emptyDb();
+    addTearDown(appDb.close);
+    final db = await appDb.database;
+    await seedIfNeeded(db);
+    final api = _api((_) async => throw Exception('offline'));
+    addTearDown(api.close);
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        catalogSyncServiceProvider.overrideWithValue(
+          CatalogSyncService(db: db, api: api),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final before = await container.read(recipesProvider.future);
+    expect(
+      await container.read(startupCatalogSyncProvider.future),
+      CatalogSyncStatus.failed,
+    );
+    expect(
+      (await container.read(recipesProvider.future)).length,
+      before.length,
+    );
   });
 }
