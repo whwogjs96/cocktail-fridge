@@ -6,7 +6,7 @@ import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../../recipes/providers/recipe_providers.dart';
 import '../../../shared/utils/system_bar_insets.dart';
-import '../widgets/add_liquor_sheet.dart';
+import 'add_liquor_screen.dart';
 
 enum _AddFilter { all, liquor, mixer }
 
@@ -49,7 +49,12 @@ class _AddIngredientScreenState extends ConsumerState<AddIngredientScreen> {
     final notifier = ref.read(userIngredientsProvider.notifier);
 
     if (_isLiquor(ingredient.category)) {
-      final result = await showAddLiquorSheet(context, ingredient);
+      FocusScope.of(context).unfocus();
+      final result = await Navigator.of(context).push<UserIngredient>(
+        MaterialPageRoute(
+          builder: (_) => AddLiquorScreen(ingredient: ingredient),
+        ),
+      );
       if (result == null) return;
       notifier.add(result.copyWith(instanceId: _newInstanceId()));
     } else {
