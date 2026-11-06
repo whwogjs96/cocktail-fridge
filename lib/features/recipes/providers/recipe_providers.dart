@@ -90,10 +90,16 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
     state = AsyncData(
       current.where((item) => item.instanceId != instanceId).toList(),
     );
-    await ref
-        .read(ingredientRepositoryProvider)
-        .removeUserIngredient(instanceId);
-    // 지운 술의 사진은 더 쓰이지 않으므로 함께 정리한다.
+    try {
+      await ref
+          .read(ingredientRepositoryProvider)
+          .removeUserIngredient(instanceId);
+    } catch (_) {
+      state = AsyncData(current);
+      rethrow;
+    }
+    // 저장까지 성공했을 때만 사진을 지운다. 되돌릴 수 없는 작업이라
+    // 목록에 남아 있는 술의 사진을 없애는 일이 생기면 안 된다.
     await deleteUserPhoto(removed?.photoPath);
   }
 
@@ -101,7 +107,14 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
     final current = state.value;
     if (current == null) return;
     state = AsyncData([...current, ingredient]);
-    await ref.read(ingredientRepositoryProvider).addUserIngredient(ingredient);
+    try {
+      await ref
+          .read(ingredientRepositoryProvider)
+          .addUserIngredient(ingredient);
+    } catch (_) {
+      state = AsyncData(current);
+      rethrow;
+    }
   }
 
   /// Replaces the owned item matching [instanceId] with [updated].
@@ -115,8 +128,15 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
       for (final item in current)
         if (item.instanceId == instanceId) updated else item,
     ]);
-    await ref.read(ingredientRepositoryProvider).updateUserIngredient(updated);
-    // 사진을 바꿨다면 쓰지 않게 된 이전 파일을 정리한다.
+    try {
+      await ref
+          .read(ingredientRepositoryProvider)
+          .updateUserIngredient(updated);
+    } catch (_) {
+      state = AsyncData(current);
+      rethrow;
+    }
+    // 저장까지 성공했고 사진이 실제로 바뀌었을 때만 이전 파일을 정리한다.
     if (previous?.photoPath != null &&
         previous!.photoPath != updated.photoPath) {
       await deleteUserPhoto(previous.photoPath);
@@ -140,13 +160,19 @@ class FavoritesNotifier extends AsyncNotifier<Set<String>> {
     if (current == null) return;
     final next = {...current};
     final repo = ref.read(favoriteRepositoryProvider);
-    if (next.remove(recipeId)) {
-      state = AsyncData(next);
-      await repo.removeFavorite(recipeId);
-    } else {
-      next.add(recipeId);
-      state = AsyncData(next);
-      await repo.addFavorite(recipeId);
+    final wasFavorite = next.remove(recipeId);
+    if (!wasFavorite) next.add(recipeId);
+    state = AsyncData(next);
+
+    try {
+      if (wasFavorite) {
+        await repo.removeFavorite(recipeId);
+      } else {
+        await repo.addFavorite(recipeId);
+      }
+    } catch (_) {
+      state = AsyncData(current);
+      rethrow;
     }
   }
 }
