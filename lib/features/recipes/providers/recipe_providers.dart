@@ -7,6 +7,7 @@ import '../../ingredients/data/ingredient_repository.dart';
 import '../../ingredients/data/sqlite_ingredient_repository.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
+import '../../../shared/utils/user_photo_storage.dart';
 import '../data/favorite_repository.dart';
 import '../data/recipe_availability_calculator.dart';
 import '../data/recipe_repository.dart';
@@ -83,12 +84,17 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
   Future<void> remove(String instanceId) async {
     final current = state.value;
     if (current == null) return;
+    final removed = current
+        .where((item) => item.instanceId == instanceId)
+        .firstOrNull;
     state = AsyncData(
       current.where((item) => item.instanceId != instanceId).toList(),
     );
     await ref
         .read(ingredientRepositoryProvider)
         .removeUserIngredient(instanceId);
+    // 지운 술의 사진은 더 쓰이지 않으므로 함께 정리한다.
+    await deleteUserPhoto(removed?.photoPath);
   }
 
   Future<void> add(UserIngredient ingredient) async {
@@ -102,11 +108,19 @@ class UserIngredientsNotifier extends AsyncNotifier<List<UserIngredient>> {
   Future<void> updateItem(String instanceId, UserIngredient updated) async {
     final current = state.value;
     if (current == null) return;
+    final previous = current
+        .where((item) => item.instanceId == instanceId)
+        .firstOrNull;
     state = AsyncData([
       for (final item in current)
         if (item.instanceId == instanceId) updated else item,
     ]);
     await ref.read(ingredientRepositoryProvider).updateUserIngredient(updated);
+    // 사진을 바꿨다면 쓰지 않게 된 이전 파일을 정리한다.
+    if (previous?.photoPath != null &&
+        previous!.photoPath != updated.photoPath) {
+      await deleteUserPhoto(previous.photoPath);
+    }
   }
 }
 
