@@ -128,4 +128,24 @@ void main() {
 
     expect(repository.items, isEmpty);
   });
+
+  test('사진을 지우기로 하면 파일도 함께 사라진다', () async {
+    // 수정 다이얼로그에서 사진을 제거하면 photoPath 가 null 로 돌아온다.
+    final photoPath = await savePhoto('remove.png');
+    final stored = UserIngredient(
+      instanceId: 'a',
+      ingredientId: 'gin',
+      photoPath: photoPath,
+    );
+    final repository = _InMemoryIngredientRepository([stored]);
+    final container = containerWith(repository);
+
+    await container.read(userIngredientsProvider.future);
+    await container
+        .read(userIngredientsProvider.notifier)
+        .updateItem('a', stored.copyWith(photoPath: null));
+
+    expect(await File(photoPath).exists(), isFalse);
+    expect(repository.items.single.photoPath, isNull);
+  });
 }

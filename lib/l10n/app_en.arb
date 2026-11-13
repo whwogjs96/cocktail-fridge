@@ -199,5 +199,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "editPhotoChange": "Change photo",
+  "editPhotoAdd": "Add photo",
+  "editPhotoRemove": "Remove photo"
 }

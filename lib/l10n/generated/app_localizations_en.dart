@@ -449,4 +449,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonDelete => 'Delete';
+
+  @override
+  String get editPhotoChange => 'Change photo';
+
+  @override
+  String get editPhotoAdd => 'Add photo';
+
+  @override
+  String get editPhotoRemove => 'Remove photo';
 }

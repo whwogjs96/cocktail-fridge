@@ -907,6 +907,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'삭제'**
   String get commonDelete;
+
+  /// No description provided for @editPhotoChange.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 변경'**
+  String get editPhotoChange;
+
+  /// No description provided for @editPhotoAdd.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 추가'**
+  String get editPhotoAdd;
+
+  /// No description provided for @editPhotoRemove.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 제거'**
+  String get editPhotoRemove;
 }
 
 class _AppLocalizationsDelegate

@@ -429,4 +429,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get commonDelete => '삭제';
+
+  @override
+  String get editPhotoChange => '사진 변경';
+
+  @override
+  String get editPhotoAdd => '사진 추가';
+
+  @override
+  String get editPhotoRemove => '사진 제거';
 }
