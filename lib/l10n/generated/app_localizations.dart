@@ -955,6 +955,78 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'사진을 불러올 수 없어요. 설정에서 사진 권한을 켜주세요.'**
   String get photoGalleryDenied;
+
+  /// No description provided for @contactTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'문의하기'**
+  String get contactTitle;
+
+  /// No description provided for @contactMessageLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'어떤 점이 불편하셨나요?'**
+  String get contactMessageLabel;
+
+  /// No description provided for @contactMessageHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'건의, 오류 신고, 추가했으면 하는 레시피 등 무엇이든 좋아요.'**
+  String get contactMessageHint;
+
+  /// No description provided for @contactEmailLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'이메일 (선택)'**
+  String get contactEmailLabel;
+
+  /// No description provided for @contactEmailHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'답장을 받고 싶으면 적어주세요'**
+  String get contactEmailHint;
+
+  /// No description provided for @contactEmailNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'적지 않으셔도 문의는 보낼 수 있어요.'**
+  String get contactEmailNote;
+
+  /// No description provided for @contactSend.
+  ///
+  /// In ko, this message translates to:
+  /// **'보내기'**
+  String get contactSend;
+
+  /// No description provided for @contactSent.
+  ///
+  /// In ko, this message translates to:
+  /// **'문의를 보냈어요. 읽어보고 반영할게요.'**
+  String get contactSent;
+
+  /// No description provided for @contactEmptyMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'문의 내용을 적어주세요.'**
+  String get contactEmptyMessage;
+
+  /// No description provided for @contactInvalidEmail.
+  ///
+  /// In ko, this message translates to:
+  /// **'이메일 주소를 다시 확인해 주세요.'**
+  String get contactInvalidEmail;
+
+  /// No description provided for @contactRateLimited.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.'**
+  String get contactRateLimited;
+
+  /// No description provided for @contactFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'**
+  String get contactFailed;
 }
 
 class _AppLocalizationsDelegate

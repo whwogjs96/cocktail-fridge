@@ -475,4 +475,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get photoGalleryDenied =>
       'Can\'t load photos. Turn on photo access in Settings.';
+
+  @override
+  String get contactTitle => 'Contact us';
+
+  @override
+  String get contactMessageLabel => 'What went wrong?';
+
+  @override
+  String get contactMessageHint =>
+      'Suggestions, bug reports, recipes you\'d like added — anything.';
+
+  @override
+  String get contactEmailLabel => 'Email (optional)';
+
+  @override
+  String get contactEmailHint => 'Add it if you\'d like a reply';
+
+  @override
+  String get contactEmailNote => 'You can send without it.';
+
+  @override
+  String get contactSend => 'Send';
+
+  @override
+  String get contactSent => 'Thanks — we\'ll read it.';
+
+  @override
+  String get contactEmptyMessage => 'Please write your message.';
+
+  @override
+  String get contactInvalidEmail => 'Please check the email address.';
+
+  @override
+  String get contactRateLimited =>
+      'You\'ve reached today\'s limit. Please try again tomorrow.';
+
+  @override
+  String get contactFailed => 'Couldn\'t send. Please try again shortly.';
 }

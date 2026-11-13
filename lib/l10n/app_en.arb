@@ -207,5 +207,17 @@
   "photoSourceCamera": "Take a photo",
   "photoSourceGallery": "Choose from album",
   "photoCameraDenied": "Can't use the camera. Turn on camera access in Settings.",
-  "photoGalleryDenied": "Can't load photos. Turn on photo access in Settings."
+  "photoGalleryDenied": "Can't load photos. Turn on photo access in Settings.",
+  "contactTitle": "Contact us",
+  "contactMessageLabel": "What went wrong?",
+  "contactMessageHint": "Suggestions, bug reports, recipes you'd like added \u2014 anything.",
+  "contactEmailLabel": "Email (optional)",
+  "contactEmailHint": "Add it if you'd like a reply",
+  "contactEmailNote": "You can send without it.",
+  "contactSend": "Send",
+  "contactSent": "Thanks \u2014 we'll read it.",
+  "contactEmptyMessage": "Please write your message.",
+  "contactInvalidEmail": "Please check the email address.",
+  "contactRateLimited": "You've reached today's limit. Please try again tomorrow.",
+  "contactFailed": "Couldn't send. Please try again shortly."
 }
