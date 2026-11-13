@@ -1,12 +1,12 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { buildCatalog, readDataVersion } from './catalog';
+import { verifyAccess } from './access';
 import {
   type FeedbackInput,
   countRecentForDevice,
   insertFeedback,
   isOverDailyLimit,
-  isValidAdminKey,
   listFeedback,
   validateFeedback,
 } from './feedback';
@@ -14,8 +14,10 @@ import { renderFeedbackPage } from './feedback_page';
 
 export interface Env {
   DB: D1Database;
-  /// 관리자 문의함을 여는 키. `wrangler secret put ADMIN_KEY` 로 넣는다.
-  ADMIN_KEY?: string;
+  /// Cloudflare Access 팀 도메인. 예: https://<팀이름>.cloudflareaccess.com
+  TEAM_DOMAIN?: string;
+  /// Access 애플리케이션의 AUD 태그.
+  POLICY_AUD?: string;
 }
 
 const app = new Hono<{ Bindings: Env }>();
@@ -63,11 +65,18 @@ app.post('/feedback', async (c) => {
   return c.json({ ok: true }, 201);
 });
 
-/// 관리자 문의함. 키는 헤더나 쿼리로 받는다. 쿼리는 브라우저 북마크용이다.
+/// 관리자 문의함. Cloudflare Access 로 로그인한 사람만 들어온다.
+///
+/// Access 가 앞에서 막아주지만, workers.dev 주소로 직접 들어오면 Access 를
+/// 거치지 않으므로 여기서 토큰을 다시 검증한다.
 app.get('/admin/feedback', async (c) => {
-  const key = c.req.header('x-admin-key') ?? c.req.query('key');
-  if (!isValidAdminKey(key, c.env.ADMIN_KEY)) {
-    // 키가 아예 설정되지 않은 경우와 틀린 경우를 구분해 알려주지 않는다.
+  const access = await verifyAccess(
+    c.req.header('cf-access-jwt-assertion'),
+    { teamDomain: c.env.TEAM_DOMAIN, policyAud: c.env.POLICY_AUD },
+  );
+  if (!access.ok) {
+    // 왜 막혔는지는 알려주지 않는다. 설정 누락과 위조를 구분해 주면
+    // 공격자에게 힌트가 된다.
     return c.text('Not found', 404);
   }
 

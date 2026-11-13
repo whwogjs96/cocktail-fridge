@@ -142,21 +142,6 @@ export async function listFeedback(
   return result.results ?? [];
 }
 
-/// 관리자 키 비교. 길이가 다르면 바로 실패시키되, 같은 길이일 때는 모든
-/// 문자를 끝까지 본다. 앞 글자부터 하나씩 맞춰보는 공격을 막기 위해서다.
-export function isValidAdminKey(
-  provided: string | null | undefined,
-  expected: string | undefined,
-): boolean {
-  if (!expected || !provided) return false;
-  if (provided.length !== expected.length) return false;
-  let diff = 0;
-  for (let i = 0; i < provided.length; i += 1) {
-    diff |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
 /// 문의 본문은 사용자가 쓴 값이므로 그대로 HTML에 넣으면 스크립트가 섞여
 /// 들어온다. 관리자 페이지에 그리기 전에 반드시 통과시킨다.
 export function escapeHtml(value: string): string {

@@ -6,7 +6,6 @@ import { test } from 'node:test';
 import {
   escapeHtml,
   isOverDailyLimit,
-  isValidAdminKey,
   validateFeedback,
 } from '../src/feedback.ts';
 import { renderFeedbackPage } from '../src/feedback_page.ts';
@@ -45,20 +44,6 @@ test('정상 입력은 공백을 다듬어 통과시킨다', () => {
   assert.equal(result.ok, true);
   assert.equal(result.value.message, '건의할 게 있어요');
   assert.equal(result.value.email, 'a@b.co');
-});
-
-test('관리자 키가 맞을 때만 연다', () => {
-  assert.equal(isValidAdminKey('secret', 'secret'), true);
-  assert.equal(isValidAdminKey('secrex', 'secret'), false);
-  assert.equal(isValidAdminKey('secre', 'secret'), false);
-  assert.equal(isValidAdminKey('', 'secret'), false);
-  assert.equal(isValidAdminKey(undefined, 'secret'), false);
-});
-
-test('ADMIN_KEY 를 설정하지 않으면 아무도 못 연다', () => {
-  // 설정을 빠뜨렸을 때 문의함이 열린 채로 있으면 안 된다.
-  assert.equal(isValidAdminKey('anything', undefined), false);
-  assert.equal(isValidAdminKey('', ''), false);
 });
 
 test('하루 한도를 넘으면 막는다', () => {
