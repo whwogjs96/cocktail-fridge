@@ -15,6 +15,7 @@ import '../../recipes/screens/recipes_screen.dart';
 import '../../recipes/widgets/recipe_card.dart';
 import '../../../shared/utils/abv_format.dart';
 import '../../../shared/utils/system_bar_insets.dart';
+import '../widgets/delete_ingredient_dialog.dart';
 import '../widgets/edit_liquor_dialog.dart';
 
 class MyBarIngredientDetailScreen extends ConsumerWidget {
@@ -65,11 +66,17 @@ class MyBarIngredientDetailScreen extends ConsumerWidget {
           ),
           IconButton(
             tooltip: l10n.deleteIngredient,
-            onPressed: () {
-              ref
+            onPressed: () async {
+              final navigator = Navigator.of(context);
+              final confirmed = await confirmDeleteIngredient(
+                context,
+                name: title,
+              );
+              if (!confirmed) return;
+              await ref
                   .read(userIngredientsProvider.notifier)
                   .remove(userIngredient.instanceId);
-              Navigator.of(context).maybePop();
+              await navigator.maybePop();
             },
             icon: const Icon(Icons.delete_outline),
           ),

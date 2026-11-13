@@ -189,5 +189,15 @@
   "syncRunning": "Checking…",
   "syncUpdated": "New recipes downloaded",
   "syncUpToDate": "Already up to date",
-  "syncFailed": "Couldn't reach the server. Check your connection."
+  "syncFailed": "Couldn't reach the server. Check your connection.",
+  "deleteConfirmTitle": "Delete this?",
+  "deleteConfirmMessage": "{name} will be removed from My Bar, along with its photo.",
+  "commonDelete": "Delete",
+  "@deleteConfirmMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

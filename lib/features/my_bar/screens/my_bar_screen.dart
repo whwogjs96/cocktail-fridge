@@ -8,6 +8,7 @@ import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
 import '../../recipes/providers/recipe_providers.dart';
 import '../../../shared/utils/abv_format.dart';
+import '../widgets/delete_ingredient_dialog.dart';
 import 'add_ingredient_screen.dart';
 import 'my_bar_ingredient_detail_screen.dart';
 import 'settings_screen.dart';
@@ -119,8 +120,14 @@ class MyBarScreen extends ConsumerWidget {
               _MixerWrap(
                 mixers: mixers,
                 ingredientsById: ingredientsById,
-                onDelete: (id) =>
-                    ref.read(userIngredientsProvider.notifier).remove(id),
+                onDelete: (id, name) async {
+                  final confirmed = await confirmDeleteIngredient(
+                    context,
+                    name: name,
+                  );
+                  if (!confirmed) return;
+                  await ref.read(userIngredientsProvider.notifier).remove(id);
+                },
               ),
             ],
           ),
@@ -365,7 +372,10 @@ class _MixerWrap extends StatelessWidget {
 
   final List<UserIngredient> mixers;
   final Map<String, Ingredient> ingredientsById;
-  final ValueChanged<String> onDelete;
+
+  /// 삭제할 항목의 instanceId 와 화면에 보이는 이름을 함께 넘긴다. 확인
+  /// 다이얼로그에서 무엇을 지우는지 보여주기 위해서다.
+  final void Function(String instanceId, String name) onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -374,12 +384,17 @@ class _MixerWrap extends StatelessWidget {
       runSpacing: 8,
       children: [
         for (final mixer in mixers)
-          Chip(
-            label: Text(
-              ingredientsById[mixer.ingredientId]?.name ?? mixer.ingredientId,
-            ),
-            deleteIcon: const Icon(Icons.close, size: 16),
-            onDeleted: () => onDelete(mixer.instanceId),
+          Builder(
+            builder: (context) {
+              final name =
+                  ingredientsById[mixer.ingredientId]?.name ??
+                  mixer.ingredientId;
+              return Chip(
+                label: Text(name),
+                deleteIcon: const Icon(Icons.close, size: 16),
+                onDeleted: () => onDelete(mixer.instanceId, name),
+              );
+            },
           ),
       ],
     );

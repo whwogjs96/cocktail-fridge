@@ -189,5 +189,15 @@
   "syncRunning": "확인 중…",
   "syncUpdated": "최신 레시피를 받아왔어요",
   "syncUpToDate": "이미 최신이에요",
-  "syncFailed": "서버에 연결하지 못했어요. 네트워크를 확인해 주세요."
+  "syncFailed": "서버에 연결하지 못했어요. 네트워크를 확인해 주세요.",
+  "deleteConfirmTitle": "삭제할까요?",
+  "deleteConfirmMessage": "{name}을(를) 내 술장에서 지워요. 등록한 사진도 함께 삭제돼요.",
+  "commonDelete": "삭제",
+  "@deleteConfirmMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

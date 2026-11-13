@@ -438,4 +438,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncFailed => 'Couldn\'t reach the server. Check your connection.';
+
+  @override
+  String get deleteConfirmTitle => 'Delete this?';
+
+  @override
+  String deleteConfirmMessage(String name) {
+    return '$name will be removed from My Bar, along with its photo.';
+  }
+
+  @override
+  String get commonDelete => 'Delete';
 }

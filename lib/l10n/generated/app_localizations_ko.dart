@@ -418,4 +418,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get syncFailed => '서버에 연결하지 못했어요. 네트워크를 확인해 주세요.';
+
+  @override
+  String get deleteConfirmTitle => '삭제할까요?';
+
+  @override
+  String deleteConfirmMessage(String name) {
+    return '$name을(를) 내 술장에서 지워요. 등록한 사진도 함께 삭제돼요.';
+  }
+
+  @override
+  String get commonDelete => '삭제';
 }

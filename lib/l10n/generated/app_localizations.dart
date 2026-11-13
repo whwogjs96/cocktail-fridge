@@ -889,6 +889,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'서버에 연결하지 못했어요. 네트워크를 확인해 주세요.'**
   String get syncFailed;
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'삭제할까요?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deleteConfirmMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'{name}을(를) 내 술장에서 지워요. 등록한 사진도 함께 삭제돼요.'**
+  String deleteConfirmMessage(String name);
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In ko, this message translates to:
+  /// **'삭제'**
+  String get commonDelete;
 }
 
 class _AppLocalizationsDelegate
