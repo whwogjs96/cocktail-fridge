@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/abv_input.dart';
+import '../../../shared/utils/photo_source_picker.dart';
 import '../../../shared/utils/user_photo_storage.dart';
 import '../../ingredients/models/user_ingredient.dart';
 
@@ -67,10 +67,10 @@ class _EditLiquorDialogState extends State<_EditLiquorDialog> {
   }
 
   Future<void> _pickPhoto() async {
-    final file = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (file == null || !mounted) return;
+    final path = await pickPhotoWithSourceSheet(context);
+    if (path == null || !mounted) return;
     setState(() {
-      _photoPath = file.path;
+      _photoPath = path;
       _photoPicked = true;
     });
   }

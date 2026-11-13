@@ -56,6 +56,42 @@ void main() {
     expect(find.text('사진 제거'), findsNothing);
   });
 
+  testWidgets('사진 변경 시트를 닫아도 기존 사진이 그대로 남는다', (tester) async {
+    // 시트를 띄웠다가 그냥 닫는 것은 사진을 지우겠다는 뜻이 아니다.
+    UserIngredient? result;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('ko'),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: ElevatedButton(
+              onPressed: () async {
+                result = await showEditLiquorDialog(context, stored);
+              },
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('사진 변경'));
+    await tester.pumpAndSettle();
+    expect(find.text('사진 촬영'), findsOneWidget, reason: '선택 시트가 뜨지 않았다');
+
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('저장'));
+    await tester.pumpAndSettle();
+
+    expect(result!.photoPath, stored.photoPath);
+  });
+
   testWidgets('사진을 제거하고 저장하면 photoPath 가 비워진다', (tester) async {
     UserIngredient? result;
     await tester.pumpWidget(

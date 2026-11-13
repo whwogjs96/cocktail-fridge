@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/abv_input.dart';
+import '../../../shared/utils/photo_source_picker.dart';
 import '../../../shared/utils/user_photo_storage.dart';
 import '../../ingredients/models/ingredient.dart';
 import '../../ingredients/models/user_ingredient.dart';
@@ -32,10 +32,9 @@ class _AddLiquorScreenState extends State<AddLiquorScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final picker = ImagePicker();
-    final file = await picker.pickImage(source: ImageSource.gallery);
-    if (file != null && mounted) {
-      setState(() => _photoPath = file.path);
+    final path = await pickPhotoWithSourceSheet(context);
+    if (path != null && mounted) {
+      setState(() => _photoPath = path);
     }
   }
 

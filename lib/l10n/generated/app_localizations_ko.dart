@@ -438,4 +438,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get editPhotoRemove => '사진 제거';
+
+  @override
+  String get photoSourceTitle => '사진 추가';
+
+  @override
+  String get photoSourceCamera => '사진 촬영';
+
+  @override
+  String get photoSourceGallery => '앨범에서 선택';
+
+  @override
+  String get photoCameraDenied => '카메라를 사용할 수 없어요. 설정에서 카메라 권한을 켜주세요.';
+
+  @override
+  String get photoGalleryDenied => '사진을 불러올 수 없어요. 설정에서 사진 권한을 켜주세요.';
 }

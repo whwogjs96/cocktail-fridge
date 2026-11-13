@@ -202,5 +202,10 @@
   },
   "editPhotoChange": "Change photo",
   "editPhotoAdd": "Add photo",
-  "editPhotoRemove": "Remove photo"
+  "editPhotoRemove": "Remove photo",
+  "photoSourceTitle": "Add photo",
+  "photoSourceCamera": "Take a photo",
+  "photoSourceGallery": "Choose from album",
+  "photoCameraDenied": "Can't use the camera. Turn on camera access in Settings.",
+  "photoGalleryDenied": "Can't load photos. Turn on photo access in Settings."
 }

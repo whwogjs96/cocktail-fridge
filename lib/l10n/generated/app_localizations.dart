@@ -925,6 +925,36 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'사진 제거'**
   String get editPhotoRemove;
+
+  /// No description provided for @photoSourceTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 추가'**
+  String get photoSourceTitle;
+
+  /// No description provided for @photoSourceCamera.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 촬영'**
+  String get photoSourceCamera;
+
+  /// No description provided for @photoSourceGallery.
+  ///
+  /// In ko, this message translates to:
+  /// **'앨범에서 선택'**
+  String get photoSourceGallery;
+
+  /// No description provided for @photoCameraDenied.
+  ///
+  /// In ko, this message translates to:
+  /// **'카메라를 사용할 수 없어요. 설정에서 카메라 권한을 켜주세요.'**
+  String get photoCameraDenied;
+
+  /// No description provided for @photoGalleryDenied.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진을 불러올 수 없어요. 설정에서 사진 권한을 켜주세요.'**
+  String get photoGalleryDenied;
 }
 
 class _AppLocalizationsDelegate

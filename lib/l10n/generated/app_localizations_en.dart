@@ -458,4 +458,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editPhotoRemove => 'Remove photo';
+
+  @override
+  String get photoSourceTitle => 'Add photo';
+
+  @override
+  String get photoSourceCamera => 'Take a photo';
+
+  @override
+  String get photoSourceGallery => 'Choose from album';
+
+  @override
+  String get photoCameraDenied =>
+      'Can\'t use the camera. Turn on camera access in Settings.';
+
+  @override
+  String get photoGalleryDenied =>
+      'Can\'t load photos. Turn on photo access in Settings.';
 }
