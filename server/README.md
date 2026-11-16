@@ -63,6 +63,20 @@ Worker 는 Access 가 붙인 `cf-access-jwt-assertion` 토큰의 서명·발급�
 로컬 개발에서는 `server/.dev.vars` 에 같은 이름으로 넣는다. 이 파일은
 `.gitignore` 에 있어 커밋되지 않는다.
 
+## Recipe tips (훈수두기)
+
+앱 설정 > 훈수두기가 `POST /recipe-tips` 로 보내고, 관리자는
+`GET /admin/tips` 에서 읽는다. 문의함과 같은 Access 보호를 쓴다.
+
+- 어떤 레시피 이야기인지 `recipeId` + `recipeName` 으로 함께 받는다.
+  둘 다 비어 있으면 새 레시피 추가 요청이다.
+- 앱 내장 레시피와 서버 레시피가 따로 있으므로 `recipe_id` 에 외래키를
+  걸지 않는다. 이름을 함께 받는 것도 서버가 id 만으로는 앱 내장 레시피를
+  알 수 없기 때문이다.
+- `creditName` 은 선택이다. 반영될 때 이름을 남기고 싶은 사람만 적는다.
+- 하루 한도는 기기당 10건으로 문의(5건)보다 넉넉하다. 레시피를 고치자는
+  이야기는 문의보다 자주 나온다.
+
 ## Future catalog updates
 
 Upload only additional recipes and required ingredient definitions. Update all child tables and `meta.data_version` together in one transaction, increasing the version only when the catalog is ready. Preserve existing remote recipes: the client replaces its previous remote catalog with the complete new payload. Use recipe IDs distinct from bundled recipes, because bundled IDs take precedence. Remote images must use HTTPS URLs accessible to the app or assets already bundled in the released app.

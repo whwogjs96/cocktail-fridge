@@ -9,6 +9,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
 import '../../recipes/providers/recipe_providers.dart';
 import 'contact_screen.dart';
+import 'recipe_tip_screen.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -198,6 +199,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const ContactScreen(),
+              ),
+            ),
+          ),
+          _SettingRow(
+            icon: Icons.lightbulb_outline,
+            title: l10n.settingsRecipeTip,
+            showChevron: true,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const RecipeTipScreen(),
               ),
             ),
           ),

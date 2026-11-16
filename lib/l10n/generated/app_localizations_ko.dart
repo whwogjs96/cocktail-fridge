@@ -489,4 +489,49 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get contactFailed => '문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get settingsRecipeTip => '훈수두기';
+
+  @override
+  String get tipTitle => '훈수두기';
+
+  @override
+  String get tipIntro => '레시피가 틀렸거나 보충할 내용이 있으면 알려주세요.';
+
+  @override
+  String get tipRecipeLabel => '어떤 레시피인가요?';
+
+  @override
+  String get tipRecipeNewRequest => '새 레시피 추가 요청';
+
+  @override
+  String get tipMessageLabel => '어떤 점을 고치면 좋을까요?';
+
+  @override
+  String get tipMessageHint => '재료 양, 만드는 순서, 설명 등 무엇이든 좋아요.';
+
+  @override
+  String get tipCreditLabel => '이름 (선택)';
+
+  @override
+  String get tipCreditHint => '반영될 때 남길 이름';
+
+  @override
+  String get tipCreditNote => '적지 않으셔도 훈수는 보낼 수 있어요.';
+
+  @override
+  String get tipSend => '보내기';
+
+  @override
+  String get tipSent => '훈수를 보냈어요. 확인하고 반영할게요.';
+
+  @override
+  String get tipEmptyMessage => '훈수 내용을 적어주세요.';
+
+  @override
+  String get tipRateLimited => '오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.';
+
+  @override
+  String get tipFailed => '훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
 }

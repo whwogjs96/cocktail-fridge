@@ -219,5 +219,20 @@
   "contactEmptyMessage": "문의 내용을 적어주세요.",
   "contactInvalidEmail": "이메일 주소를 다시 확인해 주세요.",
   "contactRateLimited": "오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.",
-  "contactFailed": "문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요."
+  "contactFailed": "문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.",
+  "settingsRecipeTip": "훈수두기",
+  "tipTitle": "훈수두기",
+  "tipIntro": "레시피가 틀렸거나 보충할 내용이 있으면 알려주세요.",
+  "tipRecipeLabel": "어떤 레시피인가요?",
+  "tipRecipeNewRequest": "새 레시피 추가 요청",
+  "tipMessageLabel": "어떤 점을 고치면 좋을까요?",
+  "tipMessageHint": "재료 양, 만드는 순서, 설명 등 무엇이든 좋아요.",
+  "tipCreditLabel": "이름 (선택)",
+  "tipCreditHint": "반영될 때 남길 이름",
+  "tipCreditNote": "적지 않으셔도 훈수는 보낼 수 있어요.",
+  "tipSend": "보내기",
+  "tipSent": "훈수를 보냈어요. 확인하고 반영할게요.",
+  "tipEmptyMessage": "훈수 내용을 적어주세요.",
+  "tipRateLimited": "오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.",
+  "tipFailed": "훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요."
 }

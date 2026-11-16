@@ -219,5 +219,20 @@
   "contactEmptyMessage": "Please write your message.",
   "contactInvalidEmail": "Please check the email address.",
   "contactRateLimited": "You've reached today's limit. Please try again tomorrow.",
-  "contactFailed": "Couldn't send. Please try again shortly."
+  "contactFailed": "Couldn't send. Please try again shortly.",
+  "settingsRecipeTip": "Suggest a fix",
+  "tipTitle": "Suggest a fix",
+  "tipIntro": "Tell us if a recipe is wrong or needs more detail.",
+  "tipRecipeLabel": "Which recipe?",
+  "tipRecipeNewRequest": "Request a new recipe",
+  "tipMessageLabel": "What should change?",
+  "tipMessageHint": "Amounts, steps, description \u2014 anything.",
+  "tipCreditLabel": "Name (optional)",
+  "tipCreditHint": "Name to credit if we use it",
+  "tipCreditNote": "You can send without it.",
+  "tipSend": "Send",
+  "tipSent": "Thanks \u2014 we'll take a look.",
+  "tipEmptyMessage": "Please write your suggestion.",
+  "tipRateLimited": "You've reached today's limit. Please try again tomorrow.",
+  "tipFailed": "Couldn't send. Please try again shortly."
 }

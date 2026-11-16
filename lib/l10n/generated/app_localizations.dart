@@ -1027,6 +1027,96 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'**
   String get contactFailed;
+
+  /// No description provided for @settingsRecipeTip.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수두기'**
+  String get settingsRecipeTip;
+
+  /// No description provided for @tipTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수두기'**
+  String get tipTitle;
+
+  /// No description provided for @tipIntro.
+  ///
+  /// In ko, this message translates to:
+  /// **'레시피가 틀렸거나 보충할 내용이 있으면 알려주세요.'**
+  String get tipIntro;
+
+  /// No description provided for @tipRecipeLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'어떤 레시피인가요?'**
+  String get tipRecipeLabel;
+
+  /// No description provided for @tipRecipeNewRequest.
+  ///
+  /// In ko, this message translates to:
+  /// **'새 레시피 추가 요청'**
+  String get tipRecipeNewRequest;
+
+  /// No description provided for @tipMessageLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'어떤 점을 고치면 좋을까요?'**
+  String get tipMessageLabel;
+
+  /// No description provided for @tipMessageHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'재료 양, 만드는 순서, 설명 등 무엇이든 좋아요.'**
+  String get tipMessageHint;
+
+  /// No description provided for @tipCreditLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'이름 (선택)'**
+  String get tipCreditLabel;
+
+  /// No description provided for @tipCreditHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'반영될 때 남길 이름'**
+  String get tipCreditHint;
+
+  /// No description provided for @tipCreditNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'적지 않으셔도 훈수는 보낼 수 있어요.'**
+  String get tipCreditNote;
+
+  /// No description provided for @tipSend.
+  ///
+  /// In ko, this message translates to:
+  /// **'보내기'**
+  String get tipSend;
+
+  /// No description provided for @tipSent.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수를 보냈어요. 확인하고 반영할게요.'**
+  String get tipSent;
+
+  /// No description provided for @tipEmptyMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수 내용을 적어주세요.'**
+  String get tipEmptyMessage;
+
+  /// No description provided for @tipRateLimited.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.'**
+  String get tipRateLimited;
+
+  /// No description provided for @tipFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'**
+  String get tipFailed;
 }
 
 class _AppLocalizationsDelegate

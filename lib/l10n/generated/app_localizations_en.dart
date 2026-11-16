@@ -513,4 +513,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactFailed => 'Couldn\'t send. Please try again shortly.';
+
+  @override
+  String get settingsRecipeTip => 'Suggest a fix';
+
+  @override
+  String get tipTitle => 'Suggest a fix';
+
+  @override
+  String get tipIntro => 'Tell us if a recipe is wrong or needs more detail.';
+
+  @override
+  String get tipRecipeLabel => 'Which recipe?';
+
+  @override
+  String get tipRecipeNewRequest => 'Request a new recipe';
+
+  @override
+  String get tipMessageLabel => 'What should change?';
+
+  @override
+  String get tipMessageHint => 'Amounts, steps, description — anything.';
+
+  @override
+  String get tipCreditLabel => 'Name (optional)';
+
+  @override
+  String get tipCreditHint => 'Name to credit if we use it';
+
+  @override
+  String get tipCreditNote => 'You can send without it.';
+
+  @override
+  String get tipSend => 'Send';
+
+  @override
+  String get tipSent => 'Thanks — we\'ll take a look.';
+
+  @override
+  String get tipEmptyMessage => 'Please write your suggestion.';
+
+  @override
+  String get tipRateLimited =>
+      'You\'ve reached today\'s limit. Please try again tomorrow.';
+
+  @override
+  String get tipFailed => 'Couldn\'t send. Please try again shortly.';
 }
