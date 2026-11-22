@@ -135,6 +135,16 @@ export async function insertAdvice(
     .run();
 }
 
+/// 보관기간이 지난 훈수를 예약 작업에서 영구 삭제한다.
+export async function deleteExpiredAdvice(db: D1Database): Promise<void> {
+  await db
+    .prepare(
+      `DELETE FROM advice
+       WHERE created_at < datetime('now', '-1 year')`,
+    )
+    .run();
+}
+
 export interface AdviceRow {
   id: number;
   kind: AdviceKind;

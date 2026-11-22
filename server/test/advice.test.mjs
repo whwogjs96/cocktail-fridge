@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
+  deleteExpiredAdvice,
   isOverAdviceDailyLimit,
   validateAdvice,
 } from '../src/advice.ts';
@@ -62,4 +63,19 @@ test('훈수 대상과 본문은 관리자 HTML에서 실행되지 않는다', (
 
 test('훈수가 없으면 빈 안내를 보여준다', () => {
   assert.ok(renderAdvicePage([]).includes('아직 들어온 훈수가 없어요'));
+});
+
+test('1년이 지난 훈수만 삭제한다', async () => {
+  let query = '';
+  const db = {
+    prepare(sql) {
+      query = sql;
+      return { run: async () => undefined };
+    },
+  };
+
+  await deleteExpiredAdvice(db);
+
+  assert.match(query, /DELETE FROM advice/);
+  assert.match(query, /datetime\('now', '-1 year'\)/);
 });

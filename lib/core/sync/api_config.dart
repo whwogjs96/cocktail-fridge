@@ -9,4 +9,6 @@ class ApiConfig {
     'API_BASE_URL',
     defaultValue: 'https://cocktail-fridge-api.whwogjs96.workers.dev',
   );
+
+  static Uri get privacyPolicyUri => Uri.parse('$baseUrl/privacy');
 }

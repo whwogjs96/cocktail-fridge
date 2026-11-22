@@ -104,6 +104,30 @@ abstract class AppLocalizations {
   /// **'술장고'**
   String get appName;
 
+  /// No description provided for @bootstrapLoading.
+  ///
+  /// In ko, this message translates to:
+  /// **'술장고를 준비하고 있어요'**
+  String get bootstrapLoading;
+
+  /// No description provided for @bootstrapFailedTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'앱을 시작하지 못했어요'**
+  String get bootstrapFailedTitle;
+
+  /// No description provided for @bootstrapFailedMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'잠시 후 다시 시도해 주세요. 계속 문제가 생기면 앱을 완전히 종료한 뒤 다시 열어주세요.'**
+  String get bootstrapFailedMessage;
+
+  /// No description provided for @bootstrapRetry.
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 시도'**
+  String get bootstrapRetry;
+
   /// No description provided for @tabRecipes.
   ///
   /// In ko, this message translates to:
@@ -847,6 +871,18 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'훈수두기'**
   String get settingsAdvice;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보처리방침'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsPrivacyFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보처리방침을 열지 못했어요. 잠시 후 다시 시도해 주세요.'**
+  String get settingsPrivacyFailed;
 
   /// No description provided for @settingsVersion.
   ///

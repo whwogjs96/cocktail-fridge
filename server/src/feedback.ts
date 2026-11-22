@@ -116,6 +116,16 @@ export async function insertFeedback(
     .run();
 }
 
+/// 보관기간이 지난 문의를 예약 작업에서 영구 삭제한다.
+export async function deleteExpiredFeedback(db: D1Database): Promise<void> {
+  await db
+    .prepare(
+      `DELETE FROM feedback
+       WHERE created_at < datetime('now', '-1 year')`,
+    )
+    .run();
+}
+
 export interface FeedbackRow {
   id: number;
   message: string;

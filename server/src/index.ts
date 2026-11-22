@@ -3,6 +3,7 @@ import { cors } from 'hono/cors';
 import {
   type AdviceInput,
   countRecentAdviceForDevice,
+  deleteExpiredAdvice,
   insertAdvice,
   isOverAdviceDailyLimit,
   listAdvice,
@@ -14,12 +15,14 @@ import { verifyAccess } from './access';
 import {
   type FeedbackInput,
   countRecentForDevice,
+  deleteExpiredFeedback,
   insertFeedback,
   isOverDailyLimit,
   listFeedback,
   validateFeedback,
 } from './feedback';
 import { renderFeedbackPage } from './feedback_page';
+import { renderPrivacyPolicyPage } from './privacy_page';
 
 export interface Env {
   DB: D1Database;
@@ -36,6 +39,13 @@ const app = new Hono<{ Bindings: Env }>();
 app.use('*', cors());
 
 app.get('/', (c) => c.json({ ok: true, service: 'cocktail-fridge-api' }));
+
+app.get('/privacy', (c) => c.html(renderPrivacyPolicyPage(), 200, {
+  'cache-control': 'public, max-age=3600',
+  'content-language': 'ko',
+  'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'x-content-type-options': 'nosniff',
+}));
 
 /// Lightweight poll: the app calls this on every launch and only pulls the full
 /// catalog when the returned version is higher than what it has stored locally.
@@ -153,4 +163,15 @@ app.get('/admin/advice', async (c) => {
   });
 });
 
-export default app;
+const handler: ExportedHandler<Env> = {
+  fetch: app.fetch,
+  scheduled: (_controller, env, ctx) => {
+    const jobs: Promise<void>[] = [deleteExpiredFeedback(env.DB)];
+    if (env.ADVICE_DB !== undefined) {
+      jobs.push(deleteExpiredAdvice(env.ADVICE_DB));
+    }
+    ctx.waitUntil(Promise.all(jobs).then(() => undefined));
+  },
+};
+
+export default handler;

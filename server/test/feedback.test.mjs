@@ -4,11 +4,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
+  deleteExpiredFeedback,
   escapeHtml,
   isOverDailyLimit,
   validateFeedback,
 } from '../src/feedback.ts';
 import { renderFeedbackPage } from '../src/feedback_page.ts';
+import { renderPrivacyPolicyPage } from '../src/privacy_page.ts';
 
 test('빈 문의는 받지 않는다', () => {
   assert.equal(validateFeedback({ message: '   ', deviceId: 'd' }).error,
@@ -73,4 +75,27 @@ test('escapeHtml 은 다섯 문자를 모두 바꾼다', () => {
 
 test('문의가 없으면 빈 안내를 보여준다', () => {
   assert.ok(renderFeedbackPage([]).includes('아직 들어온 문의가 없어요'));
+});
+
+test('1년이 지난 문의만 삭제한다', async () => {
+  let query = '';
+  const db = {
+    prepare(sql) {
+      query = sql;
+      return { run: async () => undefined };
+    },
+  };
+
+  await deleteExpiredFeedback(db);
+
+  assert.match(query, /DELETE FROM feedback/);
+  assert.match(query, /datetime\('now', '-1 year'\)/);
+});
+
+test('개인정보처리방침에 운영자와 실제 보관기간을 공개한다', () => {
+  const page = renderPrivacyPolicyPage();
+  assert.ok(page.includes('조재헌'));
+  assert.ok(page.includes('niaka@gmail.com'));
+  assert.ok(page.includes('접수일로부터 1년'));
+  assert.ok(page.includes('Cloudflare, Inc.'));
 });

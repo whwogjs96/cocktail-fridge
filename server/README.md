@@ -42,6 +42,15 @@ Run the Flutter command from the repository root. Production API is the app defa
 - 읽기: Cloudflare Access 로 보호한다. 관리자 조회 결과에는 `device_id`
   를 포함하지 않는다.
 
+문의와 훈수는 접수일로부터 1년간 보관한다. Worker의 예약 작업이 매일
+03:00 KST에 실행되어 1년이 지난 레코드를 두 D1에서 삭제한다.
+
+## Privacy policy
+
+`GET /privacy`는 앱과 스토어 등록에서 함께 사용하는 공개 개인정보처리방침이다.
+수집 항목, 보관기간, 운영자 또는 Cloudflare 구성이 바뀌면 실제 코드와 이 문서를
+같은 배포에서 수정해야 한다.
+
 ### Cloudflare Access 설정 (최초 1회)
 
 1. Cloudflare 대시보드 > Zero Trust > Access > Applications 에서 이 Worker

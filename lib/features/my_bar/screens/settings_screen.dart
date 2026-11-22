@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/locale_provider.dart';
 import '../../../app/theme_provider.dart';
 import '../../../core/sync/catalog_sync_service.dart';
+import '../../../core/sync/api_config.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
 import '../../recipes/providers/recipe_providers.dart';
@@ -53,6 +55,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(l10n.settingsComingSoon)));
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        ApiConfig.privacyPolicyUri,
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+
+    if (!mounted || opened) return;
+    final l10n = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.settingsPrivacyFailed)));
   }
 
   String _languageLabel(AppLocalizations l10n, AppLanguage language) {
@@ -207,6 +227,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const AdviceScreen()),
             ),
+          ),
+          _SettingRow(
+            icon: Icons.privacy_tip_outlined,
+            title: l10n.settingsPrivacyPolicy,
+            showChevron: true,
+            onTap: _openPrivacyPolicy,
           ),
           FutureBuilder<PackageInfo>(
             future: PackageInfo.fromPlatform(),

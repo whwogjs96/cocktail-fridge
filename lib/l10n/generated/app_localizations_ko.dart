@@ -12,6 +12,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appName => '술장고';
 
   @override
+  String get bootstrapLoading => '술장고를 준비하고 있어요';
+
+  @override
+  String get bootstrapFailedTitle => '앱을 시작하지 못했어요';
+
+  @override
+  String get bootstrapFailedMessage =>
+      '잠시 후 다시 시도해 주세요. 계속 문제가 생기면 앱을 완전히 종료한 뒤 다시 열어주세요.';
+
+  @override
+  String get bootstrapRetry => '다시 시도';
+
+  @override
   String get tabRecipes => '레시피';
 
   @override
@@ -397,6 +410,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAdvice => '훈수두기';
+
+  @override
+  String get settingsPrivacyPolicy => '개인정보처리방침';
+
+  @override
+  String get settingsPrivacyFailed => '개인정보처리방침을 열지 못했어요. 잠시 후 다시 시도해 주세요.';
 
   @override
   String get settingsVersion => '버전 정보';

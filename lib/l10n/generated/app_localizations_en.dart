@@ -12,6 +12,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Suljanggo';
 
   @override
+  String get bootstrapLoading => 'Getting Suljanggo ready';
+
+  @override
+  String get bootstrapFailedTitle => 'Couldn\'t start the app';
+
+  @override
+  String get bootstrapFailedMessage =>
+      'Please try again shortly. If the problem continues, close the app completely and open it again.';
+
+  @override
+  String get bootstrapRetry => 'Try again';
+
+  @override
   String get tabRecipes => 'Recipes';
 
   @override
@@ -417,6 +430,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAdvice => 'Recipe feedback';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsPrivacyFailed =>
+      'Couldn\'t open the privacy policy. Please try again shortly.';
 
   @override
   String get settingsVersion => 'Version';
