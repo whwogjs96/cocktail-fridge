@@ -396,6 +396,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsContact => '문의하기';
 
   @override
+  String get settingsAdvice => '훈수두기';
+
+  @override
   String get settingsVersion => '버전 정보';
 
   @override
@@ -489,4 +492,49 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get contactFailed => '문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get adviceTitle => '훈수두기';
+
+  @override
+  String get adviceRecipeLabel => '어떤 칵테일에 대한 이야기인가요?';
+
+  @override
+  String get adviceRecipeSelect => '레시피를 선택해 주세요';
+
+  @override
+  String get adviceRecipeSearch => '레시피 이름 검색';
+
+  @override
+  String get adviceRecipeRequest => '레시피 추가 요청';
+
+  @override
+  String get adviceMessageLabel => '어떤 이야기를 남길까요?';
+
+  @override
+  String get adviceProblemHint => '잘못된 재료나 용량, 만드는 법 등 고칠 내용을 알려주세요.';
+
+  @override
+  String get adviceRequestHint => '추가했으면 하는 칵테일과 알고 있는 레시피를 적어주세요.';
+
+  @override
+  String get adviceSend => '훈수 보내기';
+
+  @override
+  String get adviceSent => '훈수를 보냈어요. 확인하고 반영할게요.';
+
+  @override
+  String get adviceTargetRequired => '먼저 레시피를 선택해 주세요.';
+
+  @override
+  String get adviceEmptyMessage => '남길 내용을 적어주세요.';
+
+  @override
+  String get adviceRateLimited => '오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.';
+
+  @override
+  String get adviceFailed => '훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get adviceRecipesFailed => '레시피 목록을 불러오지 못했어요.';
 }

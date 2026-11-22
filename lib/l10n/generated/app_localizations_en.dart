@@ -416,6 +416,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsContact => 'Contact us';
 
   @override
+  String get settingsAdvice => 'Recipe feedback';
+
+  @override
   String get settingsVersion => 'Version';
 
   @override
@@ -513,4 +516,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactFailed => 'Couldn\'t send. Please try again shortly.';
+
+  @override
+  String get adviceTitle => 'Recipe feedback';
+
+  @override
+  String get adviceRecipeLabel => 'Which cocktail is this about?';
+
+  @override
+  String get adviceRecipeSelect => 'Select a recipe';
+
+  @override
+  String get adviceRecipeSearch => 'Search recipes';
+
+  @override
+  String get adviceRecipeRequest => 'Request a new recipe';
+
+  @override
+  String get adviceMessageLabel => 'What would you like to tell us?';
+
+  @override
+  String get adviceProblemHint =>
+      'Tell us about incorrect ingredients, amounts, or steps.';
+
+  @override
+  String get adviceRequestHint =>
+      'Name the cocktail you\'d like added and share the recipe if you know it.';
+
+  @override
+  String get adviceSend => 'Send feedback';
+
+  @override
+  String get adviceSent => 'Thanks. We\'ll review your recipe feedback.';
+
+  @override
+  String get adviceTargetRequired => 'Select a recipe first.';
+
+  @override
+  String get adviceEmptyMessage => 'Please write your feedback.';
+
+  @override
+  String get adviceRateLimited =>
+      'You\'ve reached today\'s limit. Please try again tomorrow.';
+
+  @override
+  String get adviceFailed =>
+      'Couldn\'t send your recipe feedback. Please try again shortly.';
+
+  @override
+  String get adviceRecipesFailed => 'Couldn\'t load the recipe list.';
 }

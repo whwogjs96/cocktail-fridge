@@ -17,7 +17,9 @@ const STYLE = `
          color: var(--fg); font: 15px/1.6 -apple-system, BlinkMacSystemFont,
          'Segoe UI', 'Noto Sans KR', sans-serif; }
   .wrap { max-width: 760px; margin: 0 auto; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
+  h1 { font-size: 20px; margin: 0; }
+  nav { display: flex; gap: 14px; margin: 6px 0 18px; font-size: 14px; }
+  nav a { color: var(--accent); }
   .count { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
   .item { background: var(--card); border: 1px solid var(--line);
           border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
@@ -60,5 +62,6 @@ export function renderFeedbackPage(rows: FeedbackRow[]): string {
 <meta name="robots" content="noindex, nofollow">
 <title>술장고 문의</title><style>${STYLE}</style></head>
 <body><div class="wrap"><h1>문의함</h1>
+<nav><strong>문의함</strong><a href="/admin/advice">훈수함</a></nav>
 <div class="count">최근 ${rows.length}건</div>${body}</div></body></html>`;
 }

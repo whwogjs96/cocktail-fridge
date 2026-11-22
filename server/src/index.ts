@@ -1,5 +1,14 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
+import {
+  type AdviceInput,
+  countRecentAdviceForDevice,
+  insertAdvice,
+  isOverAdviceDailyLimit,
+  listAdvice,
+  validateAdvice,
+} from './advice';
+import { renderAdvicePage } from './advice_page';
 import { buildCatalog, readDataVersion } from './catalog';
 import { verifyAccess } from './access';
 import {
@@ -14,6 +23,8 @@ import { renderFeedbackPage } from './feedback_page';
 
 export interface Env {
   DB: D1Database;
+  /// 문의 DB와 물리적으로 분리한 레시피 훈수 전용 D1.
+  ADVICE_DB?: D1Database;
   /// Cloudflare Access 팀 도메인. 예: https://<팀이름>.cloudflareaccess.com
   TEAM_DOMAIN?: string;
   /// Access 애플리케이션의 AUD 태그.
@@ -65,6 +76,34 @@ app.post('/feedback', async (c) => {
   return c.json({ ok: true }, 201);
 });
 
+/// 레시피 수정 의견과 추가 요청은 문의와 분리된 D1에 저장한다.
+app.post('/advice', async (c) => {
+  const db = c.env.ADVICE_DB;
+  if (db === undefined) {
+    return c.json({ error: 'advice_unavailable' }, 503);
+  }
+
+  let body: unknown;
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: 'invalid_json' }, 400);
+  }
+
+  const result = validateAdvice((body ?? {}) as AdviceInput);
+  if (!result.ok) {
+    return c.json({ error: result.error }, 400);
+  }
+
+  const recent = await countRecentAdviceForDevice(db, result.value.deviceId);
+  if (isOverAdviceDailyLimit(recent)) {
+    return c.json({ error: 'rate_limited' }, 429);
+  }
+
+  await insertAdvice(db, result.value);
+  return c.json({ ok: true }, 201);
+});
+
 /// 관리자 문의함. Cloudflare Access 로 로그인한 사람만 들어온다.
 ///
 /// Access 가 앞에서 막아주지만, workers.dev 주소로 직접 들어오면 Access 를
@@ -88,6 +127,27 @@ app.get('/admin/feedback', async (c) => {
 
   return c.html(renderFeedbackPage(rows), 200, {
     // 문의 내용이 중간 캐시나 검색엔진에 남지 않게 한다.
+    'cache-control': 'no-store, private',
+    'x-robots-tag': 'noindex, nofollow',
+  });
+});
+
+app.get('/admin/advice', async (c) => {
+  const access = await verifyAccess(
+    c.req.header('cf-access-jwt-assertion'),
+    { teamDomain: c.env.TEAM_DOMAIN, policyAud: c.env.POLICY_AUD },
+  );
+  if (!access.ok) return c.text('Not found', 404);
+
+  const db = c.env.ADVICE_DB;
+  if (db === undefined) return c.text('Not found', 404);
+  const rows = await listAdvice(db);
+
+  if (c.req.query('format') === 'json') {
+    return c.json({ items: rows });
+  }
+
+  return c.html(renderAdvicePage(rows), 200, {
     'cache-control': 'no-store, private',
     'x-robots-tag': 'noindex, nofollow',
   });

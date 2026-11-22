@@ -4,6 +4,7 @@ Production: https://cocktail-fridge-api.whwogjs96.workers.dev
 
 - Worker: `cocktail-fridge-api`
 - D1: `cocktail-fridge` (APAC)
+- Advice D1: `cocktail-fridge-advice` (문의 DB와 분리)
 - Initial catalog version: `0`; no remote recipes or ingredients.
 - App-bundled recipes remain local. Server catalog is for additional recipes.
 
@@ -62,6 +63,29 @@ Worker 는 Access 가 붙인 `cf-access-jwt-assertion` 토큰의 서명·발급�
 
 로컬 개발에서는 `server/.dev.vars` 에 같은 이름으로 넣는다. 이 파일은
 `.gitignore` 에 있어 커밋되지 않는다.
+
+## Advice (훈수두기)
+
+앱 설정 > 훈수두기가 `POST /advice`로 보내고, 관리자는
+`GET /admin/advice`에서 읽는다. `/admin/feedback`과 `/admin/advice`는 같은
+Cloudflare Access 정책으로 보호하지만 데이터는 서로 다른 D1에 저장한다.
+
+훈수 DB는 Cloudflare 인증 후 한 번만 별도로 만든다.
+
+```sh
+npx wrangler d1 create cocktail-fridge-advice --location=apac
+```
+
+명령이 출력한 `database_id`로 `wrangler.toml`의 `ADVICE_DB` 블록을
+활성화한 뒤 마이그레이션하고 Worker를 배포한다.
+
+```sh
+npx wrangler d1 migrations apply cocktail-fridge-advice --remote
+npm run deploy
+```
+
+바인딩 전에는 `/advice`만 `503 advice_unavailable`로 닫히며 기존 문의와
+카탈로그 API는 계속 동작한다.
 
 ## Future catalog updates
 

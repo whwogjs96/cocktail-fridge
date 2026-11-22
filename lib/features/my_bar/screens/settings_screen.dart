@@ -8,6 +8,7 @@ import '../../../core/sync/catalog_sync_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
 import '../../recipes/providers/recipe_providers.dart';
+import 'advice_screen.dart';
 import 'contact_screen.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -196,9 +197,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             title: l10n.settingsContact,
             showChevron: true,
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const ContactScreen(),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const ContactScreen()),
+            ),
+          ),
+          _SettingRow(
+            icon: Icons.rate_review_outlined,
+            title: l10n.settingsAdvice,
+            showChevron: true,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AdviceScreen()),
             ),
           ),
           FutureBuilder<PackageInfo>(

@@ -842,6 +842,12 @@ abstract class AppLocalizations {
   /// **'문의하기'**
   String get settingsContact;
 
+  /// No description provided for @settingsAdvice.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수두기'**
+  String get settingsAdvice;
+
   /// No description provided for @settingsVersion.
   ///
   /// In ko, this message translates to:
@@ -1027,6 +1033,96 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'**
   String get contactFailed;
+
+  /// No description provided for @adviceTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수두기'**
+  String get adviceTitle;
+
+  /// No description provided for @adviceRecipeLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'어떤 칵테일에 대한 이야기인가요?'**
+  String get adviceRecipeLabel;
+
+  /// No description provided for @adviceRecipeSelect.
+  ///
+  /// In ko, this message translates to:
+  /// **'레시피를 선택해 주세요'**
+  String get adviceRecipeSelect;
+
+  /// No description provided for @adviceRecipeSearch.
+  ///
+  /// In ko, this message translates to:
+  /// **'레시피 이름 검색'**
+  String get adviceRecipeSearch;
+
+  /// No description provided for @adviceRecipeRequest.
+  ///
+  /// In ko, this message translates to:
+  /// **'레시피 추가 요청'**
+  String get adviceRecipeRequest;
+
+  /// No description provided for @adviceMessageLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'어떤 이야기를 남길까요?'**
+  String get adviceMessageLabel;
+
+  /// No description provided for @adviceProblemHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'잘못된 재료나 용량, 만드는 법 등 고칠 내용을 알려주세요.'**
+  String get adviceProblemHint;
+
+  /// No description provided for @adviceRequestHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'추가했으면 하는 칵테일과 알고 있는 레시피를 적어주세요.'**
+  String get adviceRequestHint;
+
+  /// No description provided for @adviceSend.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수 보내기'**
+  String get adviceSend;
+
+  /// No description provided for @adviceSent.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수를 보냈어요. 확인하고 반영할게요.'**
+  String get adviceSent;
+
+  /// No description provided for @adviceTargetRequired.
+  ///
+  /// In ko, this message translates to:
+  /// **'먼저 레시피를 선택해 주세요.'**
+  String get adviceTargetRequired;
+
+  /// No description provided for @adviceEmptyMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'남길 내용을 적어주세요.'**
+  String get adviceEmptyMessage;
+
+  /// No description provided for @adviceRateLimited.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.'**
+  String get adviceRateLimited;
+
+  /// No description provided for @adviceFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'**
+  String get adviceFailed;
+
+  /// No description provided for @adviceRecipesFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'레시피 목록을 불러오지 못했어요.'**
+  String get adviceRecipesFailed;
 }
 
 class _AppLocalizationsDelegate

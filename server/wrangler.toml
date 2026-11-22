@@ -8,3 +8,10 @@ binding = "DB"
 database_name = "cocktail-fridge"
 database_id = "9d171005-c00a-4c22-9f5a-bc03acdd5a58"
 migrations_dir = "migrations"
+
+# 훈수는 문의와 다른 D1을 쓴다.
+[[d1_databases]]
+binding = "ADVICE_DB"
+database_name = "cocktail-fridge-advice"
+database_id = "3b50a448-358c-476f-8d2c-2a36676699bd"
+migrations_dir = "advice_migrations"
