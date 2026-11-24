@@ -9,6 +9,7 @@ import '../../../core/advice/advice_api.dart';
 import '../../../core/feedback/device_id.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
+import '../../../shared/widgets/privacy_consent_section.dart';
 import '../../recipes/models/recipe.dart';
 import '../../recipes/providers/recipe_providers.dart';
 
@@ -32,6 +33,8 @@ class _AdviceScreenState extends ConsumerState<AdviceScreen> {
 
   _AdviceTarget? _target;
   bool _sending = false;
+  bool _collectionAccepted = false;
+  bool _overseasTransferAccepted = false;
 
   @override
   void dispose() {
@@ -94,6 +97,13 @@ class _AdviceScreenState extends ConsumerState<AdviceScreen> {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(l10n.adviceEmptyMessage)));
+      return;
+    }
+
+    if (!_collectionAccepted || !_overseasTransferAccepted) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.privacyConsentRequired)));
       return;
     }
 
@@ -201,6 +211,16 @@ class _AdviceScreenState extends ConsumerState<AdviceScreen> {
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
+              ),
+              const SizedBox(height: 16),
+              PrivacyConsentSection(
+                collectionAccepted: _collectionAccepted,
+                overseasTransferAccepted: _overseasTransferAccepted,
+                enabled: !_sending,
+                onCollectionChanged: (value) =>
+                    setState(() => _collectionAccepted = value),
+                onOverseasTransferChanged: (value) =>
+                    setState(() => _overseasTransferAccepted = value),
               ),
               const SizedBox(height: 24),
               FilledButton(

@@ -368,20 +368,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get settingsLoginTitle => 'Sign in and back up';
-
-  @override
-  String get settingsLoginSubtitle =>
-      'Sync your bar and favorites across devices';
-
-  @override
   String get settingsSectionData => 'Data';
-
-  @override
-  String get settingsRemoteStorage => 'Remote storage';
-
-  @override
-  String get settingsRemoteStorageValue => 'Sign-in required';
 
   @override
   String get settingsSyncStatus => 'Sync status';
@@ -440,9 +427,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsVersion => 'Version';
-
-  @override
-  String get settingsComingSoon => 'Coming soon';
 
   @override
   String get settingsSyncNow => 'Sync server data';
@@ -536,6 +520,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactFailed => 'Couldn\'t send. Please try again shortly.';
+
+  @override
+  String get privacyConsentTitle => 'Privacy consent';
+
+  @override
+  String get privacyCollectionSummary =>
+      'We collect your message, a random device ID, platform, app version, and optional email to process your submission and prevent repeated sending. We retain it for one year.';
+
+  @override
+  String get privacyCollectionConsent =>
+      'I agree to the collection and use of my data (Required)';
+
+  @override
+  String get privacyTransferSummary =>
+      'When you send, this data is transferred over HTTPS to Cloudflare, Inc. and processed for submission handling and storage for one year on servers outside your country, including the United States, Singapore, and Japan.';
+
+  @override
+  String get privacyTransferConsent =>
+      'I agree to the overseas transfer of my data (Required)';
+
+  @override
+  String get privacyConsentRefusalNote =>
+      'You may decline, but you won\'t be able to send the submission. All other app features remain available.';
+
+  @override
+  String get privacyPolicyOpen => 'View privacy policy';
+
+  @override
+  String get privacyConsentRequired =>
+      'Agree to both data collection and overseas transfer before sending.';
 
   @override
   String get adviceTitle => 'Recipe feedback';

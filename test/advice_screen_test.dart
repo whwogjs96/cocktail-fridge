@@ -51,10 +51,25 @@ void main() {
 
   Future<void> tapSend(WidgetTester tester) async {
     final button = find.text('훈수 보내기');
-    await tester.ensureVisible(button);
+    await tester.scrollUntilVisible(
+      button,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(button);
     for (var i = 0; i < 40; i += 1) {
       await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> acceptPrivacy(WidgetTester tester) async {
+    for (final key in const [
+      Key('privacy-collection-consent'),
+      Key('privacy-overseas-consent'),
+    ]) {
+      final tile = tester.widget<CheckboxListTile>(find.byKey(key));
+      tile.onChanged!(true);
+      await tester.pump();
     }
   }
 
@@ -83,6 +98,7 @@ void main() {
 
     await selectTarget(tester, '위스키 하이볼');
     await tester.enterText(find.byType(TextField).first, '토닉워터 양을 확인해 주세요');
+    await acceptPrivacy(tester);
     await tapSend(tester);
 
     expect(fake.bodies, hasLength(1));
@@ -97,6 +113,7 @@ void main() {
 
     await selectTarget(tester, '레시피 추가 요청');
     await tester.enterText(find.byType(TextField).first, '비즈 니즈를 추가해 주세요');
+    await acceptPrivacy(tester);
     await tapSend(tester);
 
     expect(fake.bodies.single['kind'], 'recipe_request');
@@ -110,10 +127,34 @@ void main() {
 
     await selectTarget(tester, '위스키 하이볼');
     await tester.enterText(find.byType(TextField).first, '공들여 쓴 훈수');
+    await acceptPrivacy(tester);
     await tapSend(tester);
 
+    final scrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(
+      find.text('위스키 하이볼'),
+      -300,
+      scrollable: scrollable,
+    );
     expect(find.text('위스키 하이볼'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('공들여 쓴 훈수'),
+      200,
+      scrollable: scrollable,
+    );
     expect(find.text('공들여 쓴 훈수'), findsOneWidget);
     expect(find.text('훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'), findsOneWidget);
+  });
+
+  testWidgets('필수 동의를 하지 않으면 훈수를 보내지 않는다', (tester) async {
+    final fake = fakeApi(201);
+    await pumpScreen(tester, fake.api);
+
+    await selectTarget(tester, '위스키 하이볼');
+    await tester.enterText(find.byType(TextField).first, '내용을 확인해 주세요');
+    await tapSend(tester);
+
+    expect(find.text('전송하려면 개인정보 수집·이용과 국외 이전에 모두 동의해 주세요.'), findsOneWidget);
+    expect(fake.bodies, isEmpty);
   });
 }

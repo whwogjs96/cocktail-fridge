@@ -746,35 +746,11 @@ abstract class AppLocalizations {
   /// **'설정'**
   String get settingsTitle;
 
-  /// No description provided for @settingsLoginTitle.
-  ///
-  /// In ko, this message translates to:
-  /// **'로그인하고 백업하기'**
-  String get settingsLoginTitle;
-
-  /// No description provided for @settingsLoginSubtitle.
-  ///
-  /// In ko, this message translates to:
-  /// **'내 술장·좋아요를 기기 간 동기화해요'**
-  String get settingsLoginSubtitle;
-
   /// No description provided for @settingsSectionData.
   ///
   /// In ko, this message translates to:
   /// **'데이터'**
   String get settingsSectionData;
-
-  /// No description provided for @settingsRemoteStorage.
-  ///
-  /// In ko, this message translates to:
-  /// **'원격 저장'**
-  String get settingsRemoteStorage;
-
-  /// No description provided for @settingsRemoteStorageValue.
-  ///
-  /// In ko, this message translates to:
-  /// **'로그인 필요'**
-  String get settingsRemoteStorageValue;
 
   /// No description provided for @settingsSyncStatus.
   ///
@@ -889,12 +865,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'버전 정보'**
   String get settingsVersion;
-
-  /// No description provided for @settingsComingSoon.
-  ///
-  /// In ko, this message translates to:
-  /// **'준비 중인 기능이에요'**
-  String get settingsComingSoon;
 
   /// No description provided for @settingsSyncNow.
   ///
@@ -1069,6 +1039,54 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'**
   String get contactFailed;
+
+  /// No description provided for @privacyConsentTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보 처리 동의'**
+  String get privacyConsentTitle;
+
+  /// No description provided for @privacyCollectionSummary.
+  ///
+  /// In ko, this message translates to:
+  /// **'작성 내용, 임의 기기 ID, 플랫폼, 앱 버전과 선택 입력한 이메일을 접수 처리와 반복 전송 방지를 위해 수집하며 1년간 보관합니다.'**
+  String get privacyCollectionSummary;
+
+  /// No description provided for @privacyCollectionConsent.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보 수집·이용에 동의합니다 (필수)'**
+  String get privacyCollectionConsent;
+
+  /// No description provided for @privacyTransferSummary.
+  ///
+  /// In ko, this message translates to:
+  /// **'위 정보는 전송 시 HTTPS로 Cloudflare, Inc.에 이전되어 미국·싱가포르·일본 등 국외 서버에서 접수 처리와 보관을 위해 1년간 처리됩니다.'**
+  String get privacyTransferSummary;
+
+  /// No description provided for @privacyTransferConsent.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보 국외 이전에 동의합니다 (필수)'**
+  String get privacyTransferConsent;
+
+  /// No description provided for @privacyConsentRefusalNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'동의를 거부할 수 있으나 문의·훈수는 전송할 수 없습니다. 앱의 다른 기능은 그대로 이용할 수 있습니다.'**
+  String get privacyConsentRefusalNote;
+
+  /// No description provided for @privacyPolicyOpen.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보처리방침 보기'**
+  String get privacyPolicyOpen;
+
+  /// No description provided for @privacyConsentRequired.
+  ///
+  /// In ko, this message translates to:
+  /// **'전송하려면 개인정보 수집·이용과 국외 이전에 모두 동의해 주세요.'**
+  String get privacyConsentRequired;
 
   /// No description provided for @adviceTitle.
   ///

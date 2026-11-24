@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/locale_provider.dart';
 import '../../../app/theme_provider.dart';
+import '../../../core/privacy/privacy_policy.dart';
 import '../../../core/sync/catalog_sync_service.dart';
-import '../../../core/sync/api_config.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
 import '../../recipes/providers/recipe_providers.dart';
@@ -50,23 +49,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void _showComingSoon(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.settingsComingSoon)));
-  }
-
   Future<void> _openPrivacyPolicy() async {
-    var opened = false;
-    try {
-      opened = await launchUrl(
-        ApiConfig.privacyPolicyUri,
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (_) {
-      opened = false;
-    }
+    final opened = await openPrivacyPolicy();
 
     if (!mounted || opened) return;
     final l10n = AppLocalizations.of(context);
@@ -166,17 +150,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           base: const EdgeInsets.symmetric(vertical: 8),
         ),
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: _LoginCard(onTap: () => _showComingSoon(context)),
-          ),
           _SectionLabel(text: l10n.settingsSectionData),
-          _SettingRow(
-            icon: Icons.cloud_outlined,
-            title: l10n.settingsRemoteStorage,
-            trailingText: l10n.settingsRemoteStorageValue,
-            onTap: () => _showComingSoon(context),
-          ),
           _SettingRow(
             icon: Icons.sync,
             title: l10n.settingsSyncNow,
@@ -246,73 +220,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _LoginCard extends StatelessWidget {
-  const _LoginCard({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            border: Border.all(color: colorScheme.outlineVariant),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHighest,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.person_outline,
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.settingsLoginTitle,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.settingsLoginSubtitle,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
-            ],
-          ),
-        ),
       ),
     );
   }

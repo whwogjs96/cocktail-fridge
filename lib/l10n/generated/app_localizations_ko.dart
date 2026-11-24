@@ -349,19 +349,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTitle => '설정';
 
   @override
-  String get settingsLoginTitle => '로그인하고 백업하기';
-
-  @override
-  String get settingsLoginSubtitle => '내 술장·좋아요를 기기 간 동기화해요';
-
-  @override
   String get settingsSectionData => '데이터';
-
-  @override
-  String get settingsRemoteStorage => '원격 저장';
-
-  @override
-  String get settingsRemoteStorageValue => '로그인 필요';
 
   @override
   String get settingsSyncStatus => '동기화 상태';
@@ -419,9 +407,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsVersion => '버전 정보';
-
-  @override
-  String get settingsComingSoon => '준비 중인 기능이에요';
 
   @override
   String get settingsSyncNow => '서버 데이터 동기화';
@@ -511,6 +496,33 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get contactFailed => '문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get privacyConsentTitle => '개인정보 처리 동의';
+
+  @override
+  String get privacyCollectionSummary =>
+      '작성 내용, 임의 기기 ID, 플랫폼, 앱 버전과 선택 입력한 이메일을 접수 처리와 반복 전송 방지를 위해 수집하며 1년간 보관합니다.';
+
+  @override
+  String get privacyCollectionConsent => '개인정보 수집·이용에 동의합니다 (필수)';
+
+  @override
+  String get privacyTransferSummary =>
+      '위 정보는 전송 시 HTTPS로 Cloudflare, Inc.에 이전되어 미국·싱가포르·일본 등 국외 서버에서 접수 처리와 보관을 위해 1년간 처리됩니다.';
+
+  @override
+  String get privacyTransferConsent => '개인정보 국외 이전에 동의합니다 (필수)';
+
+  @override
+  String get privacyConsentRefusalNote =>
+      '동의를 거부할 수 있으나 문의·훈수는 전송할 수 없습니다. 앱의 다른 기능은 그대로 이용할 수 있습니다.';
+
+  @override
+  String get privacyPolicyOpen => '개인정보처리방침 보기';
+
+  @override
+  String get privacyConsentRequired => '전송하려면 개인정보 수집·이용과 국외 이전에 모두 동의해 주세요.';
 
   @override
   String get adviceTitle => '훈수두기';

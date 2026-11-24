@@ -13,8 +13,10 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   /// 지정한 상태 코드를 돌려주는 가짜 서버. 보낸 본문을 기록한다.
-  ({FeedbackApi api, List<String> bodies}) fakeApi(int status,
-      {String body = '{}'}) {
+  ({FeedbackApi api, List<String> bodies}) fakeApi(
+    int status, {
+    String body = '{}',
+  }) {
     final bodies = <String>[];
     return (
       api: FeedbackApi(
@@ -46,12 +48,29 @@ void main() {
   /// 애니메이션이라 pumpAndSettle 이 영원히 끝나지 않는다. 그래서 정해진
   /// 횟수만큼 펌프한다.
   Future<void> tapSend(WidgetTester tester) async {
-    await tester.tap(find.text('보내기'));
+    final button = find.text('보내기');
+    await tester.scrollUntilVisible(
+      button,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(button);
     // 전송 중에는 버튼이 로딩 스피너로 바뀐다. 스피너는 멈추지 않는
     // 애니메이션이라 pumpAndSettle 이 끝나지 않으므로 직접 시간을 흘린다.
     // 앱 버전 조회의 2초 대기를 넘길 만큼 충분히 펌프한다.
     for (var i = 0; i < 40; i += 1) {
       await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> acceptPrivacy(WidgetTester tester) async {
+    for (final key in const [
+      Key('privacy-collection-consent'),
+      Key('privacy-overseas-consent'),
+    ]) {
+      final tile = tester.widget<CheckboxListTile>(find.byKey(key));
+      tile.onChanged!(true);
+      await tester.pump();
     }
   }
 
@@ -70,6 +89,7 @@ void main() {
     await pumpScreen(tester, fake.api);
 
     await tester.enterText(find.byType(TextField).first, '레시피 더 늘려주세요');
+    await acceptPrivacy(tester);
     await tapSend(tester);
 
     expect(fake.bodies, hasLength(1));
@@ -82,6 +102,7 @@ void main() {
     await pumpScreen(tester, fake.api);
 
     await tester.enterText(find.byType(TextField).first, '안녕');
+    await acceptPrivacy(tester);
     await tapSend(tester);
 
     expect(find.text('오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.'), findsOneWidget);
@@ -93,6 +114,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField).first, '안녕');
     await tester.enterText(find.byType(TextField).last, 'broken');
+    await acceptPrivacy(tester);
     await tapSend(tester);
 
     expect(find.text('이메일 주소를 다시 확인해 주세요.'), findsOneWidget);
@@ -104,6 +126,7 @@ void main() {
     await pumpScreen(tester, fake.api);
 
     await tester.enterText(find.byType(TextField).first, '공들여 쓴 문의');
+    await acceptPrivacy(tester);
     await tapSend(tester);
 
     expect(find.text('문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'), findsOneWidget);
@@ -115,9 +138,26 @@ void main() {
     await pumpScreen(tester, fake.api);
 
     await tester.enterText(find.byType(TextField).first, '안녕');
+    await acceptPrivacy(tester);
     await tapSend(tester);
 
     expect(fake.bodies.single, contains('"deviceId"'));
     expect(fake.bodies.single, contains('"platform"'));
+  });
+
+  testWidgets('필수 동의를 하지 않으면 문의를 보내지 않는다', (tester) async {
+    final fake = fakeApi(201);
+    await pumpScreen(tester, fake.api);
+
+    await tester.enterText(find.byType(TextField).first, '안녕');
+    final tile = tester.widget<CheckboxListTile>(
+      find.byKey(const Key('privacy-collection-consent')),
+    );
+    tile.onChanged!(true);
+    await tester.pump();
+    await tapSend(tester);
+
+    expect(find.text('전송하려면 개인정보 수집·이용과 국외 이전에 모두 동의해 주세요.'), findsOneWidget);
+    expect(fake.bodies, isEmpty);
   });
 }
