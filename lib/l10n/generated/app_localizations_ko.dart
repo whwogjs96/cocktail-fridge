@@ -12,6 +12,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appName => '술장고';
 
   @override
+  String get bootstrapLoading => '술장고를 준비하고 있어요';
+
+  @override
+  String get bootstrapFailedTitle => '앱을 시작하지 못했어요';
+
+  @override
+  String get bootstrapFailedMessage =>
+      '잠시 후 다시 시도해 주세요. 계속 문제가 생기면 앱을 완전히 종료한 뒤 다시 열어주세요.';
+
+  @override
+  String get bootstrapRetry => '다시 시도';
+
+  @override
   String get tabRecipes => '레시피';
 
   @override
@@ -336,19 +349,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTitle => '설정';
 
   @override
-  String get settingsLoginTitle => '로그인하고 백업하기';
-
-  @override
-  String get settingsLoginSubtitle => '내 술장·좋아요를 기기 간 동기화해요';
-
-  @override
   String get settingsSectionData => '데이터';
-
-  @override
-  String get settingsRemoteStorage => '원격 저장';
-
-  @override
-  String get settingsRemoteStorageValue => '로그인 필요';
 
   @override
   String get settingsSyncStatus => '동기화 상태';
@@ -396,10 +397,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsContact => '문의하기';
 
   @override
-  String get settingsVersion => '버전 정보';
+  String get settingsAdvice => '훈수두기';
 
   @override
-  String get settingsComingSoon => '준비 중인 기능이에요';
+  String get settingsPrivacyPolicy => '개인정보처리방침';
+
+  @override
+  String get settingsPrivacyFailed => '개인정보처리방침을 열지 못했어요. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get settingsVersion => '버전 정보';
 
   @override
   String get settingsSyncNow => '서버 데이터 동기화';
@@ -491,47 +498,74 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contactFailed => '문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get settingsRecipeTip => '훈수두기';
+  String get privacyConsentTitle => '개인정보 처리 동의';
 
   @override
-  String get tipTitle => '훈수두기';
+  String get privacyCollectionSummary =>
+      '작성 내용, 임의 기기 ID, 플랫폼, 앱 버전과 선택 입력한 이메일을 접수 처리와 반복 전송 방지를 위해 수집하며 1년간 보관합니다.';
 
   @override
-  String get tipIntro => '레시피가 틀렸거나 보충할 내용이 있으면 알려주세요.';
+  String get privacyCollectionConsent => '개인정보 수집·이용에 동의합니다 (필수)';
 
   @override
-  String get tipRecipeLabel => '어떤 레시피인가요?';
+  String get privacyTransferSummary =>
+      '위 정보는 전송 시 HTTPS로 Cloudflare, Inc.에 이전되어 미국·싱가포르·일본 등 국외 서버에서 접수 처리와 보관을 위해 1년간 처리됩니다.';
 
   @override
-  String get tipRecipeNewRequest => '새 레시피 추가 요청';
+  String get privacyTransferConsent => '개인정보 국외 이전에 동의합니다 (필수)';
 
   @override
-  String get tipMessageLabel => '어떤 점을 고치면 좋을까요?';
+  String get privacyConsentRefusalNote =>
+      '동의를 거부할 수 있으나 문의·훈수는 전송할 수 없습니다. 앱의 다른 기능은 그대로 이용할 수 있습니다.';
 
   @override
-  String get tipMessageHint => '재료 양, 만드는 순서, 설명 등 무엇이든 좋아요.';
+  String get privacyPolicyOpen => '개인정보처리방침 보기';
 
   @override
-  String get tipCreditLabel => '이름 (선택)';
+  String get privacyConsentRequired => '전송하려면 개인정보 수집·이용과 국외 이전에 모두 동의해 주세요.';
 
   @override
-  String get tipCreditHint => '반영될 때 남길 이름';
+  String get adviceTitle => '훈수두기';
 
   @override
-  String get tipCreditNote => '적지 않으셔도 훈수는 보낼 수 있어요.';
+  String get adviceRecipeLabel => '어떤 칵테일에 대한 이야기인가요?';
 
   @override
-  String get tipSend => '보내기';
+  String get adviceRecipeSelect => '레시피를 선택해 주세요';
 
   @override
-  String get tipSent => '훈수를 보냈어요. 확인하고 반영할게요.';
+  String get adviceRecipeSearch => '레시피 이름 검색';
 
   @override
-  String get tipEmptyMessage => '훈수 내용을 적어주세요.';
+  String get adviceRecipeRequest => '레시피 추가 요청';
 
   @override
-  String get tipRateLimited => '오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.';
+  String get adviceMessageLabel => '어떤 이야기를 남길까요?';
 
   @override
-  String get tipFailed => '훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+  String get adviceProblemHint => '잘못된 재료나 용량, 만드는 법 등 고칠 내용을 알려주세요.';
+
+  @override
+  String get adviceRequestHint => '추가했으면 하는 칵테일과 알고 있는 레시피를 적어주세요.';
+
+  @override
+  String get adviceSend => '훈수 보내기';
+
+  @override
+  String get adviceSent => '훈수를 보냈어요. 확인하고 반영할게요.';
+
+  @override
+  String get adviceTargetRequired => '먼저 레시피를 선택해 주세요.';
+
+  @override
+  String get adviceEmptyMessage => '남길 내용을 적어주세요.';
+
+  @override
+  String get adviceRateLimited => '오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.';
+
+  @override
+  String get adviceFailed => '훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get adviceRecipesFailed => '레시피 목록을 불러오지 못했어요.';
 }

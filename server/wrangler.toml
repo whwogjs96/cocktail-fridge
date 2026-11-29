@@ -2,9 +2,20 @@ name = "cocktail-fridge-api"
 main = "src/index.ts"
 compatibility_date = "2024-12-18"
 
+# 매일 03:00 KST에 1년이 지난 문의·훈수를 삭제한다.
+[triggers]
+crons = ["0 18 * * *"]
+
 # Production D1 database (initial catalog is empty; version 0).
 [[d1_databases]]
 binding = "DB"
 database_name = "cocktail-fridge"
 database_id = "9d171005-c00a-4c22-9f5a-bc03acdd5a58"
 migrations_dir = "migrations"
+
+# 훈수는 문의와 다른 D1을 쓴다.
+[[d1_databases]]
+binding = "ADVICE_DB"
+database_name = "cocktail-fridge-advice"
+database_id = "3b50a448-358c-476f-8d2c-2a36676699bd"
+migrations_dir = "advice_migrations"

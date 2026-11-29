@@ -104,6 +104,30 @@ abstract class AppLocalizations {
   /// **'술장고'**
   String get appName;
 
+  /// No description provided for @bootstrapLoading.
+  ///
+  /// In ko, this message translates to:
+  /// **'술장고를 준비하고 있어요'**
+  String get bootstrapLoading;
+
+  /// No description provided for @bootstrapFailedTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'앱을 시작하지 못했어요'**
+  String get bootstrapFailedTitle;
+
+  /// No description provided for @bootstrapFailedMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'잠시 후 다시 시도해 주세요. 계속 문제가 생기면 앱을 완전히 종료한 뒤 다시 열어주세요.'**
+  String get bootstrapFailedMessage;
+
+  /// No description provided for @bootstrapRetry.
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 시도'**
+  String get bootstrapRetry;
+
   /// No description provided for @tabRecipes.
   ///
   /// In ko, this message translates to:
@@ -722,35 +746,11 @@ abstract class AppLocalizations {
   /// **'설정'**
   String get settingsTitle;
 
-  /// No description provided for @settingsLoginTitle.
-  ///
-  /// In ko, this message translates to:
-  /// **'로그인하고 백업하기'**
-  String get settingsLoginTitle;
-
-  /// No description provided for @settingsLoginSubtitle.
-  ///
-  /// In ko, this message translates to:
-  /// **'내 술장·좋아요를 기기 간 동기화해요'**
-  String get settingsLoginSubtitle;
-
   /// No description provided for @settingsSectionData.
   ///
   /// In ko, this message translates to:
   /// **'데이터'**
   String get settingsSectionData;
-
-  /// No description provided for @settingsRemoteStorage.
-  ///
-  /// In ko, this message translates to:
-  /// **'원격 저장'**
-  String get settingsRemoteStorage;
-
-  /// No description provided for @settingsRemoteStorageValue.
-  ///
-  /// In ko, this message translates to:
-  /// **'로그인 필요'**
-  String get settingsRemoteStorageValue;
 
   /// No description provided for @settingsSyncStatus.
   ///
@@ -842,17 +842,29 @@ abstract class AppLocalizations {
   /// **'문의하기'**
   String get settingsContact;
 
+  /// No description provided for @settingsAdvice.
+  ///
+  /// In ko, this message translates to:
+  /// **'훈수두기'**
+  String get settingsAdvice;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보처리방침'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsPrivacyFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보처리방침을 열지 못했어요. 잠시 후 다시 시도해 주세요.'**
+  String get settingsPrivacyFailed;
+
   /// No description provided for @settingsVersion.
   ///
   /// In ko, this message translates to:
   /// **'버전 정보'**
   String get settingsVersion;
-
-  /// No description provided for @settingsComingSoon.
-  ///
-  /// In ko, this message translates to:
-  /// **'준비 중인 기능이에요'**
-  String get settingsComingSoon;
 
   /// No description provided for @settingsSyncNow.
   ///
@@ -1028,95 +1040,143 @@ abstract class AppLocalizations {
   /// **'문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'**
   String get contactFailed;
 
-  /// No description provided for @settingsRecipeTip.
+  /// No description provided for @privacyConsentTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보 처리 동의'**
+  String get privacyConsentTitle;
+
+  /// No description provided for @privacyCollectionSummary.
+  ///
+  /// In ko, this message translates to:
+  /// **'작성 내용, 임의 기기 ID, 플랫폼, 앱 버전과 선택 입력한 이메일을 접수 처리와 반복 전송 방지를 위해 수집하며 1년간 보관합니다.'**
+  String get privacyCollectionSummary;
+
+  /// No description provided for @privacyCollectionConsent.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보 수집·이용에 동의합니다 (필수)'**
+  String get privacyCollectionConsent;
+
+  /// No description provided for @privacyTransferSummary.
+  ///
+  /// In ko, this message translates to:
+  /// **'위 정보는 전송 시 HTTPS로 Cloudflare, Inc.에 이전되어 미국·싱가포르·일본 등 국외 서버에서 접수 처리와 보관을 위해 1년간 처리됩니다.'**
+  String get privacyTransferSummary;
+
+  /// No description provided for @privacyTransferConsent.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보 국외 이전에 동의합니다 (필수)'**
+  String get privacyTransferConsent;
+
+  /// No description provided for @privacyConsentRefusalNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'동의를 거부할 수 있으나 문의·훈수는 전송할 수 없습니다. 앱의 다른 기능은 그대로 이용할 수 있습니다.'**
+  String get privacyConsentRefusalNote;
+
+  /// No description provided for @privacyPolicyOpen.
+  ///
+  /// In ko, this message translates to:
+  /// **'개인정보처리방침 보기'**
+  String get privacyPolicyOpen;
+
+  /// No description provided for @privacyConsentRequired.
+  ///
+  /// In ko, this message translates to:
+  /// **'전송하려면 개인정보 수집·이용과 국외 이전에 모두 동의해 주세요.'**
+  String get privacyConsentRequired;
+
+  /// No description provided for @adviceTitle.
   ///
   /// In ko, this message translates to:
   /// **'훈수두기'**
-  String get settingsRecipeTip;
+  String get adviceTitle;
 
-  /// No description provided for @tipTitle.
+  /// No description provided for @adviceRecipeLabel.
   ///
   /// In ko, this message translates to:
-  /// **'훈수두기'**
-  String get tipTitle;
+  /// **'어떤 칵테일에 대한 이야기인가요?'**
+  String get adviceRecipeLabel;
 
-  /// No description provided for @tipIntro.
+  /// No description provided for @adviceRecipeSelect.
   ///
   /// In ko, this message translates to:
-  /// **'레시피가 틀렸거나 보충할 내용이 있으면 알려주세요.'**
-  String get tipIntro;
+  /// **'레시피를 선택해 주세요'**
+  String get adviceRecipeSelect;
 
-  /// No description provided for @tipRecipeLabel.
+  /// No description provided for @adviceRecipeSearch.
   ///
   /// In ko, this message translates to:
-  /// **'어떤 레시피인가요?'**
-  String get tipRecipeLabel;
+  /// **'레시피 이름 검색'**
+  String get adviceRecipeSearch;
 
-  /// No description provided for @tipRecipeNewRequest.
+  /// No description provided for @adviceRecipeRequest.
   ///
   /// In ko, this message translates to:
-  /// **'새 레시피 추가 요청'**
-  String get tipRecipeNewRequest;
+  /// **'레시피 추가 요청'**
+  String get adviceRecipeRequest;
 
-  /// No description provided for @tipMessageLabel.
+  /// No description provided for @adviceMessageLabel.
   ///
   /// In ko, this message translates to:
-  /// **'어떤 점을 고치면 좋을까요?'**
-  String get tipMessageLabel;
+  /// **'어떤 이야기를 남길까요?'**
+  String get adviceMessageLabel;
 
-  /// No description provided for @tipMessageHint.
+  /// No description provided for @adviceProblemHint.
   ///
   /// In ko, this message translates to:
-  /// **'재료 양, 만드는 순서, 설명 등 무엇이든 좋아요.'**
-  String get tipMessageHint;
+  /// **'잘못된 재료나 용량, 만드는 법 등 고칠 내용을 알려주세요.'**
+  String get adviceProblemHint;
 
-  /// No description provided for @tipCreditLabel.
+  /// No description provided for @adviceRequestHint.
   ///
   /// In ko, this message translates to:
-  /// **'이름 (선택)'**
-  String get tipCreditLabel;
+  /// **'추가했으면 하는 칵테일과 알고 있는 레시피를 적어주세요.'**
+  String get adviceRequestHint;
 
-  /// No description provided for @tipCreditHint.
+  /// No description provided for @adviceSend.
   ///
   /// In ko, this message translates to:
-  /// **'반영될 때 남길 이름'**
-  String get tipCreditHint;
+  /// **'훈수 보내기'**
+  String get adviceSend;
 
-  /// No description provided for @tipCreditNote.
-  ///
-  /// In ko, this message translates to:
-  /// **'적지 않으셔도 훈수는 보낼 수 있어요.'**
-  String get tipCreditNote;
-
-  /// No description provided for @tipSend.
-  ///
-  /// In ko, this message translates to:
-  /// **'보내기'**
-  String get tipSend;
-
-  /// No description provided for @tipSent.
+  /// No description provided for @adviceSent.
   ///
   /// In ko, this message translates to:
   /// **'훈수를 보냈어요. 확인하고 반영할게요.'**
-  String get tipSent;
+  String get adviceSent;
 
-  /// No description provided for @tipEmptyMessage.
+  /// No description provided for @adviceTargetRequired.
   ///
   /// In ko, this message translates to:
-  /// **'훈수 내용을 적어주세요.'**
-  String get tipEmptyMessage;
+  /// **'먼저 레시피를 선택해 주세요.'**
+  String get adviceTargetRequired;
 
-  /// No description provided for @tipRateLimited.
+  /// No description provided for @adviceEmptyMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'남길 내용을 적어주세요.'**
+  String get adviceEmptyMessage;
+
+  /// No description provided for @adviceRateLimited.
   ///
   /// In ko, this message translates to:
   /// **'오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.'**
-  String get tipRateLimited;
+  String get adviceRateLimited;
 
-  /// No description provided for @tipFailed.
+  /// No description provided for @adviceFailed.
   ///
   /// In ko, this message translates to:
   /// **'훈수를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'**
-  String get tipFailed;
+  String get adviceFailed;
+
+  /// No description provided for @adviceRecipesFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'레시피 목록을 불러오지 못했어요.'**
+  String get adviceRecipesFailed;
 }
 
 class _AppLocalizationsDelegate

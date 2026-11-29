@@ -1,27 +1,33 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
+import {
+  type AdviceInput,
+  countRecentAdviceForDevice,
+  deleteExpiredAdvice,
+  insertAdvice,
+  isOverAdviceDailyLimit,
+  listAdvice,
+  validateAdvice,
+} from './advice';
+import { renderAdvicePage } from './advice_page';
 import { buildCatalog, readDataVersion } from './catalog';
 import { verifyAccess } from './access';
 import {
   type FeedbackInput,
   countRecentForDevice,
+  deleteExpiredFeedback,
   insertFeedback,
   isOverDailyLimit,
   listFeedback,
   validateFeedback,
 } from './feedback';
-import { renderFeedbackPage, renderRecipeTipsPage } from './feedback_page';
-import {
-  type RecipeTipInput,
-  countRecentTipsForDevice,
-  insertRecipeTip,
-  isOverTipDailyLimit,
-  listRecipeTips,
-  validateRecipeTip,
-} from './recipe_tips';
+import { renderFeedbackPage } from './feedback_page';
+import { renderPrivacyPolicyPage } from './privacy_page';
 
 export interface Env {
   DB: D1Database;
+  /// 문의 DB와 물리적으로 분리한 레시피 훈수 전용 D1.
+  ADVICE_DB?: D1Database;
   /// Cloudflare Access 팀 도메인. 예: https://<팀이름>.cloudflareaccess.com
   TEAM_DOMAIN?: string;
   /// Access 애플리케이션의 AUD 태그.
@@ -33,6 +39,13 @@ const app = new Hono<{ Bindings: Env }>();
 app.use('*', cors());
 
 app.get('/', (c) => c.json({ ok: true, service: 'cocktail-fridge-api' }));
+
+app.get('/privacy', (c) => c.html(renderPrivacyPolicyPage(), 200, {
+  'cache-control': 'public, max-age=3600',
+  'content-language': 'ko',
+  'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'x-content-type-options': 'nosniff',
+}));
 
 /// Lightweight poll: the app calls this on every launch and only pulls the full
 /// catalog when the returned version is higher than what it has stored locally.
@@ -73,9 +86,13 @@ app.post('/feedback', async (c) => {
   return c.json({ ok: true }, 201);
 });
 
-/// 레시피 훈수를 저장한다. 문의와 같은 방식으로 막되 한도는 따로 센다.
-/// 레시피를 고치자는 이야기는 문의보다 자주 나올 수 있다.
-app.post('/recipe-tips', async (c) => {
+/// 레시피 수정 의견과 추가 요청은 문의와 분리된 D1에 저장한다.
+app.post('/advice', async (c) => {
+  const db = c.env.ADVICE_DB;
+  if (db === undefined) {
+    return c.json({ error: 'advice_unavailable' }, 503);
+  }
+
   let body: unknown;
   try {
     body = await c.req.json();
@@ -83,17 +100,17 @@ app.post('/recipe-tips', async (c) => {
     return c.json({ error: 'invalid_json' }, 400);
   }
 
-  const result = validateRecipeTip((body ?? {}) as RecipeTipInput);
+  const result = validateAdvice((body ?? {}) as AdviceInput);
   if (!result.ok) {
     return c.json({ error: result.error }, 400);
   }
 
-  const recent = await countRecentTipsForDevice(c.env.DB, result.value.deviceId);
-  if (isOverTipDailyLimit(recent)) {
+  const recent = await countRecentAdviceForDevice(db, result.value.deviceId);
+  if (isOverAdviceDailyLimit(recent)) {
     return c.json({ error: 'rate_limited' }, 429);
   }
 
-  await insertRecipeTip(c.env.DB, result.value);
+  await insertAdvice(db, result.value);
   return c.json({ ok: true }, 201);
 });
 
@@ -125,26 +142,36 @@ app.get('/admin/feedback', async (c) => {
   });
 });
 
-/// 관리자 훈수함. 문의함과 같은 방식으로 Access 뒤에 둔다.
-app.get('/admin/tips', async (c) => {
+app.get('/admin/advice', async (c) => {
   const access = await verifyAccess(
     c.req.header('cf-access-jwt-assertion'),
     { teamDomain: c.env.TEAM_DOMAIN, policyAud: c.env.POLICY_AUD },
   );
-  if (!access.ok) {
-    return c.text('Not found', 404);
-  }
+  if (!access.ok) return c.text('Not found', 404);
 
-  const rows = await listRecipeTips(c.env.DB);
+  const db = c.env.ADVICE_DB;
+  if (db === undefined) return c.text('Not found', 404);
+  const rows = await listAdvice(db);
 
   if (c.req.query('format') === 'json') {
     return c.json({ items: rows });
   }
 
-  return c.html(renderRecipeTipsPage(rows), 200, {
+  return c.html(renderAdvicePage(rows), 200, {
     'cache-control': 'no-store, private',
     'x-robots-tag': 'noindex, nofollow',
   });
 });
 
-export default app;
+const handler: ExportedHandler<Env> = {
+  fetch: app.fetch,
+  scheduled: (_controller, env, ctx) => {
+    const jobs: Promise<void>[] = [deleteExpiredFeedback(env.DB)];
+    if (env.ADVICE_DB !== undefined) {
+      jobs.push(deleteExpiredAdvice(env.ADVICE_DB));
+    }
+    ctx.waitUntil(Promise.all(jobs).then(() => undefined));
+  },
+};
+
+export default handler;

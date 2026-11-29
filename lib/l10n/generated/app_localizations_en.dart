@@ -12,6 +12,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Suljanggo';
 
   @override
+  String get bootstrapLoading => 'Getting Suljanggo ready';
+
+  @override
+  String get bootstrapFailedTitle => 'Couldn\'t start the app';
+
+  @override
+  String get bootstrapFailedMessage =>
+      'Please try again shortly. If the problem continues, close the app completely and open it again.';
+
+  @override
+  String get bootstrapRetry => 'Try again';
+
+  @override
   String get tabRecipes => 'Recipes';
 
   @override
@@ -355,20 +368,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get settingsLoginTitle => 'Sign in and back up';
-
-  @override
-  String get settingsLoginSubtitle =>
-      'Sync your bar and favorites across devices';
-
-  @override
   String get settingsSectionData => 'Data';
-
-  @override
-  String get settingsRemoteStorage => 'Remote storage';
-
-  @override
-  String get settingsRemoteStorageValue => 'Sign-in required';
 
   @override
   String get settingsSyncStatus => 'Sync status';
@@ -416,10 +416,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsContact => 'Contact us';
 
   @override
-  String get settingsVersion => 'Version';
+  String get settingsAdvice => 'Recipe feedback';
 
   @override
-  String get settingsComingSoon => 'Coming soon';
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsPrivacyFailed =>
+      'Couldn\'t open the privacy policy. Please try again shortly.';
+
+  @override
+  String get settingsVersion => 'Version';
 
   @override
   String get settingsSyncNow => 'Sync server data';
@@ -515,48 +522,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactFailed => 'Couldn\'t send. Please try again shortly.';
 
   @override
-  String get settingsRecipeTip => 'Suggest a fix';
+  String get privacyConsentTitle => 'Privacy consent';
 
   @override
-  String get tipTitle => 'Suggest a fix';
+  String get privacyCollectionSummary =>
+      'We collect your message, a random device ID, platform, app version, and optional email to process your submission and prevent repeated sending. We retain it for one year.';
 
   @override
-  String get tipIntro => 'Tell us if a recipe is wrong or needs more detail.';
+  String get privacyCollectionConsent =>
+      'I agree to the collection and use of my data (Required)';
 
   @override
-  String get tipRecipeLabel => 'Which recipe?';
+  String get privacyTransferSummary =>
+      'When you send, this data is transferred over HTTPS to Cloudflare, Inc. and processed for submission handling and storage for one year on servers outside your country, including the United States, Singapore, and Japan.';
 
   @override
-  String get tipRecipeNewRequest => 'Request a new recipe';
+  String get privacyTransferConsent =>
+      'I agree to the overseas transfer of my data (Required)';
 
   @override
-  String get tipMessageLabel => 'What should change?';
+  String get privacyConsentRefusalNote =>
+      'You may decline, but you won\'t be able to send the submission. All other app features remain available.';
 
   @override
-  String get tipMessageHint => 'Amounts, steps, description — anything.';
+  String get privacyPolicyOpen => 'View privacy policy';
 
   @override
-  String get tipCreditLabel => 'Name (optional)';
+  String get privacyConsentRequired =>
+      'Agree to both data collection and overseas transfer before sending.';
 
   @override
-  String get tipCreditHint => 'Name to credit if we use it';
+  String get adviceTitle => 'Recipe feedback';
 
   @override
-  String get tipCreditNote => 'You can send without it.';
+  String get adviceRecipeLabel => 'Which cocktail is this about?';
 
   @override
-  String get tipSend => 'Send';
+  String get adviceRecipeSelect => 'Select a recipe';
 
   @override
-  String get tipSent => 'Thanks — we\'ll take a look.';
+  String get adviceRecipeSearch => 'Search recipes';
 
   @override
-  String get tipEmptyMessage => 'Please write your suggestion.';
+  String get adviceRecipeRequest => 'Request a new recipe';
 
   @override
-  String get tipRateLimited =>
+  String get adviceMessageLabel => 'What would you like to tell us?';
+
+  @override
+  String get adviceProblemHint =>
+      'Tell us about incorrect ingredients, amounts, or steps.';
+
+  @override
+  String get adviceRequestHint =>
+      'Name the cocktail you\'d like added and share the recipe if you know it.';
+
+  @override
+  String get adviceSend => 'Send feedback';
+
+  @override
+  String get adviceSent => 'Thanks. We\'ll review your recipe feedback.';
+
+  @override
+  String get adviceTargetRequired => 'Select a recipe first.';
+
+  @override
+  String get adviceEmptyMessage => 'Please write your feedback.';
+
+  @override
+  String get adviceRateLimited =>
       'You\'ve reached today\'s limit. Please try again tomorrow.';
 
   @override
-  String get tipFailed => 'Couldn\'t send. Please try again shortly.';
+  String get adviceFailed =>
+      'Couldn\'t send your recipe feedback. Please try again shortly.';
+
+  @override
+  String get adviceRecipesFailed => 'Couldn\'t load the recipe list.';
 }

@@ -8,6 +8,8 @@
     "deploy": "wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply cocktail-fridge --local",
     "db:migrate:remote": "wrangler d1 migrations apply cocktail-fridge --remote",
+    "db:advice:migrate:local": "wrangler d1 migrations apply cocktail-fridge-advice --local",
+    "db:advice:migrate:remote": "wrangler d1 migrations apply cocktail-fridge-advice --remote",
     "db:seed:local": "wrangler d1 execute cocktail-fridge --local --file=./seed/seed.sql",
     "db:seed:remote": "wrangler d1 execute cocktail-fridge --remote --file=./seed/seed.sql",
     "test": "tsx --test test/*.test.mjs"

@@ -8,6 +8,7 @@ import '../../../core/feedback/device_id.dart';
 import '../../../core/feedback/feedback_api.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
+import '../../../shared/widgets/privacy_consent_section.dart';
 
 /// 문의를 적어 보내는 화면.
 ///
@@ -28,6 +29,8 @@ class _ContactScreenState extends State<ContactScreen> {
   late final FeedbackApi _api = widget.api ?? FeedbackApi();
 
   bool _sending = false;
+  bool _collectionAccepted = false;
+  bool _overseasTransferAccepted = false;
 
   @override
   void dispose() {
@@ -70,6 +73,13 @@ class _ContactScreenState extends State<ContactScreen> {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(l10n.contactEmptyMessage)));
+      return;
+    }
+
+    if (!_collectionAccepted || !_overseasTransferAccepted) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.privacyConsentRequired)));
       return;
     }
 
@@ -156,6 +166,16 @@ class _ContactScreenState extends State<ContactScreen> {
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
+            ),
+            const SizedBox(height: 16),
+            PrivacyConsentSection(
+              collectionAccepted: _collectionAccepted,
+              overseasTransferAccepted: _overseasTransferAccepted,
+              enabled: !_sending,
+              onCollectionChanged: (value) =>
+                  setState(() => _collectionAccepted = value),
+              onOverseasTransferChanged: (value) =>
+                  setState(() => _overseasTransferAccepted = value),
             ),
             const SizedBox(height: 24),
             FilledButton(
