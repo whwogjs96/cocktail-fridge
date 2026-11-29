@@ -1,3 +1,5 @@
+import 'package:cocktail_fridge/core/submissions/submission_service.dart';
+import 'package:flutter/services.dart';
 import 'package:cocktail_fridge/core/feedback/feedback_api.dart';
 import 'package:cocktail_fridge/features/my_bar/screens/contact_screen.dart';
 import 'package:cocktail_fridge/l10n/generated/app_localizations.dart';
@@ -30,13 +32,17 @@ void main() {
     );
   }
 
-  Future<void> pumpScreen(WidgetTester tester, FeedbackApi api) async {
+  Future<void> pumpScreen(
+    WidgetTester tester,
+    FeedbackApi api, {
+    SubmissionService? submissionService,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('ko'),
-        home: ContactScreen(api: api),
+        home: ContactScreen(api: api, submissionService: submissionService),
       ),
     );
     await tester.pumpAndSettle();
@@ -57,7 +63,7 @@ void main() {
     await tester.tap(button);
     // 전송 중에는 버튼이 로딩 스피너로 바뀐다. 스피너는 멈추지 않는
     // 애니메이션이라 pumpAndSettle 이 끝나지 않으므로 직접 시간을 흘린다.
-    // 앱 버전 조회의 2초 대기를 넘길 만큼 충분히 펌프한다.
+    // 앱 버전 조회의 3초 대기를 넘길 만큼 충분히 펌프한다.
     for (var i = 0; i < 40; i += 1) {
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -159,5 +165,37 @@ void main() {
 
     expect(find.text('전송하려면 개인정보 수집·이용과 국외 이전에 모두 동의해 주세요.'), findsOneWidget);
     expect(fake.bodies, isEmpty);
+  });
+
+  testWidgets('기기 ID 조회 실패 후 내용을 유지하고 다시 보낼 수 있다', (tester) async {
+    final fake = fakeApi(500);
+    var reads = 0;
+    await pumpScreen(
+      tester,
+      fake.api,
+      submissionService: SubmissionService(
+        readDeviceId: () async {
+          if (reads++ == 0) {
+            throw PlatformException(code: 'storage_unavailable');
+          }
+          return 'device';
+        },
+        readAppVersion: () async => '1.0',
+      ),
+    );
+    await tester.enterText(find.byType(TextField).first, '작성한 내용');
+    await acceptPrivacy(tester);
+    await tapSend(tester);
+    expect(fake.bodies, isEmpty);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    final button = tester.widget<FilledButton>(find.byType(FilledButton));
+    expect(button.onPressed, isNotNull);
+    final fields = tester.widgetList<TextField>(find.byType(TextField));
+    expect(fields.first.controller!.text, '작성한 내용');
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await tapSend(tester);
+    expect(fake.bodies, hasLength(1));
   });
 }

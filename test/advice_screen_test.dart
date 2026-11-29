@@ -1,3 +1,5 @@
+import 'package:cocktail_fridge/core/submissions/submission_service.dart';
+import 'package:flutter/services.dart';
 import 'dart:convert';
 
 import 'package:cocktail_fridge/core/advice/advice_api.dart';
@@ -28,14 +30,22 @@ void main() {
     );
   }
 
-  Future<void> pumpScreen(WidgetTester tester, AdviceApi api) async {
+  Future<void> pumpScreen(
+    WidgetTester tester,
+    AdviceApi api, {
+    SubmissionService? submissionService,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('ko'),
-          home: AdviceScreen(api: api, recipes: seedRecipes.take(3).toList()),
+          home: AdviceScreen(
+            api: api,
+            submissionService: submissionService,
+            recipes: seedRecipes.take(3).toList(),
+          ),
         ),
       ),
     );
@@ -156,5 +166,38 @@ void main() {
 
     expect(find.text('전송하려면 개인정보 수집·이용과 국외 이전에 모두 동의해 주세요.'), findsOneWidget);
     expect(fake.bodies, isEmpty);
+  });
+
+  testWidgets('기기 ID 조회 실패 후 내용을 유지하고 다시 보낼 수 있다', (tester) async {
+    final fake = fakeApi(500);
+    var reads = 0;
+    await pumpScreen(
+      tester,
+      fake.api,
+      submissionService: SubmissionService(
+        readDeviceId: () async {
+          if (reads++ == 0) {
+            throw PlatformException(code: 'storage_unavailable');
+          }
+          return 'device';
+        },
+        readAppVersion: () async => '1.0',
+      ),
+    );
+    await selectTarget(tester, '위스키 하이볼');
+    await tester.enterText(find.byType(TextField).first, '작성한 내용');
+    await acceptPrivacy(tester);
+    await tapSend(tester);
+    expect(fake.bodies, isEmpty);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    final button = tester.widget<FilledButton>(find.byType(FilledButton));
+    expect(button.onPressed, isNotNull);
+    final fields = tester.widgetList<TextField>(find.byType(TextField));
+    expect(fields.first.controller!.text, '작성한 내용');
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await tapSend(tester);
+    expect(fake.bodies, hasLength(1));
   });
 }

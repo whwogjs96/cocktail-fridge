@@ -1,12 +1,8 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../core/advice/advice_api.dart';
-import '../../../core/feedback/device_id.dart';
+import '../../../core/submissions/submission_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
 import '../../../shared/widgets/privacy_consent_section.dart';
@@ -14,9 +10,15 @@ import '../../recipes/models/recipe.dart';
 import '../../recipes/providers/recipe_providers.dart';
 
 class AdviceScreen extends ConsumerStatefulWidget {
-  const AdviceScreen({super.key, this.api, this.recipes});
+  const AdviceScreen({
+    super.key,
+    this.api,
+    this.recipes,
+    this.submissionService,
+  });
 
   final AdviceApi? api;
+  final SubmissionService? submissionService;
 
   /// 테스트에서 저장소 없이 목록을 넣기 위한 통로.
   final List<Recipe>? recipes;
@@ -30,6 +32,8 @@ class _AdviceScreenState extends ConsumerState<AdviceScreen> {
   final _emailController = TextEditingController();
   final _messageFocusNode = FocusNode();
   late final AdviceApi _api = widget.api ?? AdviceApi();
+  late final SubmissionService _submissionService =
+      widget.submissionService ?? SubmissionService();
 
   _AdviceTarget? _target;
   bool _sending = false;
@@ -43,25 +47,6 @@ class _AdviceScreenState extends ConsumerState<AdviceScreen> {
     _messageFocusNode.dispose();
     if (widget.api == null) _api.close();
     super.dispose();
-  }
-
-  String _platformName() {
-    if (kIsWeb) return 'web';
-    if (Platform.isAndroid) return 'android';
-    if (Platform.isIOS) return 'ios';
-    if (Platform.isMacOS) return 'macos';
-    return 'other';
-  }
-
-  Future<String?> _readAppVersion() async {
-    try {
-      final info = await PackageInfo.fromPlatform().timeout(
-        const Duration(seconds: 2),
-      );
-      return info.version;
-    } catch (_) {
-      return null;
-    }
   }
 
   Future<void> _pickTarget(List<Recipe> recipes) async {
@@ -107,16 +92,20 @@ class _AdviceScreenState extends ConsumerState<AdviceScreen> {
       return;
     }
 
+    final email = _emailController.text.trim();
     setState(() => _sending = true);
-    final result = await _api.send(
-      isRecipeRequest: target.isRecipeRequest,
-      recipeId: target.recipeId,
-      recipeName: target.name,
-      message: message,
-      email: _emailController.text.trim(),
-      deviceId: await loadOrCreateDeviceId(),
-      appVersion: await _readAppVersion(),
-      platform: _platformName(),
+    final result = await _submissionService.send(
+      failureResult: AdviceSendResult.failed,
+      submit: (metadata) => _api.send(
+        isRecipeRequest: target.isRecipeRequest,
+        recipeId: target.recipeId,
+        recipeName: target.name,
+        message: message,
+        email: email,
+        deviceId: metadata.deviceId,
+        appVersion: metadata.appVersion,
+        platform: metadata.platform,
+      ),
     );
 
     if (!mounted) return;

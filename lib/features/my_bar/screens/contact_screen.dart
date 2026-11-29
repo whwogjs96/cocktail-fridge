@@ -1,11 +1,7 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../../core/feedback/device_id.dart';
 import '../../../core/feedback/feedback_api.dart';
+import '../../../core/submissions/submission_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
 import '../../../shared/widgets/privacy_consent_section.dart';
@@ -14,10 +10,11 @@ import '../../../shared/widgets/privacy_consent_section.dart';
 ///
 /// 로그인 없이 쓰므로 이메일은 선택이다. 답장이 필요한 사람만 적게 한다.
 class ContactScreen extends StatefulWidget {
-  const ContactScreen({super.key, this.api});
+  const ContactScreen({super.key, this.api, this.submissionService});
 
   /// 테스트에서 가짜 API를 넣기 위한 통로.
   final FeedbackApi? api;
+  final SubmissionService? submissionService;
 
   @override
   State<ContactScreen> createState() => _ContactScreenState();
@@ -27,6 +24,8 @@ class _ContactScreenState extends State<ContactScreen> {
   final _messageController = TextEditingController();
   final _emailController = TextEditingController();
   late final FeedbackApi _api = widget.api ?? FeedbackApi();
+  late final SubmissionService _submissionService =
+      widget.submissionService ?? SubmissionService();
 
   bool _sending = false;
   bool _collectionAccepted = false;
@@ -39,26 +38,6 @@ class _ContactScreenState extends State<ContactScreen> {
     // 화면이 직접 만든 클라이언트만 닫는다. 바깥에서 받은 것은 그쪽 몫이다.
     if (widget.api == null) _api.close();
     super.dispose();
-  }
-
-  String _platformName() {
-    if (kIsWeb) return 'web';
-    if (Platform.isAndroid) return 'android';
-    if (Platform.isIOS) return 'ios';
-    if (Platform.isMacOS) return 'macos';
-    return 'other';
-  }
-
-  /// 앱 버전을 읽는다. 실패하거나 느리면 null 을 돌려준다.
-  Future<String?> _readAppVersion() async {
-    try {
-      final info = await PackageInfo.fromPlatform().timeout(
-        const Duration(seconds: 2),
-      );
-      return info.version;
-    } catch (_) {
-      return null;
-    }
   }
 
   Future<void> _send() async {
@@ -83,18 +62,18 @@ class _ContactScreenState extends State<ContactScreen> {
       return;
     }
 
+    final email = _emailController.text.trim();
     setState(() => _sending = true);
 
-    // 앱 버전은 있으면 좋은 참고 정보일 뿐이다. 이걸 읽다가 막히면 문의
-    // 자체가 나가지 못하므로, 짧게 기다려보고 안 되면 그냥 비워서 보낸다.
-    final appVersion = await _readAppVersion();
-
-    final result = await _api.send(
-      message: message,
-      email: _emailController.text.trim(),
-      deviceId: await loadOrCreateDeviceId(),
-      appVersion: appVersion,
-      platform: _platformName(),
+    final result = await _submissionService.send(
+      failureResult: FeedbackSendResult.failed,
+      submit: (metadata) => _api.send(
+        message: message,
+        email: email,
+        deviceId: metadata.deviceId,
+        appVersion: metadata.appVersion,
+        platform: metadata.platform,
+      ),
     );
 
     if (!mounted) return;
