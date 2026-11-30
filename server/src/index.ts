@@ -36,6 +36,13 @@ export interface Env {
 
 const app = new Hono<{ Bindings: Env }>();
 
+// HTML·JSON·인증 실패를 포함해 관리자 응답이 캐시에 남지 않게 한다.
+app.use('/admin/*', async (c, next) => {
+  c.header('cache-control', 'no-store, private');
+  c.header('x-robots-tag', 'noindex, nofollow');
+  await next();
+});
+
 app.use('*', cors());
 
 app.get('/', (c) => c.json({ ok: true, service: 'cocktail-fridge-api' }));
@@ -135,11 +142,7 @@ app.get('/admin/feedback', async (c) => {
     return c.json({ items: rows });
   }
 
-  return c.html(renderFeedbackPage(rows), 200, {
-    // 문의 내용이 중간 캐시나 검색엔진에 남지 않게 한다.
-    'cache-control': 'no-store, private',
-    'x-robots-tag': 'noindex, nofollow',
-  });
+  return c.html(renderFeedbackPage(rows));
 });
 
 app.get('/admin/advice', async (c) => {
@@ -157,10 +160,7 @@ app.get('/admin/advice', async (c) => {
     return c.json({ items: rows });
   }
 
-  return c.html(renderAdvicePage(rows), 200, {
-    'cache-control': 'no-store, private',
-    'x-robots-tag': 'noindex, nofollow',
-  });
+  return c.html(renderAdvicePage(rows));
 });
 
 const handler: ExportedHandler<Env> = {
