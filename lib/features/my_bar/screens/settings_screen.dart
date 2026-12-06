@@ -76,17 +76,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final selected = await showModalBottomSheet<AppLanguage>(
       context: context,
       builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final language in AppLanguage.values)
-              RadioListTile<AppLanguage>(
-                value: language,
-                groupValue: current,
-                title: Text(_languageLabel(l10n, language)),
-                onChanged: (value) => Navigator.of(context).pop(value),
-              ),
-          ],
+        child: RadioGroup<AppLanguage>(
+          groupValue: current,
+          onChanged: (value) => Navigator.of(context).pop(value),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final language in AppLanguage.values)
+                RadioListTile<AppLanguage>(
+                  value: language,
+                  title: Text(_languageLabel(l10n, language)),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -112,17 +114,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final selected = await showModalBottomSheet<AppThemeSetting>(
       context: context,
       builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final setting in AppThemeSetting.values)
-              RadioListTile<AppThemeSetting>(
-                value: setting,
-                groupValue: current,
-                title: Text(_themeLabel(l10n, setting)),
-                onChanged: (value) => Navigator.of(context).pop(value),
-              ),
-          ],
+        child: RadioGroup<AppThemeSetting>(
+          groupValue: current,
+          onChanged: (value) => Navigator.of(context).pop(value),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final setting in AppThemeSetting.values)
+                RadioListTile<AppThemeSetting>(
+                  value: setting,
+                  title: Text(_themeLabel(l10n, setting)),
+                ),
+            ],
+          ),
         ),
       ),
     );

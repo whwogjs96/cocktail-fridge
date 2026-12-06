@@ -1,0 +1,5 @@
+The first release of Suljanggo.
+
+- Save spirits and mixers in My Bar.
+- Find cocktails you can make now or with only a few more ingredients.
+- View recipe details, save favorites, and explore recipes by bottle.
