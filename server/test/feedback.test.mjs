@@ -95,7 +95,7 @@ test('1년이 지난 문의만 삭제한다', async () => {
 test('개인정보처리방침에 운영자와 실제 보관기간을 공개한다', () => {
   const page = renderPrivacyPolicyPage();
   assert.ok(page.includes('조재헌'));
-  assert.ok(page.includes('niaka@gmail.com'));
+  assert.ok(page.includes('niakaCho96@gmail.com'));
   assert.ok(page.includes('접수일로부터 1년'));
   assert.ok(page.includes('Cloudflare, Inc.'));
 });

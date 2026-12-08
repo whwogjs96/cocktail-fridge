@@ -28,7 +28,7 @@
 - 가격: 무료
 - 패키지 이름: `com.niaka.cocktail_fridge`
 - 버전 이름 / 코드: `0.0.1 / 1`
-- 문의 이메일: `niaka@gmail.com`
+- 문의 이메일: `niakaCho96@gmail.com`
 - 개인정보처리방침: <https://cocktail-fridge-api.whwogjs96.workers.dev/privacy>
 - 광고 포함: 아니요
 - 로그인 또는 심사 계정: 필요 없음

@@ -275,7 +275,7 @@ export function renderPrivacyPolicyPage(): string {
       <h2>10. 개인정보 보호책임자 및 고충처리 문의처</h2>
       <div class="contact">
         <strong>개인정보 보호책임자: 조재헌</strong><br>
-        이메일: <a href="mailto:niaka@gmail.com">niaka@gmail.com</a>
+        이메일: <a href="mailto:niakaCho96@gmail.com">niakaCho96@gmail.com</a>
       </div>
       <p>개인정보 처리에 관한 문의, 불만, 피해구제 요청은 위 연락처로 보내주시기 바랍니다.
         운영자는 정보주체의 문의를 확인하고 답변할 수 있도록 노력합니다.</p>
@@ -300,7 +300,7 @@ export function renderPrivacyPolicyPage(): string {
       <p class="effective">이 개인정보처리방침은 ${EFFECTIVE_DATE}부터 시행합니다.</p>
     </section>
   </main>
-  <footer>술장고 · 운영자 조재헌 · <a href="mailto:niaka@gmail.com">niaka@gmail.com</a></footer>
+  <footer>술장고 · 운영자 조재헌 · <a href="mailto:niakaCho96@gmail.com">niakaCho96@gmail.com</a></footer>
 </body>
 </html>`;
 }
