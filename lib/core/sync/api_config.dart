@@ -13,6 +13,8 @@ class ApiConfig {
   /// Web OAuth client used as the audience of Google ID tokens.
   static const String googleServerClientId = String.fromEnvironment(
     'GOOGLE_SERVER_CLIENT_ID',
+    defaultValue:
+        '927791674780-06npl35of8kebl1j5bo32g81n9b5j9pb.apps.googleusercontent.com',
   );
 
   /// iOS OAuth client. Android identifies the app with package name + SHA.
