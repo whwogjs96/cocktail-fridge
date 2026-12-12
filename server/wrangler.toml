@@ -19,3 +19,14 @@ binding = "ADVICE_DB"
 database_name = "cocktail-fridge-advice"
 database_id = "3b50a448-358c-476f-8d2c-2a36676699bd"
 migrations_dir = "advice_migrations"
+
+# 로그인 계정, 세션, 사용자 백업 전용 D1.
+[[d1_databases]]
+binding = "USER_DB"
+database_name = "cocktail-fridge-users"
+database_id = "100f1dee-9909-454d-a3da-2aeec5ef1989"
+migrations_dir = "user_migrations"
+
+[[r2_buckets]]
+binding = "USER_PHOTOS"
+bucket_name = "cocktail-fridge-user-photos"
