@@ -10,5 +10,15 @@ class ApiConfig {
     defaultValue: 'https://cocktail-fridge-api.whwogjs96.workers.dev',
   );
 
+  /// Web OAuth client used as the audience of Google ID tokens.
+  static const String googleServerClientId = String.fromEnvironment(
+    'GOOGLE_SERVER_CLIENT_ID',
+  );
+
+  /// iOS OAuth client. Android identifies the app with package name + SHA.
+  static const String googleIosClientId = String.fromEnvironment(
+    'GOOGLE_IOS_CLIENT_ID',
+  );
+
   static Uri get privacyPolicyUri => Uri.parse('$baseUrl/privacy');
 }

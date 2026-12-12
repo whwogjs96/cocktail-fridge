@@ -8,6 +8,8 @@ import '../../../core/privacy/privacy_policy.dart';
 import '../../../core/sync/catalog_sync_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/system_bar_insets.dart';
+import '../../backup/providers/backup_providers.dart';
+import '../../backup/screens/cloud_backup_screen.dart';
 import '../../recipes/providers/recipe_providers.dart';
 import 'advice_screen.dart';
 import 'contact_screen.dart';
@@ -140,6 +142,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final l10n = AppLocalizations.of(context);
     final language = ref.watch(appLanguageProvider);
     final themeSetting = ref.watch(appThemeProvider);
+    final authSession = ref.watch(authControllerProvider).value;
 
     return Scaffold(
       appBar: AppBar(
@@ -155,6 +158,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
         children: [
           _SectionLabel(text: l10n.settingsSectionData),
+          _SettingRow(
+            icon: Icons.cloud_outlined,
+            title: l10n.settingsCloudBackup,
+            subtitle: l10n.settingsCloudBackupSubtitle,
+            trailingText:
+                authSession?.email ??
+                (authSession == null ? l10n.settingsCloudSignedOut : null),
+            showChevron: true,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const CloudBackupScreen(),
+              ),
+            ),
+          ),
           _SettingRow(
             icon: Icons.sync,
             title: l10n.settingsSyncNow,

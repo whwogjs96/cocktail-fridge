@@ -358,6 +358,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsSyncStatusValue => '로컬에만 저장됨';
 
   @override
+  String get settingsCloudBackup => '클라우드 백업';
+
+  @override
+  String get settingsCloudBackupSubtitle => '내 술장, 좋아요와 사진을 계정에 보관';
+
+  @override
+  String get settingsCloudSignedOut => '로그인 필요';
+
+  @override
   String get settingsSectionApp => '앱 설정';
 
   @override
@@ -568,4 +577,116 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get adviceRecipesFailed => '레시피 목록을 불러오지 못했어요.';
+
+  @override
+  String get cloudBackupTitle => '클라우드 백업';
+
+  @override
+  String get cloudBackupSignedOutTitle => '로그인하고 데이터를 보관하세요';
+
+  @override
+  String get cloudBackupDescription =>
+      '앱은 로그인 없이 계속 사용할 수 있어요. 로그인하면 내 술장, 좋아요와 직접 등록한 사진을 서버에 백업하고 다른 기기에서 복원할 수 있어요.';
+
+  @override
+  String get cloudCollectionConsent => '계정 식별 정보와 백업 데이터 수집·이용에 동의합니다 (필수)';
+
+  @override
+  String get cloudTransferConsent => 'Cloudflare 국외 서버로의 데이터 이전에 동의합니다 (필수)';
+
+  @override
+  String get cloudGoogleLogin => 'Google로 로그인';
+
+  @override
+  String get cloudAppleLogin => 'Apple로 로그인';
+
+  @override
+  String get cloudGoogleAccount => 'Google 계정';
+
+  @override
+  String get cloudAppleAccount => 'Apple 계정';
+
+  @override
+  String get cloudLoggedIn => '로그인됨';
+
+  @override
+  String get cloudLoginComplete => '로그인했어요.';
+
+  @override
+  String get cloudBackupStatus => '서버 백업';
+
+  @override
+  String get cloudCheckingBackup => '백업을 확인하고 있어요.';
+
+  @override
+  String get cloudNoBackup => '저장된 백업이 없어요.';
+
+  @override
+  String cloudLastBackup(String date) {
+    return '마지막 백업: $date';
+  }
+
+  @override
+  String get cloudBackupNow => '지금 백업';
+
+  @override
+  String get cloudBackupComplete => '사진을 포함한 데이터를 백업했어요.';
+
+  @override
+  String get cloudRestore => '백업에서 복원';
+
+  @override
+  String get cloudRestoreConfirmTitle => '서버 백업으로 복원할까요?';
+
+  @override
+  String get cloudRestoreConfirmMessage =>
+      '현재 기기의 내 술장, 좋아요와 사진이 서버 백업 내용으로 교체됩니다.';
+
+  @override
+  String get cloudRestoreComplete => '서버 백업을 이 기기에 복원했어요.';
+
+  @override
+  String get cloudLogout => '로그아웃';
+
+  @override
+  String get cloudDeleteBackup => '서버 백업 삭제';
+
+  @override
+  String get cloudDeleteBackupConfirmTitle => '서버 백업을 삭제할까요?';
+
+  @override
+  String get cloudDeleteBackupConfirmMessage =>
+      '서버에 저장된 데이터와 사진만 삭제됩니다. 현재 기기의 데이터는 유지됩니다.';
+
+  @override
+  String get cloudDeleteBackupComplete => '서버 백업을 삭제했어요.';
+
+  @override
+  String get cloudDeleteAccount => '계정 및 서버 데이터 삭제';
+
+  @override
+  String get cloudDeleteAccountConfirmTitle => '계정을 삭제할까요?';
+
+  @override
+  String get cloudDeleteAccountConfirmMessage =>
+      '로그인 계정 연결과 서버 백업, 사진이 모두 삭제됩니다. 현재 기기의 데이터는 유지됩니다.';
+
+  @override
+  String get cloudDeleteAccountComplete => '계정과 서버 데이터를 삭제했어요.';
+
+  @override
+  String get cloudAuthNotConfigured => '소셜 로그인 설정이 아직 완료되지 않았어요.';
+
+  @override
+  String get cloudPhotoStorageUnavailable => '사진 백업 저장소가 아직 준비되지 않았어요.';
+
+  @override
+  String get cloudStorageLimitReached =>
+      '서버 사진 저장 공간이 가득 찼어요. 오래된 백업 사진을 정리한 뒤 다시 시도해 주세요.';
+
+  @override
+  String get cloudSessionExpired => '로그인 세션이 만료됐어요. 다시 로그인해 주세요.';
+
+  @override
+  String get cloudActionFailed => '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.';
 }

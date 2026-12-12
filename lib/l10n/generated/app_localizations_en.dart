@@ -377,6 +377,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSyncStatusValue => 'Stored locally only';
 
   @override
+  String get settingsCloudBackup => 'Cloud backup';
+
+  @override
+  String get settingsCloudBackupSubtitle =>
+      'Save My Bar, favorites, and photos to your account';
+
+  @override
+  String get settingsCloudSignedOut => 'Sign in';
+
+  @override
   String get settingsSectionApp => 'App settings';
 
   @override
@@ -599,4 +609,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adviceRecipesFailed => 'Couldn\'t load the recipe list.';
+
+  @override
+  String get cloudBackupTitle => 'Cloud backup';
+
+  @override
+  String get cloudBackupSignedOutTitle => 'Sign in to keep your data safe';
+
+  @override
+  String get cloudBackupDescription =>
+      'You can keep using the app without signing in. Sign in to back up My Bar, favorites, and your photos, then restore them on another device.';
+
+  @override
+  String get cloudCollectionConsent =>
+      'I agree to the collection and use of account identifiers and backup data (Required)';
+
+  @override
+  String get cloudTransferConsent =>
+      'I agree to overseas transfer to Cloudflare servers (Required)';
+
+  @override
+  String get cloudGoogleLogin => 'Continue with Google';
+
+  @override
+  String get cloudAppleLogin => 'Continue with Apple';
+
+  @override
+  String get cloudGoogleAccount => 'Google account';
+
+  @override
+  String get cloudAppleAccount => 'Apple account';
+
+  @override
+  String get cloudLoggedIn => 'Signed in';
+
+  @override
+  String get cloudLoginComplete => 'You\'re signed in.';
+
+  @override
+  String get cloudBackupStatus => 'Server backup';
+
+  @override
+  String get cloudCheckingBackup => 'Checking your backup…';
+
+  @override
+  String get cloudNoBackup => 'No backup saved yet.';
+
+  @override
+  String cloudLastBackup(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get cloudBackupNow => 'Back up now';
+
+  @override
+  String get cloudBackupComplete => 'Your data and photos are backed up.';
+
+  @override
+  String get cloudRestore => 'Restore from backup';
+
+  @override
+  String get cloudRestoreConfirmTitle => 'Restore the server backup?';
+
+  @override
+  String get cloudRestoreConfirmMessage =>
+      'My Bar, favorites, and photos on this device will be replaced with the server backup.';
+
+  @override
+  String get cloudRestoreComplete =>
+      'The server backup was restored to this device.';
+
+  @override
+  String get cloudLogout => 'Sign out';
+
+  @override
+  String get cloudDeleteBackup => 'Delete server backup';
+
+  @override
+  String get cloudDeleteBackupConfirmTitle => 'Delete the server backup?';
+
+  @override
+  String get cloudDeleteBackupConfirmMessage =>
+      'Only the data and photos stored on the server will be deleted. Data on this device will remain.';
+
+  @override
+  String get cloudDeleteBackupComplete => 'The server backup was deleted.';
+
+  @override
+  String get cloudDeleteAccount => 'Delete account and server data';
+
+  @override
+  String get cloudDeleteAccountConfirmTitle => 'Delete your account?';
+
+  @override
+  String get cloudDeleteAccountConfirmMessage =>
+      'Your account link, server backup, and uploaded photos will be deleted. Data on this device will remain.';
+
+  @override
+  String get cloudDeleteAccountComplete =>
+      'Your account and server data were deleted.';
+
+  @override
+  String get cloudAuthNotConfigured =>
+      'Social sign-in has not been configured yet.';
+
+  @override
+  String get cloudPhotoStorageUnavailable =>
+      'Photo backup storage is not ready yet.';
+
+  @override
+  String get cloudStorageLimitReached =>
+      'Server photo storage is full. Please try again after older backup photos have been cleaned up.';
+
+  @override
+  String get cloudSessionExpired =>
+      'Your session expired. Please sign in again.';
+
+  @override
+  String get cloudActionFailed =>
+      'Couldn\'t complete the request. Please try again shortly.';
 }

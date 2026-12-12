@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -29,6 +30,25 @@ Future<String> persistUserPhoto(
   );
 
   return (await source.copy(destination.path)).path;
+}
+
+/// Writes a photo downloaded from a cloud backup into app-owned storage.
+Future<String> persistRestoredUserPhoto(
+  Uint8List bytes, {
+  String extension = '.jpg',
+  Directory? rootDirectory,
+  DateTime? now,
+}) async {
+  final root = rootDirectory ?? await getApplicationDocumentsDirectory();
+  final directory = Directory(p.join(root.path, _photoDirectoryName));
+  await directory.create(recursive: true);
+  final safeExtension = _safeImageExtension(extension);
+  final timestamp = (now ?? DateTime.now()).microsecondsSinceEpoch;
+  final destination = File(
+    p.join(directory.path, 'restored_$timestamp$safeExtension'),
+  );
+  await destination.writeAsBytes(bytes, flush: true);
+  return destination.path;
 }
 
 /// 더 이상 쓰이지 않는 사용자 사진을 지운다.

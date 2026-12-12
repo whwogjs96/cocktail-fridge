@@ -764,6 +764,24 @@ abstract class AppLocalizations {
   /// **'로컬에만 저장됨'**
   String get settingsSyncStatusValue;
 
+  /// No description provided for @settingsCloudBackup.
+  ///
+  /// In ko, this message translates to:
+  /// **'클라우드 백업'**
+  String get settingsCloudBackup;
+
+  /// No description provided for @settingsCloudBackupSubtitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'내 술장, 좋아요와 사진을 계정에 보관'**
+  String get settingsCloudBackupSubtitle;
+
+  /// No description provided for @settingsCloudSignedOut.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인 필요'**
+  String get settingsCloudSignedOut;
+
   /// No description provided for @settingsSectionApp.
   ///
   /// In ko, this message translates to:
@@ -1177,6 +1195,216 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'레시피 목록을 불러오지 못했어요.'**
   String get adviceRecipesFailed;
+
+  /// No description provided for @cloudBackupTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'클라우드 백업'**
+  String get cloudBackupTitle;
+
+  /// No description provided for @cloudBackupSignedOutTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인하고 데이터를 보관하세요'**
+  String get cloudBackupSignedOutTitle;
+
+  /// No description provided for @cloudBackupDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'앱은 로그인 없이 계속 사용할 수 있어요. 로그인하면 내 술장, 좋아요와 직접 등록한 사진을 서버에 백업하고 다른 기기에서 복원할 수 있어요.'**
+  String get cloudBackupDescription;
+
+  /// No description provided for @cloudCollectionConsent.
+  ///
+  /// In ko, this message translates to:
+  /// **'계정 식별 정보와 백업 데이터 수집·이용에 동의합니다 (필수)'**
+  String get cloudCollectionConsent;
+
+  /// No description provided for @cloudTransferConsent.
+  ///
+  /// In ko, this message translates to:
+  /// **'Cloudflare 국외 서버로의 데이터 이전에 동의합니다 (필수)'**
+  String get cloudTransferConsent;
+
+  /// No description provided for @cloudGoogleLogin.
+  ///
+  /// In ko, this message translates to:
+  /// **'Google로 로그인'**
+  String get cloudGoogleLogin;
+
+  /// No description provided for @cloudAppleLogin.
+  ///
+  /// In ko, this message translates to:
+  /// **'Apple로 로그인'**
+  String get cloudAppleLogin;
+
+  /// No description provided for @cloudGoogleAccount.
+  ///
+  /// In ko, this message translates to:
+  /// **'Google 계정'**
+  String get cloudGoogleAccount;
+
+  /// No description provided for @cloudAppleAccount.
+  ///
+  /// In ko, this message translates to:
+  /// **'Apple 계정'**
+  String get cloudAppleAccount;
+
+  /// No description provided for @cloudLoggedIn.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인됨'**
+  String get cloudLoggedIn;
+
+  /// No description provided for @cloudLoginComplete.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인했어요.'**
+  String get cloudLoginComplete;
+
+  /// No description provided for @cloudBackupStatus.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 백업'**
+  String get cloudBackupStatus;
+
+  /// No description provided for @cloudCheckingBackup.
+  ///
+  /// In ko, this message translates to:
+  /// **'백업을 확인하고 있어요.'**
+  String get cloudCheckingBackup;
+
+  /// No description provided for @cloudNoBackup.
+  ///
+  /// In ko, this message translates to:
+  /// **'저장된 백업이 없어요.'**
+  String get cloudNoBackup;
+
+  /// No description provided for @cloudLastBackup.
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막 백업: {date}'**
+  String cloudLastBackup(String date);
+
+  /// No description provided for @cloudBackupNow.
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 백업'**
+  String get cloudBackupNow;
+
+  /// No description provided for @cloudBackupComplete.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진을 포함한 데이터를 백업했어요.'**
+  String get cloudBackupComplete;
+
+  /// No description provided for @cloudRestore.
+  ///
+  /// In ko, this message translates to:
+  /// **'백업에서 복원'**
+  String get cloudRestore;
+
+  /// No description provided for @cloudRestoreConfirmTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 백업으로 복원할까요?'**
+  String get cloudRestoreConfirmTitle;
+
+  /// No description provided for @cloudRestoreConfirmMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'현재 기기의 내 술장, 좋아요와 사진이 서버 백업 내용으로 교체됩니다.'**
+  String get cloudRestoreConfirmMessage;
+
+  /// No description provided for @cloudRestoreComplete.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 백업을 이 기기에 복원했어요.'**
+  String get cloudRestoreComplete;
+
+  /// No description provided for @cloudLogout.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그아웃'**
+  String get cloudLogout;
+
+  /// No description provided for @cloudDeleteBackup.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 백업 삭제'**
+  String get cloudDeleteBackup;
+
+  /// No description provided for @cloudDeleteBackupConfirmTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 백업을 삭제할까요?'**
+  String get cloudDeleteBackupConfirmTitle;
+
+  /// No description provided for @cloudDeleteBackupConfirmMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버에 저장된 데이터와 사진만 삭제됩니다. 현재 기기의 데이터는 유지됩니다.'**
+  String get cloudDeleteBackupConfirmMessage;
+
+  /// No description provided for @cloudDeleteBackupComplete.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 백업을 삭제했어요.'**
+  String get cloudDeleteBackupComplete;
+
+  /// No description provided for @cloudDeleteAccount.
+  ///
+  /// In ko, this message translates to:
+  /// **'계정 및 서버 데이터 삭제'**
+  String get cloudDeleteAccount;
+
+  /// No description provided for @cloudDeleteAccountConfirmTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'계정을 삭제할까요?'**
+  String get cloudDeleteAccountConfirmTitle;
+
+  /// No description provided for @cloudDeleteAccountConfirmMessage.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인 계정 연결과 서버 백업, 사진이 모두 삭제됩니다. 현재 기기의 데이터는 유지됩니다.'**
+  String get cloudDeleteAccountConfirmMessage;
+
+  /// No description provided for @cloudDeleteAccountComplete.
+  ///
+  /// In ko, this message translates to:
+  /// **'계정과 서버 데이터를 삭제했어요.'**
+  String get cloudDeleteAccountComplete;
+
+  /// No description provided for @cloudAuthNotConfigured.
+  ///
+  /// In ko, this message translates to:
+  /// **'소셜 로그인 설정이 아직 완료되지 않았어요.'**
+  String get cloudAuthNotConfigured;
+
+  /// No description provided for @cloudPhotoStorageUnavailable.
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 백업 저장소가 아직 준비되지 않았어요.'**
+  String get cloudPhotoStorageUnavailable;
+
+  /// No description provided for @cloudStorageLimitReached.
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 사진 저장 공간이 가득 찼어요. 오래된 백업 사진을 정리한 뒤 다시 시도해 주세요.'**
+  String get cloudStorageLimitReached;
+
+  /// No description provided for @cloudSessionExpired.
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인 세션이 만료됐어요. 다시 로그인해 주세요.'**
+  String get cloudSessionExpired;
+
+  /// No description provided for @cloudActionFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.'**
+  String get cloudActionFailed;
 }
 
 class _AppLocalizationsDelegate

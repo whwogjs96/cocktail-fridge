@@ -62,6 +62,9 @@ Future<String?> pickPhotoWithSourceSheet(BuildContext context) async {
         PhotoSource.camera => ImageSource.camera,
         PhotoSource.gallery => ImageSource.gallery,
       },
+      maxWidth: 2048,
+      maxHeight: 2048,
+      imageQuality: 88,
     );
     return file?.path;
   } on Exception {
@@ -69,12 +72,10 @@ Future<String?> pickPhotoWithSourceSheet(BuildContext context) async {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(
-            switch (source) {
-              PhotoSource.camera => l10n.photoCameraDenied,
-              PhotoSource.gallery => l10n.photoGalleryDenied,
-            },
-          ),
+          content: Text(switch (source) {
+            PhotoSource.camera => l10n.photoCameraDenied,
+            PhotoSource.gallery => l10n.photoGalleryDenied,
+          }),
         ),
       );
     return null;
