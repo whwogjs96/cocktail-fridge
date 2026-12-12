@@ -5,6 +5,8 @@ Production: https://cocktail-fridge-api.whwogjs96.workers.dev
 - Worker: `cocktail-fridge-api`
 - D1: `cocktail-fridge` (APAC)
 - Advice D1: `cocktail-fridge-advice` (문의 DB와 분리)
+- User D1: `cocktail-fridge-users` (계정·세션·백업 전용)
+- User photos: private R2 bucket `cocktail-fridge-user-photos`
 - Initial catalog version: `0`; no remote recipes or ingredients.
 - App-bundled recipes remain local. Server catalog is for additional recipes.
 
@@ -21,16 +23,66 @@ curl https://cocktail-fridge-api.whwogjs96.workers.dev/catalog
 npm ci
 npx tsc --noEmit
 npx wrangler d1 migrations apply cocktail-fridge --remote
+npx wrangler d1 migrations apply cocktail-fridge-users --remote
 npm run deploy
 ```
 
 ## App connection
 
 ```sh
-flutter build appbundle --dart-define=API_BASE_URL=https://cocktail-fridge-api.whwogjs96.workers.dev
+flutter build appbundle \
+  --dart-define=API_BASE_URL=https://cocktail-fridge-api.whwogjs96.workers.dev \
+  --dart-define=GOOGLE_SERVER_CLIENT_ID=<web-oauth-client-id>
 ```
 
 Run the Flutter command from the repository root. Production API is the app default. Each app launch checks for a newer catalog in the background; Settings > Sync now also supports manual updates. Local recipes remain available while syncing and when offline.
+
+## Social login and cloud backup
+
+The app remains local-first and does not require an account. A signed-in user can
+explicitly upload a complete snapshot of My Bar and favorites. Bottle photos are
+uploaded with that snapshot and restored into app-owned storage on another device.
+
+1. Apply `user_migrations` to `cocktail-fridge-users`.
+2. Create Google OAuth clients for Android package
+   `com.niaka.cocktail_fridge` and the production signing SHA fingerprints.
+3. Store the web OAuth client id in the Worker and pass the same value to Flutter.
+
+```sh
+npx wrangler d1 migrations apply cocktail-fridge-users --remote
+npx wrangler secret put GOOGLE_CLIENT_IDS
+```
+
+The private `cocktail-fridge-user-photos` R2 bucket is active. D1 tracks each
+photo's byte size and rejects writes above the global 8 GiB application limit,
+leaving a margin below R2's free storage allowance. Completing a backup removes
+photos no longer referenced by that snapshot. The daily scheduled job also
+removes uploads that remain unreferenced for more than 24 hours. This is an
+application-level guard; Cloudflare itself does not provide a billing hard cap.
+
+Android certificate fingerprints currently used by this repository:
+
+| Build | SHA-1 | SHA-256 |
+| --- | --- | --- |
+| Debug | `17:A3:6E:FA:DF:3A:F8:3C:8F:75:8F:5F:02:A7:57:46:2C:D5:AC:24` | `F7:7D:45:E0:C0:BD:10:08:1C:6C:CF:6D:0D:CE:FB:D9:7F:26:5F:0D:DD:65:83:FA:47:F5:BE:AA:28:80:17:09` |
+| Upload key | `99:84:30:CD:F9:AD:2F:C2:51:AA:1A:4D:C6:CA:E9:DE:05:6B:86:1D` | `DD:94:34:F5:F8:D5:FD:3A:05:D4:BF:8E:83:31:FD:C9:AA:97:83:60:77:39:49:FB:D5:FA:B8:8C:4C:71:85:BE` |
+
+The Play App Signing certificate is different from the upload key. Add its SHA-1
+and SHA-256 from Play Console before testing a build installed from Google Play.
+
+For iOS, also register bundle id `com.niaka.cocktailFridge`, enable Sign in with
+Apple, configure an iOS Google OAuth client and URL scheme, and set:
+
+```sh
+npx wrangler secret put APPLE_CLIENT_IDS
+flutter build ios \
+  --dart-define=GOOGLE_SERVER_CLIENT_ID=<web-oauth-client-id> \
+  --dart-define=GOOGLE_IOS_CLIENT_ID=<ios-oauth-client-id>
+```
+
+`GOOGLE_CLIENT_IDS` and `APPLE_CLIENT_IDS` accept comma-separated audiences when
+multiple mobile clients share the backend. OAuth secrets and client ids that are
+not public build configuration must never be committed.
 
 ## Feedback (문의하기)
 
